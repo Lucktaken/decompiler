@@ -3,6 +3,8 @@
 Course project (SI 670 Applied Machine Learning, Fall 2026). This repository
 contains the one-page proposal and the feasibility checks that back it up.
 
+Current proposal: [Team MAN (.docx)](SI670F26_project_proposal_MAN.docx).
+
 The project does **not** train a decompiler. It trains a function-level
 classifier that predicts, *before any validation is run*, whether a decompiler's
 output is functionally correct, and turns that calibrated probability into a
@@ -12,7 +14,8 @@ routing decision between two decompilers.
 
 ```
 .
-├── SI670F26_project_proposal_TeamName.docx / .pdf   one-page proposal (Helvetica)
+├── SI670F26_project_proposal_MAN.docx               current Team MAN proposal
+├── SI670F26_project_proposal_TeamName.docx / .pdf   earlier proposal draft
 ├── Final Project Requirements - FA26.pdf / .docx    course handout
 └── feasibility/
     ├── RESULTS.md               every check, with numbers and caveats
