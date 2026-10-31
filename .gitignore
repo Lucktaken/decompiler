@@ -1,0 +1,9 @@
+# screenshots produced by tooling
+.screenshots/
+
+# python caches
+__pycache__/
+*.pyc
+
+# cached dataset archive (check_exebench.py / check_ghidra.py re-download it)
+feasibility/data/test_real.tar.gz

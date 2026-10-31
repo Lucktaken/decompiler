@@ -1,0 +1,98 @@
+{
+  "ghidra": "$HOME/tools/ghidra_12.2_PUBLIC",
+  "java_home": "$HOME/tools/jdk-25.0.5+8",
+  "sampled": 6,
+  "built": [
+    {
+      "index": 0,
+      "fname": "num2str",
+      "path": "chris-se/dietlibc-packaging/libugly/asctime_r.c",
+      "source_file": "data\\samples\\exebench_f0_num2str.c",
+      "compiled": true,
+      "error": null
+    },
+    {
+      "index": 1,
+      "fname": "transformi",
+      "path": "tenpercent/cp-sandbox/src/aniAFT/src/aniTET/cdt.c",
+      "source_file": "data\\samples\\exebench_f1_transformi.c",
+      "compiled": true,
+      "error": null
+    },
+    {
+      "index": 2,
+      "fname": "R90deg",
+      "path": "amamama/gubfree-octo-dubstep/main.c",
+      "source_file": "data\\samples\\exebench_f2_R90deg.c",
+      "compiled": false,
+      "error": "/mnt/d/UMSI/670/project/feasibility/data/samples/exebench_f2_R90deg.c:7:10: fatal error: ncurses.h: No such file or directory\n    7 | #include <ncurses.h>\n      |          ^~~~~~~~~~~\ncompilation term"
+    },
+    {
+      "index": 3,
+      "fname": "crashme",
+      "path": "fintler/tmpi/src/runtime/src/net/netd/test/sr_crash.c",
+      "source_file": "data\\samples\\exebench_f3_crashme.c",
+      "compiled": true,
+      "error": null
+    },
+    {
+      "index": 4,
+      "fname": "get_double_grid_address",
+      "path": "atztogo/kspclib/src/grgrid.c",
+      "source_file": "data\\samples\\exebench_f4_get_double_grid_address.c",
+      "compiled": true,
+      "error": null
+    },
+    {
+      "index": 5,
+      "fname": "test_ldst",
+      "path": "Alexpux/GCC/gcc/testsuite/gcc.target/arm/vfp-1.c",
+      "source_file": "data\\samples\\exebench_f5_test_ldst.c",
+      "compiled": true,
+      "error": null
+    }
+  ],
+  "decompiled": [
+    {
+      "index": 0,
+      "fname": "num2str",
+      "functions": 6,
+      "bytes": 1110,
+      "decompiled_file": "decompiled\\exebench_f0_num2str.c",
+      "log": "decompiled\\f0_ghidra.log"
+    },
+    {
+      "index": 1,
+      "fname": "transformi",
+      "functions": 6,
+      "bytes": 1289,
+      "decompiled_file": "decompiled\\exebench_f1_transformi.c",
+      "log": "decompiled\\f1_ghidra.log"
+    },
+    {
+      "index": 3,
+      "fname": "crashme",
+      "functions": 6,
+      "bytes": 1014,
+      "decompiled_file": "decompiled\\exebench_f3_crashme.c",
+      "log": "decompiled\\f3_ghidra.log"
+    },
+    {
+      "index": 4,
+      "fname": "get_double_grid_address",
+      "functions": 6,
+      "bytes": 1268,
+      "decompiled_file": "decompiled\\exebench_f4_get_double_grid_address.c",
+      "log": "decompiled\\f4_ghidra.log"
+    },
+    {
+      "index": 5,
+      "fname": "test_ldst",
+      "functions": 6,
+      "bytes": 1195,
+      "decompiled_file": "decompiled\\exebench_f5_test_ldst.c",
+      "log": "decompiled\\f5_ghidra.log"
+    }
+  ],
+  "decompiled_ok": 5
+}

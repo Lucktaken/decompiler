@@ -1,0 +1,62 @@
+{
+  "function": "num2str",
+  "source": "chris-se/dietlibc-packaging/libugly/asctime_r.c",
+  "cases": [
+    {
+      "input": {
+        "c": "ytclefy",
+        "i": 42
+      },
+      "expected": "42clefy"
+    },
+    {
+      "input": {
+        "c": "vejghmlev",
+        "i": 62
+      },
+      "expected": "62jghmlev"
+    },
+    {
+      "input": {
+        "c": "ofhhhubowiivwgrlspjtqbxyofo",
+        "i": 28
+      },
+      "expected": "28hhhubowiivwgrlspjtqbxyofo"
+    }
+  ],
+  "original": {
+    "output": [
+      "42clefy",
+      "62jghmlev",
+      "28hhhubowiivwgrlspjtqbxyofo"
+    ],
+    "compile_error": null,
+    "compiles": true,
+    "matches_expected": true,
+    "label": 1
+  },
+  "decompilers": {
+    "ghidra_12.2": {
+      "output": [
+        "42clefy",
+        "62jghmlev",
+        "28hhhubowiivwgrlspjtqbxyofo"
+      ],
+      "compile_error": null,
+      "compiles": true,
+      "matches_expected": true,
+      "label": 1
+    },
+    "retdec_5.0": {
+      "output": [
+        "42clefy",
+        "62jghmlev",
+        "28hhhubowiivwgrlspjtqbxyofo"
+      ],
+      "compile_error": null,
+      "compiles": true,
+      "matches_expected": true,
+      "label": 1
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "retdec": "$HOME/tools/retdec5/bin/retdec-decompiler",
+  "results": [
+    {
+      "index": 0,
+      "decompiled_file": "decompiled_retdec\\exebench_f0.c",
+      "bytes": 2493,
+      "function_prototypes": 8,
+      "compiles_with_gcc": true,
+      "gcc_error": null,
+      "exit_code": 0
+    },
+    {
+      "index": 1,
+      "decompiled_file": "decompiled_retdec\\exebench_f1.c",
+      "bytes": 2731,
+      "function_prototypes": 8,
+      "compiles_with_gcc": true,
+      "gcc_error": null,
+      "exit_code": 0
+    },
+    {
+      "index": 3,
+      "decompiled_file": "decompiled_retdec\\exebench_f3.c",
+      "bytes": 2201,
+      "function_prototypes": 8,
+      "compiles_with_gcc": true,
+      "gcc_error": null,
+      "exit_code": 0
+    },
+    {
+      "index": 4,
+      "decompiled_file": "decompiled_retdec\\exebench_f4.c",
+      "bytes": 2498,
+      "function_prototypes": 8,
+      "compiles_with_gcc": true,
+      "gcc_error": null,
+      "exit_code": 0
+    },
+    {
+      "index": 5,
+      "decompiled_file": "decompiled_retdec\\exebench_f5.c",
+      "bytes": 2849,
+      "function_prototypes": 8,
+      "compiles_with_gcc": true,
+      "gcc_error": null,
+      "exit_code": 0
+    }
+  ],
+  "ok": 5,
+  "compiled": 5
+}

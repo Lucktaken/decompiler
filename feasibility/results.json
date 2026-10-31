@@ -1,0 +1,41 @@
+{
+  "generated": "2026-10-31",
+  "dataset": "ExeBench v1.01 test_real (jordiae/exebench)",
+  "dataset_check": {
+    "archive_bytes": 9241028,
+    "records": 2134,
+    "io_pairs_per_function": 10.0,
+    "trivial_io_functions": 0,
+    "mean_function_lines": 13.2,
+    "prebuilt_asm_variants": [
+      "angha_gcc_arm_O0",
+      "angha_gcc_arm_O3",
+      "angha_gcc_arm_Os",
+      "angha_gcc_x86_O0",
+      "angha_gcc_x86_O3",
+      "angha_gcc_x86_Os",
+      "real_gcc_arm_O0",
+      "real_gcc_arm_O3",
+      "real_gcc_arm_Os",
+      "real_gcc_x86_O0",
+      "real_gcc_x86_O3",
+      "real_gcc_x86_Os"
+    ]
+  },
+  "compile_check": {
+    "sampled": 50,
+    "compiled": 48,
+    "failures": [
+      {
+        "index": 2,
+        "fname": "R90deg",
+        "error": "<stdin>:7:10: fatal error: ncurses.h: No such file or directory"
+      },
+      {
+        "index": 38,
+        "fname": "memCheckReservedLock",
+        "error": "<stdin>:1:10: fatal error: sqlite3ext.h: No such file or directory"
+      }
+    ]
+  }
+}
