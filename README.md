@@ -14,7 +14,7 @@ routing decision between two decompilers.
 
 ```
 .
-├── SI670F26_project_proposal_MAN.docx               current Team MAN proposal
+├── SI670F26_project_proposal_MAN.docx / .pdf        current Team MAN proposal (one page)
 ├── SI670F26_project_proposal_TeamName.docx / .pdf   earlier proposal draft
 ├── Final Project Requirements - FA26.pdf / .docx    course handout
 └── feasibility/
