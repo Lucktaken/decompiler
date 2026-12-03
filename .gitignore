@@ -7,3 +7,12 @@ __pycache__/
 
 # cached dataset archive (check_exebench.py / check_ghidra.py re-download it)
 feasibility/data/test_real.tar.gz
+
+# virtual environments
+.venv/
+
+# build and decompiler artifacts (kept on the shared drive, not in git)
+*.so
+*.o
+*.gpr
+*.rep/

@@ -5,7 +5,8 @@ RetDec, copies the C output into feasibility/decompiled_retdec/, and records
 size, function count and whether the output compiles with gcc.
 
 Usage:  python feasibility/check_retdec.py
-Requires WSL2 and RetDec v5.0 unpacked in $HOME/tools/retdec-v5.0 (env RETDEC_HOME).
+Requires WSL2 and RetDec v5.0 unpacked in $HOME/tools/retdec5; env RETDEC_HOME
+overrides the path to bin/retdec-decompiler.
 Writes feasibility/retdec.json.
 """
 

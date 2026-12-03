@@ -1,0 +1,94 @@
+{
+  "generated": "2026-12-03",
+  "dataset": {
+    "records": 2134,
+    "target_linkage": {
+      "static": 314,
+      "extern": 1525,
+      "extern+inline": 92,
+      "static+inline": 203
+    },
+    "static_or_inline": 609,
+    "records_using_bool_only_as_extra_type": 8,
+    "unsupported_interface_records": 33,
+    "unsupported_types_top": [
+      [
+        "pointer(TYPE_1__)",
+        5
+      ],
+      [
+        "array(struct servent#32)",
+        4
+      ],
+      [
+        "pointer(struct icmp)",
+        3
+      ],
+      [
+        "pointer(struct termios)",
+        3
+      ],
+      [
+        "pointer(struct v4l2_pix_format)",
+        3
+      ],
+      [
+        "pointer(struct v4l2_mbus_framefmt)",
+        3
+      ],
+      [
+        "struct termios",
+        3
+      ],
+      [
+        "array(struct queue_elem_t#32)",
+        2
+      ],
+      [
+        "pointer(struct in_addr)",
+        2
+      ],
+      [
+        "pointer(struct ip)",
+        2
+      ]
+    ],
+    "records_with_globals": 29,
+    "globals_and_unsupported_overlap": 11,
+    "excluded_by_interface_or_globals": 51,
+    "records_with_float_types": 755,
+    "duplicate_body_groups": 6,
+    "functions_in_duplicate_groups": 12,
+    "duplicate_groups_spanning_repos": 5
+  },
+  "toolchain": {
+    "raw": [
+      "O0 static_in_symtab=1 inline_in_symtab=0 exported_name_after_-s=1 hidden_in_symtab=1 hidden_symtab_after_strip=0 hidden_dynsym_after_strip=0 hidden_text_identical_after_strip=1",
+      "O3 static_in_symtab=0 inline_in_symtab=0 exported_name_after_-s=1 hidden_in_symtab=1 hidden_symtab_after_strip=0 hidden_dynsym_after_strip=0 hidden_text_identical_after_strip=1",
+      "mem_total_gb=7 cores=18"
+    ],
+    "stderr": "",
+    "O0": {
+      "static_in_symtab": "1",
+      "inline_in_symtab": "0",
+      "exported_name_after_-s": "1",
+      "hidden_in_symtab": "1",
+      "hidden_symtab_after_strip": "0",
+      "hidden_dynsym_after_strip": "0",
+      "hidden_text_identical_after_strip": "1"
+    },
+    "O3": {
+      "static_in_symtab": "0",
+      "inline_in_symtab": "0",
+      "exported_name_after_-s": "1",
+      "hidden_in_symtab": "1",
+      "hidden_symtab_after_strip": "0",
+      "hidden_dynsym_after_strip": "0",
+      "hidden_text_identical_after_strip": "1"
+    },
+    "host": {
+      "mem_total_gb": "7",
+      "cores": "18"
+    }
+  }
+}

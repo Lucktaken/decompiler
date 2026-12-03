@@ -9,6 +9,7 @@ python feasibility/check_exebench.py      # -> results.json
 python feasibility/check_ghidra.py        # -> ghidra.json, decompiled/*.c
 python feasibility/check_retdec.py        # -> retdec.json, decompiled_retdec/*.c
 python feasibility/check_label_loop.py    # -> label_loop.json
+python feasibility/check_build_risks.py   # -> build_risks.json
 ```
 
 ## Check 1 — dataset (ExeBench v1.01, `test_real`)
@@ -25,10 +26,12 @@ python feasibility/check_label_loop.py    # -> label_loop.json
 | prebuilt assembly variants | `real_gcc_x86` O0/Os/O3, `real_gcc_arm` O0/Os/O3, `angha_gcc_x86` O0/Os/O3, `angha_gcc_arm` O0/Os/O3 |
 
 Each record exposes `func_def`, `real_deps`, `signature`, `real_io_pairs`,
-`asm` (prebuilt binaries per optimization level) and `exe_wrapper`. Note that
-`exe_wrapper` is empty for the first record, so the harness has to be generated
-from the typed I/O pairs — this is the assumption already listed under
-"Anticipated Challenges".
+`real_iospec`, `asm` (prebuilt assembly text per optimization level) and
+`real_exe_wrapper`. Correction (2026-12-03): an earlier version of this file
+said the wrapper was empty for the first record; that read a key that does not
+exist. `real_exe_wrapper` is present for all 2,134 records, but it is C++ that
+needs `clib/synthesizer.h`, nlohmann/json and an absolute `/tmp/...c` include,
+so the harness still has to be generated from the typed I/O pairs.
 
 ## Check 2 — compilation of the label pipeline
 
@@ -90,6 +93,34 @@ over enough functions to hit a failure.
   prototypes, whereas Ghidra emits per-function bodies wrapped in `/*FUNC`
   markers. Both shapes are handled by the label loop.
 
+## Check 6 — build and interface risks (added 2026-12-03)
+
+`check_build_risks.py` → `build_risks.json`
+
+Dataset facts (test_real):
+
+| item | value |
+| --- | --- |
+| target linkage | 1,525 extern, 314 `static`, 203 `static inline`, 92 `inline` |
+| interface | 33 records with struct / pointer-to-struct types, 29 with globals, 11 in both: 51 outside the first-pass harness; 8 more need `bool` only |
+| floating point | 755 records (35%) have a `float32`/`float64` in their interface |
+| duplicate bodies | 6 groups, 12 functions; 5 groups span repositories |
+
+Toolchain facts (gcc 11.4, `-shared -fPIC`):
+
+| build | O0 | O3 |
+| --- | --- | --- |
+| `static` target in `.symtab` | yes | **no — removed** |
+| non-static `inline` target emitted | **no** | **no** |
+| exported name after `gcc -s` | still in `.dynsym` | still in `.dynsym` |
+| `-fvisibility=hidden`, then `strip --strip-all` on a copy | kept; no name in either symbol table; `.text` identical to the unstripped build | same |
+
+Consequences for the plan (now in `TODO.md`, "Label protocol"): remove
+`static`/`inline` from the target header before building, build with
+`-fvisibility=hidden -fno-stack-protector`, and make the stripped variant by
+stripping a copy. The WSL host has 18 cores and 7 GB RAM, which limits how many
+Ghidra JVMs can run at once.
+
 ## Artifacts
 
 | path | content |
@@ -99,6 +130,7 @@ over enough functions to hit a failure.
 | `ExportDecomp.java` | Ghidra post-script that dumps decompiled C per function |
 | `check_retdec.py` / `retdec.json` | decompile the same binaries with RetDec, compile the output |
 | `check_label_loop.py` / `label_loop.json` | recompile + I/O comparison for original and both decompilers |
+| `check_build_risks.py` / `build_risks.json` | linkage, interface and duplicate statistics; symbol survival under O0/O3, `-s` and hidden visibility |
 | `decompiled/*.c`, `decompiled/*.log` | raw Ghidra output and headless logs |
 | `decompiled_retdec/*.c`, `decompiled_retdec/*.log` | raw RetDec output and logs |
 | `data/test_real.tar.gz`, `data/samples/*.c` | cached dataset and the 6 sampled sources |
@@ -107,5 +139,8 @@ over enough functions to hit a failure.
 
 - The loop is closed for one function at `-O0` only; `O3`/`Os`, stripped
   variants and a larger sample (including negative labels) have not been run.
+- The label-loop driver in `check_label_loop.py` is hand-written for
+  `num2str` (including RetDec's signature); the general harness is M1 in
+  `TODO.md`.
 - Feature extraction (the ~55 pre-validation features) is specified but not
   implemented; no model has been trained, so no accuracy number exists yet.
