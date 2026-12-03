@@ -1,0 +1,9 @@
+.git
+data
+runs
+output
+archive
+feasibility
+*.pdf
+*.docx
+__pycache__
