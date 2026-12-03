@@ -1,0 +1,11 @@
+{
+  "binaries": 72,
+  "successes": 72,
+  "exit_code": 0,
+  "total_seconds_inside_file_analysis": 112.517,
+  "ghidra_workers": 1,
+  "max_ghidra_cpus": 1,
+  "jvm_active_cpu_cap": 2,
+  "peak_process_rss_kib": 1432236,
+  "wall_seconds": 136.19
+}

@@ -1,0 +1,89 @@
+{
+  "build_twins": {
+    "tested": 50,
+    "pass_both_levels": 48,
+    "classes": {
+      "static": 15,
+      "inline": 15,
+      "external": 20
+    },
+    "record_ids": [
+      "test_real_1741",
+      "test_real_1089",
+      "test_real_0592",
+      "test_real_1275",
+      "test_real_0419",
+      "test_real_1157",
+      "test_real_1229",
+      "test_real_0804",
+      "test_real_2105",
+      "test_real_0837",
+      "test_real_1334",
+      "test_real_0019",
+      "test_real_0150",
+      "test_real_0345",
+      "test_real_0437",
+      "test_real_2032",
+      "test_real_0063",
+      "test_real_1288",
+      "test_real_1707",
+      "test_real_1163",
+      "test_real_0465",
+      "test_real_0486",
+      "test_real_1203",
+      "test_real_1108",
+      "test_real_1254",
+      "test_real_1623",
+      "test_real_0494",
+      "test_real_0112",
+      "test_real_1600",
+      "test_real_1557",
+      "test_real_2049",
+      "test_real_1589",
+      "test_real_1673",
+      "test_real_0087",
+      "test_real_2095",
+      "test_real_1358",
+      "test_real_1812",
+      "test_real_0349",
+      "test_real_0252",
+      "test_real_2016",
+      "test_real_1575",
+      "test_real_0754",
+      "test_real_1062",
+      "test_real_1061",
+      "test_real_1071",
+      "test_real_1341",
+      "test_real_1321",
+      "test_real_0994",
+      "test_real_0274",
+      "test_real_2009"
+    ]
+  },
+  "marshal_unfiltered": {
+    "tested": 200,
+    "passed": 188
+  },
+  "marshal_label_eligible": {
+    "tested": 200,
+    "passed": 200
+  },
+  "paired_raw_compilable_functions": 73,
+  "extraction": {
+    "ghidra": {
+      "selected": 100,
+      "found": 100
+    },
+    "retdec": {
+      "selected": 100,
+      "found": 100
+    }
+  },
+  "stability": {
+    "rows": 737,
+    "functions": 666,
+    "disagreements": 1
+  },
+  "harness_error_rows": 0,
+  "matrix_rows": 19068
+}

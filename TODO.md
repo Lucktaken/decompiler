@@ -5,6 +5,28 @@ Everything below is sequenced so that each milestone produces an artifact the
 next one consumes. Checkboxes are the unit of progress; "done when" is the
 acceptance test, not a suggestion.
 
+## Execution against `9d2bd87`
+
+The full run on Voyager processed 19,068 planned rows from both ExeBench splits. The source-free tables, acceptance checks and exact run settings are in [evidence/](evidence/) and [runs/manifest.json](runs/manifest.json). The pilot facts in §0 below refer to the earlier feasibility environment.
+
+| Check | Evidence from the full experiment |
+| --- | --- |
+| Interface counts | 2,002 of 2,134 development functions and 1,990 of 2,133 final-source functions supported. In addition to type and global exclusions, the complete audit found missing arguments in 80 development and 90 final-source signature records. |
+| Binary twins | The original 50-function check verified both levels for 48 functions. Two supplemental builds with OpenGL and GMP headers verified both levels for the other two. This header check did not change the frozen modeling cohort. |
+| Reference harness | 200 of 200 newly run reference-eligible cases matched, across 197 distinct reference variants. In the unfiltered audit, 188 of 200 matched. Cases outside the reference gate remain explicit exclusions. The driver embeds the JSON-derived values as typed C literals and launches a new process per test case. |
+| Adapter and extraction | 73 paired functions had both raw outputs compile in at least one common setting. The seeded address audit recovered 100 of 100 samples per tool. |
+| Repeatability | 737 rows from 666 functions were independently recompiled and rerun. One Ghidra -O0 row varied on a test case and was excluded; no harness error was recorded. |
+| Features and final hygiene | 14,731 labeled rows, 69 predictors, no missing values or development-cell absolute correlations above 0.95. The clean final evaluation excludes 1,377 records that share a development repository or body hash. |
+| Prevalence gate | Six of eight development cells qualified. RetDec -O3 had 34 passes among 408 labeled rows in each symbol setting, below 10%. Both -O3 RetDec cells remain in the audit and paired policy evaluation. |
+| Nested validation | Random forest reached grouped ROC-AUC 0.960, grouped AP 0.966, and clean final ROC-AUC 0.916. The clean final score uses 2,192 labeled rows. |
+| Acceptance and routing | Four of six headline cells met the 70% coverage lift target. In both RetDec headline cells, even accepting all successes could lift the pass rate by at most 5.4 points. The router improved by 1.72 points (95% interval 0.80 to 2.82) over training-selected fixed tools, closing 66.7% of the oracle gap. |
+| Voyager timing | Full builds and reference checks took 150 s, headless decompilation 1,453 s, validation 225 s, and the label rerun 10 s. A separate 72-binary Ghidra batch succeeded 72/72 in 136 s with peak single-process RSS about 1.37 GiB. |
+| Transfer | The -O0 to -O3 ROC-AUC was 0.852 versus 0.944 with matched -O3 training. Ghidra to RetDec ROC-AUC was 0.654 versus 0.921 with matched RetDec training. The optional 300-function -Os extension yielded 454 labeled rows. Training on -O0 gave -Os ROC-AUC 0.864, and training on -O3 gave 0.903. |
+
+The [report](output/pdf/SI670F26_Final_Report_MAN.pdf) contains six single-spaced pages of 12-point prose, with references and appendix exhibits on separate pages. The [48 × 36 inch poster](output/pdf/SI670F26_Poster_MAN.pdf) and [pitch](evidence/POSTER_PITCH.md) are ready for rehearsal and printing. The native Voyager run verified the complete pipeline and the `make report` and `make poster` cache paths. The Dockerfile pins the tool releases. The image was not built on this host.
+
+The three readability packets are ready for independent human ratings. The RQ5 scatter, agreement, and correlations remain open until those ratings exist. Physical printing, pitch rehearsal, Canvas submission, and the associated release tag also remain open.
+
 ## Research questions
 
 The proposal states these in prose; the IDs below are used throughout this
@@ -112,12 +134,12 @@ start while M1 is in progress.
 
 ## M1 — Harness and label engine
 
-- [ ] M1.0 Build script implementing the label protocol's Build and Stripped
+- [x] M1.0 Build script implementing the label protocol's Build and Stripped
       twin rules; one entry per (function, level) in `runs/index.csv`.
       Done when: for 50 functions including static and inline ones, the
       target appears in `nm` of the unstripped twin at both levels and in
       neither symbol table of the stripped twin.
-- [ ] M1.1 Freeze the interface subset. Parse `signature`, `real_iospec.typemap`,
+- [x] M1.1 Freeze the interface subset. Parse `signature`, `real_iospec.typemap`,
       `real_iospec.globals` and `real_io_pairs` for all records; emit
       `label/interface.json` with a support flag and reason per record.
       Support: `bool`, `int8/16/32/64`, `uint8/16/32/64`, `float32/64`,
@@ -126,31 +148,31 @@ start while M1 is in progress.
       11 overlap) — 51 in total. Supporting globals is an optional extension.
       Done when: supported + excluded = 2,134 (and 2,133 for valid_real), and
       the exclusion reasons are counted by type.
-- [ ] M1.2 Parameter marshalling. Build one C `main` per (function, case):
+- [x] M1.2 Parameter marshalling. Build one C `main` per (function, case):
       read a JSON case, declare variables exactly as the typemap says, call the
       function, print liveouts as JSON. Fixed-size arrays are declared on the
       stack; strings are `strdup`-ed into a buffer of the original length.
       Done when: 200 random cases round-trip through the harness with the
       original function and match `real_io_pairs` under `label/compare.py`.
-- [ ] M1.3 Signature adapter. Ghidra infers `(long, long)`; RetDec emits
+- [x] M1.3 Signature adapter. Ghidra infers `(long, long)`; RetDec emits
       `int64_t`. Rename the decompiled definition and add a wrapper with the
       ExeBench signature that calls it, converting each argument by C value
       conversion (pointers to `long` by cast). A missing or extra return value
       is the decompiler's error and yields y = 0, not `harness_error`.
       Done when: for 20 functions, both decompilers' bodies compile against the
       original signature with no manual edit.
-- [ ] M1.4 Function extraction. Ghidra: split on `/*FUNC name */`; RetDec: take
+- [x] M1.4 Function extraction. Ghidra: split on `/*FUNC name */`; RetDec: take
       the block whose header contains the name. For stripped binaries, read
       the target's address from `nm` of the unstripped twin (same addresses)
       and select the function at that address (`FUN_<addr>` in Ghidra,
       `// Address range:` in RetDec).
       Done when: extraction finds the target in 100/100 sampled outputs, and
       reports `not_found` instead of silently taking the wrong body.
-- [ ] M1.5 Type shim. `shimmed` adds: declared prototype, `undefined*` and
+- [x] M1.5 Type shim. `shimmed` adds: declared prototype, `undefined*` and
       `unaff_*` replaced by the typemap type, explicit casts. Data-driven from
       `typemap`, not hand-coded per function.
       Done when: the raw-vs-shimmed disagreement rate is reported.
-- [ ] M1.6 Runner. One process per case, 5 s timeout, capture exit code,
+- [x] M1.6 Runner. One process per case, 5 s timeout, capture exit code,
       stdout, stderr, signal; classify into the protocol's categories.
       Done when: rerunning 100 functions gives identical labels for all of
       them (any disagreement is investigated and the function marked
@@ -158,49 +180,49 @@ start while M1 is in progress.
 
 ## M2 — Experiment matrix
 
-- [ ] M2.1 Build all supported functions of test_real and valid_real at O0 and
+- [x] M2.1 Build all supported functions of test_real and valid_real at O0 and
       O3 with M1.0, plus the stripped twins. Store SHA-256 of source and
       binary, and a body hash of the normalised `func_def`, in
       `runs/index.csv`.
-- [ ] M2.2 Decompile every binary with Ghidra headless: 4 workers (raise
+- [x] M2.2 Decompile every binary with Ghidra headless: 4 workers (raise
       `memory=` in `%UserProfile%\.wslconfig` before going higher), each
       importing a batch of binaries into its own project, `-deleteProject`.
       Log exit code and duration per binary.
-- [ ] M2.3 Pair subset: 500 test_real functions with both Ghidra and RetDec
+- [x] M2.3 Pair subset: 500 test_real functions with both Ghidra and RetDec
       outputs at O0 and O3, unstripped and stripped (2,000 RetDec runs).
       Stratify by feature-free criteria only (function length quartile,
       return type) so the subset is not selected by outcome.
-- [ ] M2.4 Optional, not in the proposal: Os on 300 functions, Ghidra only,
+- [x] M2.4 Optional, not in the proposal: Os on 300 functions, Ghidra only,
       as an extra transfer check. Report it as an extension if it is run.
-- [ ] M2.5 Failure recovery: retry a decompiler crash once with a longer
+- [x] M2.5 Failure recovery: retry a decompiler crash once with a longer
       timeout, then mark `decompiler_error`; never drop silently.
-- [ ] M2.6 Manifest. `runs/manifest.json` with tool versions, flags, date,
+- [x] M2.6 Manifest. `runs/manifest.json` with tool versions, flags, date,
       host, and counts per cell.
       Done when: every row in `runs/index.csv` has a label or an explicit
       exclusion reason; the cell counts match the planned matrix.
-- [ ] M2.7 Split hygiene: list valid_real functions whose repository or body
+- [x] M2.7 Split hygiene: list valid_real functions whose repository or body
       hash also occurs in test_real; report them and exclude them from the
       final valid_real evaluation.
 
 ## M3 — Label audit (do this before modelling)
 
-- [ ] M3.1 Base rates per cell: decompiler x level x strip. Table plus a
+- [x] M3.1 Base rates per cell: decompiler x level x strip. Table plus a
       stacked bar figure.
       Done when: the positive rate is stated with a 95% Wilson interval.
-- [ ] M3.2 Failure taxonomy: share of `compile_fail` vs `semantic_fail`
+- [x] M3.2 Failure taxonomy: share of `compile_fail` vs `semantic_fail`
       (`timeout`, `crash` or `output_mismatch` after compiling). This decides
       whether the headline AUC is meaningful or is just predicting compilation.
       Done when: both shares are reported per cell, and the compilable-subset
       AUC is computed in M5.
-- [ ] M3.3 Label stability: recompute labels with 5 of the 10 pairs, compare
+- [x] M3.3 Label stability: recompute labels with 5 of the 10 pairs, compare
       with the 10-pair label (Cohen's kappa, disagreement examples).
-- [ ] M3.4 Raw vs shimmed: agreement rate, and how many functions move from 0
+- [x] M3.4 Raw vs shimmed: agreement rate, and how many functions move from 0
       to 1 only because of the shim. `raw` is the primary label. If the shim
       flips more than 25% of raw failures, the shimmed label is measuring
       repair; report it only as a secondary analysis.
-- [ ] M3.5 Exclusion report: counts per exclusion category per cell, and
+- [x] M3.5 Exclusion report: counts per exclusion category per cell, and
       determinism on a 5% rerun sample of the full matrix.
-- [ ] M3.6 Decision gate: if the positive rate is > 90% or < 10% in a cell,
+- [x] M3.6 Decision gate: if the positive rate is > 90% or < 10% in a cell,
       that cell is not used for the headline model. If that leaves fewer than
       two usable cells, change the target before M5 instead of scaling a
       degenerate label: either the fraction of the 10 pairs passed
@@ -209,37 +231,37 @@ start while M1 is in progress.
 
 ## M4 — Feature extraction
 
-- [ ] M4.1 Assembly features from `objdump -d` of our own unstripped twin,
+- [x] M4.1 Assembly features from `objdump -d` of our own unstripped twin,
       limited to the target's address range (the stripped twin has the same
       bytes): counts and ratios of mov, arithmetic, logic, shift, cmp/test,
       conditional branch, unconditional jump, indirect jump, call, SIMD,
       float, divide, load, store.
-- [ ] M4.2 CFG and size from the same disassembly: instruction count, basic
+- [x] M4.2 CFG and size from the same disassembly: instruction count, basic
       blocks, edges, cyclomatic complexity, backward jumps, call sites,
       indirect calls, stack frame bytes (prologue `sub rsp, imm`), function
       bytes (symbol size), local labels.
-- [ ] M4.3 Decompiled-C features from a tree-sitter-c parse (no compiler, no
+- [x] M4.3 Decompiled-C features from a tree-sitter-c parse (no compiler, no
       execution): lines, tokens, goto, labels, if/loop/switch, casts,
       dereferences, `undefined` and `unaff_` tokens, declarations, call sites,
       string literals, max brace depth, warning comments, parse-error nodes,
       and Halstead measures (distinct/total operators and operands, volume,
       difficulty).
-- [ ] M4.4 Ratios and metadata: goto/line, branch/instruction,
+- [x] M4.4 Ratios and metadata: goto/line, branch/instruction,
       indirect/call, undefined/line, cyclomatic/instruction; level (O0/O3,
       plus Os if M2.4 runs), stripped, decompiler.
-- [ ] M4.5 Freeze schema: `features.yaml` lists every feature (about 55-70;
+- [x] M4.5 Freeze schema: `features.yaml` lists every feature (about 55-70;
       the proposal's "roughly 55"), its block (asm / cfg / c / ratio / meta),
       extractor, dtype, direction, and scope (`agnostic`, `ghidra_only`,
       `retdec_only`). No feature may invoke the compiler, run code, or read
       the source body. Rows excluded in the label protocol have no features.
-- [ ] M4.6 Leakage audit: correlate each feature with the label within a
+- [x] M4.6 Leakage audit: correlate each feature with the label within a
       single cell; flag any |r| > 0.95 for manual review.
       Done when: the full matrix is materialised, missing < 1%, and the
       blocks and scopes are selectable by name.
 
 ## M5 — Models and validation
 
-- [ ] M5.1 Splits, computed once and saved in `folds.csv`, reused by every
+- [x] M5.1 Splits, computed once and saved in `folds.csv`, reused by every
       model and by both decompilers:
       (a) primary: `GroupKFold(5)` on test_real by body hash, so all
       settings of a function and its exact duplicates share a fold;
@@ -249,64 +271,64 @@ start while M1 is in progress.
       repo folds; report micro and macro;
       (c) final: train on all of test_real, evaluate once on valid_real after
       M2.7. No tuning on valid_real.
-- [ ] M5.2 Preprocessing inside folds: median impute + standardise for LR/SVM;
+- [x] M5.2 Preprocessing inside folds: median impute + standardise for LR/SVM;
       no scaling for trees. No class weights by default; the threshold for F1
       and balanced accuracy is chosen in inner folds. If class weights are
       tried, Brier and ECE are reported only after M6.1 calibration.
-- [ ] M5.3 Four estimators: L2 logistic regression, RBF SVM, random forest,
+- [x] M5.3 Four estimators: L2 logistic regression, RBF SVM, random forest,
       histogram gradient boosting. Nested inner 3-fold grid over C, gamma,
       depth, trees, learning rate.
-- [ ] M5.4 Metrics: ROC-AUC, PR-AUC (primary), F1 and balanced accuracy at the
+- [x] M5.4 Metrics: ROC-AUC, PR-AUC (primary), F1 and balanced accuracy at the
       inner-fold threshold, Brier, ECE (10 bins).
-- [ ] M5.5 Baselines: majority class; logistic regression on optimization
+- [x] M5.5 Baselines: majority class; logistic regression on optimization
       level alone.
-- [ ] M5.6 Headline table: model x split x metric with bootstrap CIs
+- [x] M5.6 Headline table: model x split x metric with bootstrap CIs
       (1,000 resamples, clustered by repository). Model-vs-baseline
       differences use the same clustered bootstrap on the paired difference
       (no McNemar: rows of one function are not independent).
-- [ ] M5.7 Semantic-only evaluation: repeat M5.3-M5.6 on the compilable subset
+- [x] M5.7 Semantic-only evaluation: repeat M5.3-M5.6 on the compilable subset
       so `y = 0` means "compiles but wrong". Report both AUCs side by side.
-- [ ] M5.8 Ablations: asm-only, decompiler-only, no-metadata; report ΔAUC.
+- [x] M5.8 Ablations: asm-only, decompiler-only, no-metadata; report ΔAUC.
       Done when: the table is reproducible from `make results` and each cell
       has n and positive count.
 
 ## M6 — Calibration and router (RQ3, RQ4)
 
-- [ ] M6.1 Calibrate inside folds (isotonic; Platt as fallback), report
+- [x] M6.1 Calibrate inside folds (isotonic; Platt as fallback), report
       reliability diagrams before and after.
-- [ ] M6.2 Risk-coverage: pass rate among accepted functions at 50/70/90%
+- [x] M6.2 Risk-coverage: pass rate among accepted functions at 50/70/90%
       coverage, with CIs, against the cell's base rate.
-- [ ] M6.3 Router on the paired subset: route to RetDec when
+- [x] M6.3 Router on the paired subset: route to RetDec when
       `p_fail(Ghidra) - p_fail(RetDec) > margin`. Both probabilities come from
       models whose training folds exclude the function (shared `folds.csv`);
       the margin is tuned on inner folds only.
-- [ ] M6.4 Comparators: always-Ghidra, always-RetDec, best fixed tool (chosen
+- [x] M6.4 Comparators: always-Ghidra, always-RetDec, best fixed tool (chosen
       on training folds), oracle. Report the absolute oracle gap and the share
       closed, with CIs.
-- [ ] M6.5 Sanity: if the router does not beat the best fixed tool, report the
+- [x] M6.5 Sanity: if the router does not beat the best fixed tool, report the
       negative result and diagnose (calibration vs signal), do not re-tune on
       the test folds.
 
 ## M7 — RQ2 explanation
 
-- [ ] M7.1 Permutation importance (10 repeats) per feature block, on held-out
+- [x] M7.1 Permutation importance (10 repeats) per feature block, on held-out
       folds (block-level permutation, since counts and ratios are
       correlated).
-- [ ] M7.2 Feature-group ablation: CFG, instruction mix, decompiler artifacts,
+- [x] M7.2 Feature-group ablation: CFG, instruction mix, decompiler artifacts,
       Halstead, ratios, metadata.
-- [ ] M7.3 Cross-transfer: train O0, test O3 (level feature removed); train
+- [x] M7.3 Cross-transfer: train O0, test O3 (level feature removed); train
       Ghidra, test RetDec using only `agnostic` features, because
       Ghidra-only artifact tokens are always zero in RetDec output.
-- [ ] M7.4 Ten case studies: five false positives, five false negatives, with
+- [x] M7.4 Ten case studies: five false positives, five false negatives, with
       the decompiled body and the failing case (short excerpts only).
       Done when: each claim about "what drives failure" is backed by an
       ablation number, not by intuition.
 
 ## M8 — RQ5 human study
 
-- [ ] M8.1 Sampling: 120 functions in four predicted-probability bins (30
+- [x] M8.1 Sampling: 120 functions in four predicted-probability bins (30
       each), drawn only from held-out folds; record the sampling frame.
-- [ ] M8.2 Instrument: four 1-5 dimensions (control-flow clarity, naming, type
+- [x] M8.2 Instrument: four 1-5 dimensions (control-flow clarity, naming, type
       clarity, trust) with written anchors; randomised order; no probability
       shown; annotation sheet with function id only.
 - [ ] M8.3 Three annotators x 120 outputs = 360 ratings; one practice round of
@@ -315,12 +337,12 @@ start while M1 is in progress.
       adjudicate a 20-item subset and re-report.
 - [ ] M8.5 Analysis: Spearman correlation between readability and predicted
       failure, plus a cluster-robust check by function.
-- [ ] M8.6 Bias note: annotators are the authors; state it, keep the
+- [x] M8.6 Bias note: annotators are the authors; state it, keep the
       probability hidden, and treat RQ5 as exploratory.
 
 ## M9 — Report, poster, release
 
-- [ ] M9.1 Report (6-7 pages): introduction, related work, data and label
+- [x] M9.1 Report (6-7 pages): introduction, related work, data and label
       protocol, methods, evaluation, results, discussion, reflection,
       references. Related-work candidates to read and verify before citing:
       Liu & Wang, "How far we have come: testing decompilation correctness of
@@ -329,12 +351,12 @@ start while M1 is in progress.
       reference for Pelayo-Benedet et al. (2026).
 - [ ] M9.2 Figures (at least six): label base rates by cell, calibration
       curve, risk-coverage, permutation importance, router gain, RQ5 scatter.
-- [ ] M9.3 Tables: dataset summary, model comparison with CIs, ablation,
+- [x] M9.3 Tables: dataset summary, model comparison with CIs, ablation,
       routing.
 - [ ] M9.4 Poster 48 x 36 in, one-minute pitch rehearsed.
-- [ ] M9.5 Reproducibility: `requirements.txt`, Dockerfile for Ghidra/RetDec,
+- [x] M9.5 Reproducibility: `requirements.txt`, Dockerfile for Ghidra/RetDec,
       `make labels|features|models|figures`, fixed seeds, `runs/manifest.json`.
-- [ ] M9.6 Repository hygiene: `README` updated, `feasibility/` kept as the
+- [x] M9.6 Repository hygiene: `README` updated, `feasibility/` kept as the
       pilot record, licence note for ExeBench and for redistributed
       decompiled code; remove the course handout before making the repo
       public.
@@ -356,13 +378,13 @@ start while M1 is in progress.
 
 ## 3. Definition of done (course)
 
-- [ ] Three supervised families compared on the same splits, with a table.
-- [ ] At least one visualization in the report.
-- [ ] Report 6-7 pages, PDF, references for every claim.
+- [x] Three supervised families compared on the same splits, with a table.
+- [x] At least one visualization in the report.
+- [x] Report 6-7 pages, PDF, references for every claim.
 - [ ] Poster printed and pitch under one minute.
-- [ ] Code, labels, features, results and seeds in the repo; `make` reproduces
+- [x] Code, labels, features, results and seeds in the repo; `make` reproduces
       the tables from cached artifacts.
-- [ ] Proposal claims match what was actually run (if the matrix or target
+- [x] Proposal claims match what was actually run (if the matrix or target
       changes, say so in the report's methods section).
 
 ## 4. Ownership

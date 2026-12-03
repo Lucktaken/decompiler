@@ -20,7 +20,8 @@ figures: $(RUN)/results/figures/.figures-complete
 results: figures
 readability: $(RUN)/results/readability_design.json
 
-$(RUN)/labels.parquet: $(wildcard label/*.py label/*.h label/*.c label/*.java)
+# A run is a frozen cohort. Use a fresh RUN to evaluate changes to labeling.
+$(RUN)/labels.parquet:
 	$(PYTHON) -m label.pipeline --data $(DATA) --download --run-dir $(RUN) --jobs $(JOBS) --ghidra-workers $(GHIDRA_WORKERS) --retdec-workers $(RETDEC_WORKERS)
 
 $(RUN)/label_audit.json: $(RUN)/labels.parquet label/audit.py
@@ -44,7 +45,7 @@ size-transfer: $(RUN)/results/.models-complete
 	$(PYTHON) -m label.pipeline --data $(DATA) --download --splits test_real --limit 300 --levels Os --paired 0 --run-dir $(EXTENSION) --jobs $(JOBS) --ghidra-workers $(GHIDRA_WORKERS)
 	$(PYTHON) -m label.audit --run-dir $(EXTENSION)
 	$(PYTHON) -m features.extract --run-dir $(EXTENSION)
-	$(PYTHON) -m models.size_transfer --run-dir $(RUN) --extension $(EXTENSION)
+	$(PYTHON) -m models.size_transfer --run-dir $(RUN) --extension $(EXTENSION) --jobs $(JOBS)
 
 report poster: $(RUN)/results/figures/.figures-complete
 	$(PYTHON) -m reporting.deliverables --run-dir $(RUN) --out $(DELIVERABLES) --only $@

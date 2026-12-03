@@ -93,7 +93,8 @@ def risk_coverage(result, directory):
     ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     ax.set(xlabel="Fraction selected for acceptance", ylabel="Pass rate among accepted")
-    ax.legend(loc="lower left", ncol=2, prop={"size": 7.3}, columnspacing=1)
+    ax.legend(loc="upper center", bbox_to_anchor=(.5, -.32), ncol=3,
+              prop={"size": 7.3}, columnspacing=.9)
     save(fig, directory, "03_coverage")
 
 

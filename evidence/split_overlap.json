@@ -1,0 +1,8264 @@
+[
+  {
+    "record": "valid_real_0000",
+    "repo": "shucommon/little-routine",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0003",
+    "repo": "vinuesa/get_phylomarkers",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0005",
+    "repo": "slitvinov/uDeviceX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0006",
+    "repo": "neilslater/ru_ne_ne",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0009",
+    "repo": "kaostao/libowfat",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0010",
+    "repo": "DaoWen/hclib-debug",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0011",
+    "repo": "tiagoft/MCx02",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0012",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0013",
+    "repo": "Blackburn29/PsycoKernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0014",
+    "repo": "alexhilton/miscellaneous",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0015",
+    "repo": "KMU-embedded/mosbench-ext",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0016",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0020",
+    "repo": "OpenDA-Association/OpenDA",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0021",
+    "repo": "DimkaM/FUZIX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0024",
+    "repo": "sdruix/AutomaticParallelization",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0025",
+    "repo": "etch-squeeze/oss-v4.2-build2008",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0028",
+    "repo": "NEWPLAN/books",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0029",
+    "repo": "hajuuk/R7000",
+    "repo_overlap": true,
+    "body_hash_overlap": true
+  },
+  {
+    "record": "valid_real_0030",
+    "repo": "aapodoll/ARToolKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0031",
+    "repo": "Sable/Ostrich",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0032",
+    "repo": "scs/uclinux",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0033",
+    "repo": "gbour/kamailio",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0040",
+    "repo": "anindoasaha/php_nginx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0041",
+    "repo": "KMU-embedded/mosbench-ext",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0045",
+    "repo": "CLOUDS-Interactive-Documentary/RTCmix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0046",
+    "repo": "StructuralBioinformaticsLab/octree_example",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0052",
+    "repo": "narner/AudioKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0053",
+    "repo": "lenovo-a3-dev/kernel_lenovo_a3",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0054",
+    "repo": "COSC499Project/critic2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0057",
+    "repo": "PMAlgo/pmc-0.2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0058",
+    "repo": "turboscrew/rpi_stub",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0059",
+    "repo": "anindoasaha/php_nginx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0060",
+    "repo": "karakonjel/po-homework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0061",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0064",
+    "repo": "andrecosta90/algoritmo-genetico-c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0065",
+    "repo": "kwanty/sdrdab",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0066",
+    "repo": "Leont/rakudo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0068",
+    "repo": "azaka/puzzless60",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0069",
+    "repo": "UniStuttgart-VISUS/megamol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0071",
+    "repo": "FeiLi0211/432053414D504C4553",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0072",
+    "repo": "jani-hautamaki/gsim",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0073",
+    "repo": "fboucher9/meat",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0076",
+    "repo": "xxf1995/CS311-Computer-Graphics",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0077",
+    "repo": "pete4abw/scrub",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0079",
+    "repo": "10045125/xuggle-xuggler",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0080",
+    "repo": "Haldir65/AndroidRepo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0082",
+    "repo": "Ashwinning/libmv",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0083",
+    "repo": "WojciechMula/toys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0084",
+    "repo": "119/aircam-openwrt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0085",
+    "repo": "live-clones/luatex",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0086",
+    "repo": "PopCap/GameIdea",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0087",
+    "repo": "coder-guy22296/42-Fract-ol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0088",
+    "repo": "kreimanlab/CisRegulatoryCodes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0091",
+    "repo": "jesustilapia/lecture",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0092",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0094",
+    "repo": "phphy/C_HOW_TO_PROGRAM",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0095",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0096",
+    "repo": "tupelo-shen/my_test",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0097",
+    "repo": "vladyslavmakarov/ft_ls",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0098",
+    "repo": "PrashantJalan/CtoJVM",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0099",
+    "repo": "Gh0stblade/OpenTomb",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0100",
+    "repo": "bmybbs/bmybbs",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0102",
+    "repo": "joncampbell123/jarchdvd",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0103",
+    "repo": "FreeScienceCommunity/PLPlot",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0105",
+    "repo": "ferzkopp/SDL_gfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0106",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0108",
+    "repo": "JohnRThomas/opengl-examples",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0109",
+    "repo": "manthey/orbitalviewer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0110",
+    "repo": "4ment/physher",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0112",
+    "repo": "Physwf/physwf-x-lab",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0113",
+    "repo": "ObadiahCrowe/Edinburgh",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0114",
+    "repo": "atztogo/kspclib",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0115",
+    "repo": "frnjjq/learning_c_arm_neon",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0116",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0118",
+    "repo": "takaakiaoki/my-lammps",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0120",
+    "repo": "HongliYu/firefox-ios",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0122",
+    "repo": "nolink/algorithm",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0123",
+    "repo": "priikone/tempest-AM",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0124",
+    "repo": "UniStuttgart-VISUS/megamol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0125",
+    "repo": "elominp/BSQ",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0126",
+    "repo": "tecan/xchat-rt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0127",
+    "repo": "UniStuttgart-VISUS/megamol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0128",
+    "repo": "StructuralBioinformaticsLab/octree_example",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0129",
+    "repo": "PremiumGraphics/DirectView",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0130",
+    "repo": "ETrun/ETrun",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0131",
+    "repo": "molmod/molmod",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0135",
+    "repo": "victorliu/CAD2D",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0137",
+    "repo": "GaloisInc/saw-script",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0138",
+    "repo": "jencce/stuff",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0139",
+    "repo": "peterpengwei/HDLRevisit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0140",
+    "repo": "ferzkopp/SDL_gfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0142",
+    "repo": "bremond/siconos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0143",
+    "repo": "wuzhouhui/pearls",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0146",
+    "repo": "Asquera/rubyspec",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0147",
+    "repo": "alexhilton/miscellaneous",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0149",
+    "repo": "tenpercent/cp-sandbox",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0150",
+    "repo": "cr88192/bgbtech_misc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0151",
+    "repo": "cnr-isti-vclab/meshlab",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0153",
+    "repo": "JohannesBuchner/nfft",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0154",
+    "repo": "Sable/Ostrich",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0155",
+    "repo": "elominp/BSQ",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0157",
+    "repo": "FreeScienceCommunity/PLPlot",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0158",
+    "repo": "ernestyalumni/CompPhys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0160",
+    "repo": "UniStuttgart-VISUS/megamol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0163",
+    "repo": "slitvinov/uDeviceX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0164",
+    "repo": "alexhilton/miscellaneous",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0165",
+    "repo": "alexhilton/miscellaneous",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0166",
+    "repo": "LucianoFaretra/Varie",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0169",
+    "repo": "JasonVann/ComputerArchitecture",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0170",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0172",
+    "repo": "Asquera/rubyspec",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0173",
+    "repo": "raad00/uQlust-ver2.0",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0174",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0176",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0177",
+    "repo": "Surfingnet/piscine42",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0178",
+    "repo": "jeltz/rust-debian-package",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0179",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0182",
+    "repo": "jani-hautamaki/gsim",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0184",
+    "repo": "tobwes/bayesiannetwork",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0186",
+    "repo": "mbelicki/warp",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0188",
+    "repo": "gmassei/pynopticon",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0190",
+    "repo": "CLOUDS-Interactive-Documentary/RTCmix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0191",
+    "repo": "ferzkopp/SDL_gfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0192",
+    "repo": "victorliu/CAD2D",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0193",
+    "repo": "OSLL/pmover",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0194",
+    "repo": "acs9307/alib-c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0195",
+    "repo": "CLOUDS-Interactive-Documentary/RTCmix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0198",
+    "repo": "m-labs/mtk",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0199",
+    "repo": "klois/gpukdtree",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0201",
+    "repo": "BPI-SINOVOIP/BPI-Mainline-kernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0203",
+    "repo": "WojciechMula/toys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0204",
+    "repo": "libing403/LearningNotes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0205",
+    "repo": "dnnychan/aerodroid",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0207",
+    "repo": "jucimarjr/pca",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0208",
+    "repo": "iovisor/bpftrace",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0210",
+    "repo": "e-tang/topsig",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0211",
+    "repo": "andrecosta90/algoritmo-genetico-c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0216",
+    "repo": "james34602/JamesDSPManager",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0217",
+    "repo": "elsys/po-classwork",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0219",
+    "repo": "AlbertDeFusco/avogadro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0220",
+    "repo": "ilyaraz/falconn_polygon",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0221",
+    "repo": "jcaracciolo/Arqui2016",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0223",
+    "repo": "reezpatel/ansi-c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0227",
+    "repo": "hoelzro/lua-linenoise",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0228",
+    "repo": "nathan818fr/Epitech_Bistromathique",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0231",
+    "repo": "jdetter/Chronos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0235",
+    "repo": "Leont/rakudo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0237",
+    "repo": "ObadiahCrowe/Edinburgh",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0238",
+    "repo": "zrafa/pse",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0242",
+    "repo": "aapodoll/ARToolKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0244",
+    "repo": "KMU-embedded/mosbench-ext",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0246",
+    "repo": "asfadmin/ASF_MapReady",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0248",
+    "repo": "jasemi/nanite",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0249",
+    "repo": "AdrianArroyoCalle/lib3ds",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0250",
+    "repo": "DimkaM/FUZIX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0251",
+    "repo": "MarilyGunnersLab/MCCE",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0252",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0253",
+    "repo": "duncang/gpsins",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0254",
+    "repo": "BOGY/mujs",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0255",
+    "repo": "asfadmin/ASF_MapReady",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0257",
+    "repo": "AlbertDeFusco/avogadro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0264",
+    "repo": "wibbe/framework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0265",
+    "repo": "BharathTalloju/mission_RnD_my_submissions",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0268",
+    "repo": "monzie9000/rory",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0270",
+    "repo": "leieric/ImageProcessing",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0274",
+    "repo": "misty-fungus/ejudge-debian",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0275",
+    "repo": "iovisor/bpftrace",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0276",
+    "repo": "sdruix/AutomaticParallelization",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0277",
+    "repo": "NEWPLAN/books",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0278",
+    "repo": "muromec/qtopia-ezx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0279",
+    "repo": "apple/swift-clang",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0280",
+    "repo": "atten/zodiac",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0283",
+    "repo": "asfadmin/ASF_MapReady",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0284",
+    "repo": "AlbertDeFusco/avogadro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0285",
+    "repo": "foobnix/LirbiReader",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0286",
+    "repo": "adamdempsey90/linearwaves",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0287",
+    "repo": "gronki/slezanbear",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0288",
+    "repo": "96boards/linux",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0289",
+    "repo": "bbuchfink/diamond",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0291",
+    "repo": "asfadmin/ASF_MapReady",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0292",
+    "repo": "CLOUDS-Interactive-Documentary/RTCmix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0293",
+    "repo": "jani-hautamaki/gsim",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0295",
+    "repo": "ansgarphilippsen/dino",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0297",
+    "repo": "ManyBodyPhysics/CENS",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0301",
+    "repo": "dilawar/sesc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0302",
+    "repo": "ansgarphilippsen/dino",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0303",
+    "repo": "estrabd/qore",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0304",
+    "repo": "guonaihong/exercise",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0305",
+    "repo": "xxf1995/CS311-Computer-Graphics",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0308",
+    "repo": "LingboTang/Lingbo379",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0310",
+    "repo": "hajuuk/R7000",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0311",
+    "repo": "avr-aics-riken/Npatch",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0313",
+    "repo": "scienceopen/barron-optflow",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0315",
+    "repo": "victorliu/CAD2D",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0317",
+    "repo": "joezuntz/cmbview",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0320",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0323",
+    "repo": "5610110083/Safety-in-residential-project",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0327",
+    "repo": "COSC499Project/critic2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0329",
+    "repo": "phn/pytpm",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0330",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0331",
+    "repo": "kanner/KnR_solutions",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0332",
+    "repo": "Johny-C/smartwatch-repo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0333",
+    "repo": "robbertkrebbers/ch2o",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0335",
+    "repo": "xxf1995/CS311-Computer-Graphics",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0336",
+    "repo": "cea-sec/Sibyl",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0339",
+    "repo": "sharemind-sdk/cheaders",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0340",
+    "repo": "atztogo/kspclib",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0342",
+    "repo": "bmerry/casacore",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0343",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0344",
+    "repo": "cr88192/bgbtech_misc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0345",
+    "repo": "Kyoo32/NEXT2015-1",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0346",
+    "repo": "EXL/Gish",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0347",
+    "repo": "quchunguang/test",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0351",
+    "repo": "LTD-Beget/syncookied",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0352",
+    "repo": "sdruix/AutomaticParallelization",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0353",
+    "repo": "xianyi/OpenBLAS",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0354",
+    "repo": "ClaudioNahmad/Servicio-Social",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0355",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0357",
+    "repo": "xxf1995/CS311-Computer-Graphics",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0360",
+    "repo": "cnr-isti-vclab/meshlab",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0362",
+    "repo": "ducha-aiki/mods",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0363",
+    "repo": "demorest/mark5access",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0365",
+    "repo": "Stephane-T/fPOSIX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0366",
+    "repo": "ucsd-progsys/csolve",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0367",
+    "repo": "suhetao/stm32f4_flightcontrol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0368",
+    "repo": "wuzhouhui/pearls",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0370",
+    "repo": "ibm-s390-tools/s390-tools",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0373",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0374",
+    "repo": "peterpengwei/HDLRevisit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0375",
+    "repo": "peterpengwei/HDLRevisit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0377",
+    "repo": "119/aircam-openwrt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0378",
+    "repo": "abh/ezmlm-idx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0380",
+    "repo": "live-clones/luatex",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0384",
+    "repo": "FrontISTR/FrontISTR",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0385",
+    "repo": "michel2323/omp_amg",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0387",
+    "repo": "3L3N4/medusa",
+    "repo_overlap": false,
+    "body_hash_overlap": true
+  },
+  {
+    "record": "valid_real_0388",
+    "repo": "raad00/uQlust-ver2.0",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0389",
+    "repo": "jgadams/unicoder-1.0",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0390",
+    "repo": "iovisor/bpftrace",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0392",
+    "repo": "Amatullah/MiniProject",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0393",
+    "repo": "151706061/bender",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0394",
+    "repo": "xxf1995/CS311-Computer-Graphics",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0396",
+    "repo": "DeadDork/learning_c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0397",
+    "repo": "4ment/physher",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0398",
+    "repo": "88888yl/unix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0399",
+    "repo": "petosegan/krc-solutions",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0400",
+    "repo": "ansgarphilippsen/dino",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0401",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0404",
+    "repo": "nems-nctu/ip-spoofing",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0405",
+    "repo": "hajuuk/R7000",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0409",
+    "repo": "goracle/Wilson-Loops-C_version",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0410",
+    "repo": "slitvinov/uDeviceX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0411",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0413",
+    "repo": "96boards/linux",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0415",
+    "repo": "karthikbox/os",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0416",
+    "repo": "guonaihong/exercise",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0419",
+    "repo": "HeadhunterXamd/daala",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0421",
+    "repo": "8l/AutoCorres",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0422",
+    "repo": "nathan818fr/Epitech_Bistromathique",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0423",
+    "repo": "avr-aics-riken/Npatch",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0424",
+    "repo": "Ne02ptzero/msh",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0425",
+    "repo": "peterpengwei/HDLRevisit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0426",
+    "repo": "elominp/BSQ",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0428",
+    "repo": "dayoungles/2014_03_NETWORK_proj_chattingServer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0429",
+    "repo": "HeadhunterXamd/daala",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0430",
+    "repo": "james34602/JamesDSPManager",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0437",
+    "repo": "jani-hautamaki/gsim",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0438",
+    "repo": "abh/ezmlm-idx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0439",
+    "repo": "lamby/pkg-swi-prolog",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0440",
+    "repo": "libing403/LearningNotes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0441",
+    "repo": "loganmc10/mupen64plus-ae",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0443",
+    "repo": "Grumbel/rfactortools",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0444",
+    "repo": "vinuesa/get_phylomarkers",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0445",
+    "repo": "asfadmin/ASF_MapReady",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0446",
+    "repo": "mbelicki/warp",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0447",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0449",
+    "repo": "jucimarjr/pca",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0450",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0452",
+    "repo": "konstantin-psu/LanguagesAndLowLevelProgramming",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0457",
+    "repo": "RichardRohac/vulkan-halflife",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0459",
+    "repo": "prool/ccx_prool",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0461",
+    "repo": "holgern/pyyawt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0462",
+    "repo": "asfadmin/ASF_MapReady",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0463",
+    "repo": "narner/AudioKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0465",
+    "repo": "ilyaraz/falconn_polygon",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0467",
+    "repo": "morningsend/zkernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0468",
+    "repo": "ElwynWang/REMC",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0469",
+    "repo": "muromec/qtopia-ezx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0470",
+    "repo": "vlrk/dnsmasq",
+    "repo_overlap": true,
+    "body_hash_overlap": true
+  },
+  {
+    "record": "valid_real_0471",
+    "repo": "kgoins/crypto_syscall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0472",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0473",
+    "repo": "cr88192/bgbtech_misc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0474",
+    "repo": "briling/qm",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0475",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0476",
+    "repo": "LongY0529/C-programming",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0477",
+    "repo": "Edilbert/PLASIM",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0478",
+    "repo": "iegor/kdemultimedia",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0479",
+    "repo": "wibbe/framework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0481",
+    "repo": "naens/c-kr-exs",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0482",
+    "repo": "janscheidegger/alu-project",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0485",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0487",
+    "repo": "NEWPLAN/books",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0488",
+    "repo": "stanczyk/c.src",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0489",
+    "repo": "AE4317group07/paparazzi",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0490",
+    "repo": "dmt4/xbs",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0491",
+    "repo": "kzlin129/tt-gpl",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0494",
+    "repo": "JohnRThomas/opengl-examples",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0495",
+    "repo": "PrashantJalan/CtoJVM",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0496",
+    "repo": "iovisor/bpftrace",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0497",
+    "repo": "AndreasHassing/microc-to-webassembly",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0498",
+    "repo": "119/aircam-openwrt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0499",
+    "repo": "JasonVann/ComputerArchitecture",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0500",
+    "repo": "zning1994/practice",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0502",
+    "repo": "Kyoo32/NEXT2015-1",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0504",
+    "repo": "Haldir65/AndroidRepo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0505",
+    "repo": "BackupTheBerlios/heyu",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0508",
+    "repo": "wibbe/framework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0510",
+    "repo": "JeffsanC/uavs",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0511",
+    "repo": "DeadDork/learning_c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0514",
+    "repo": "RinusW/pilight",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0515",
+    "repo": "liweiliv/history",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0516",
+    "repo": "hrautila/matops",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0517",
+    "repo": "sdruix/AutomaticParallelization",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0518",
+    "repo": "8l/ucc-c-compiler",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0519",
+    "repo": "sdruix/AutomaticParallelization",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0520",
+    "repo": "manthey/orbitalviewer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0521",
+    "repo": "nsood/is8u256a",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0522",
+    "repo": "narner/AudioKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0523",
+    "repo": "rdeva31/tinygrind",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0525",
+    "repo": "yunghsianglu/CProgramExercise",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0526",
+    "repo": "Bladefidz/algorithm",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0528",
+    "repo": "tcreech/papi-4.0.0-64-solaris11.2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0529",
+    "repo": "radek-p/BSTools",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0531",
+    "repo": "Blackburn29/PsycoKernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0533",
+    "repo": "bremond/siconos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0534",
+    "repo": "maikodaraine/EnlightenmentUbuntu",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0536",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0537",
+    "repo": "VisualIdeation/vis5d--1.3.1",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0539",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0541",
+    "repo": "UniStuttgart-VISUS/megamol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0545",
+    "repo": "EchoLiao/minix-study",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0546",
+    "repo": "kieranhogan13/C",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0547",
+    "repo": "UniStuttgart-VISUS/megamol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0550",
+    "repo": "cr88192/bgbtech_misc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0551",
+    "repo": "atztogo/kspclib",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0552",
+    "repo": "IvanYakimov/huntl",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0553",
+    "repo": "prool/ccx_prool",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0554",
+    "repo": "inolen/redream",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0559",
+    "repo": "holgern/pyyawt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0560",
+    "repo": "muromec/qtopia-ezx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0562",
+    "repo": "bablon/libstring",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0563",
+    "repo": "Spike88888888/cross_test_1",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0564",
+    "repo": "ilyaraz/falconn_polygon",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0565",
+    "repo": "aunali1/Minix2.0.4-RPi",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0569",
+    "repo": "prool/ccx_prool",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0570",
+    "repo": "radek-p/BSTools",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0571",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0572",
+    "repo": "suhetao/stm32f4_flightcontrol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0574",
+    "repo": "james34602/JamesDSPManager",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0577",
+    "repo": "egroeper/referencer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0580",
+    "repo": "rlk/electro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0581",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0582",
+    "repo": "muromec/qtopia-ezx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0583",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0584",
+    "repo": "dennis-sheil/GLWallpaperService",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0585",
+    "repo": "lilianglaoding/codeprimer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0586",
+    "repo": "ansgarphilippsen/dino",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0587",
+    "repo": "scs/uclinux",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0588",
+    "repo": "xiaokeng/tcpl-exercise-answers",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0589",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0591",
+    "repo": "Asquera/rubyspec",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0593",
+    "repo": "ceyhunc/graphviz-win",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0594",
+    "repo": "sirhans/BM_CReverb",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0596",
+    "repo": "65apps/omim",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0597",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0598",
+    "repo": "65apps/omim",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0599",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0601",
+    "repo": "ZigFisher/FlyRouter",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0602",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0603",
+    "repo": "VisualIdeation/vis5d--1.3.1",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0604",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0605",
+    "repo": "5610110083/Safety-in-residential-project",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0606",
+    "repo": "janscheidegger/alu-project",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0609",
+    "repo": "chewbranca/sallyc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0610",
+    "repo": "tenpercent/cp-sandbox",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0612",
+    "repo": "muromec/qtopia-ezx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0614",
+    "repo": "AdrianArroyoCalle/lib3ds",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0615",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0616",
+    "repo": "filonik/cross_product",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0620",
+    "repo": "mersinvald/SUAI-1441-Labs",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0622",
+    "repo": "libing403/LearningNotes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0624",
+    "repo": "abaskind/hedrot",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0625",
+    "repo": "realnc/SDL_audiolib",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0626",
+    "repo": "eroicaleo/HEES",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0627",
+    "repo": "alexhilton/miscellaneous",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0630",
+    "repo": "nems-nctu/ip-spoofing",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0631",
+    "repo": "NEWPLAN/books",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0634",
+    "repo": "ShaunKarran/flash-project",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0635",
+    "repo": "ftschopp/programming-in-c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0636",
+    "repo": "zimmski/tirion",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0640",
+    "repo": "packetlss/aishack",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0642",
+    "repo": "prool/ccx_prool",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0643",
+    "repo": "dustinkirkland/ecryptfs-utils",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0644",
+    "repo": "Blackburn29/PsycoKernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0645",
+    "repo": "HeadhunterXamd/daala",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0646",
+    "repo": "marcelothebuilder/uri",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0648",
+    "repo": "WindyCitySDR/osmo-trx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0651",
+    "repo": "AmyBSOD/ToME-SX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0654",
+    "repo": "kadoma/fms",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0655",
+    "repo": "slitvinov/uDeviceX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0656",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0659",
+    "repo": "victorliu/CAD2D",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0660",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0662",
+    "repo": "Blackburn29/PsycoKernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0666",
+    "repo": "bitcraze/crazyflie-firmware",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0667",
+    "repo": "rlk/electro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0668",
+    "repo": "AlbertDeFusco/avogadro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0670",
+    "repo": "abinit/abinit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0671",
+    "repo": "aosm/gcc_42",
+    "repo_overlap": true,
+    "body_hash_overlap": true
+  },
+  {
+    "record": "valid_real_0673",
+    "repo": "kreimanlab/CisRegulatoryCodes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0676",
+    "repo": "jur/linux-2.2.1-ps2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0678",
+    "repo": "moki/The-C-Programming-Language-walkthrough",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0679",
+    "repo": "JohnRThomas/opengl-examples",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0680",
+    "repo": "ansgarphilippsen/dino",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0682",
+    "repo": "Ludricio/C_Utils",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0683",
+    "repo": "james34602/JamesDSPManager",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0685",
+    "repo": "inolen/redream",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0688",
+    "repo": "rlk/electro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0689",
+    "repo": "mirror/pcsx2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0690",
+    "repo": "marcelothebuilder/uri",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0691",
+    "repo": "infinitycoding/mercury",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0692",
+    "repo": "FrontISTR/FrontISTR",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0693",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0696",
+    "repo": "aapodoll/ARToolKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0697",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0698",
+    "repo": "urmyfaith/roadofios",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0699",
+    "repo": "0-wiz-0/bgfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0702",
+    "repo": "libing403/LearningNotes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0703",
+    "repo": "HeadhunterXamd/daala",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0707",
+    "repo": "jassam/falab",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0709",
+    "repo": "vinuesa/get_phylomarkers",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0710",
+    "repo": "StructuralBioinformaticsLab/octree_example",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0713",
+    "repo": "Gnouc/rakudo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0715",
+    "repo": "PremiumGraphics/DirectView",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0717",
+    "repo": "AlbertDeFusco/avogadro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0718",
+    "repo": "x893/codec2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0719",
+    "repo": "geni-lab/ros_open_ear",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0720",
+    "repo": "elsys/po-homework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0721",
+    "repo": "czfshine/my_oj",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0722",
+    "repo": "Xiug/Libft",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0723",
+    "repo": "DamiaX/Crypt-decrypt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0725",
+    "repo": "victorliu/CAD2D",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0727",
+    "repo": "cdfassnacht/CodeCDF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0729",
+    "repo": "WojciechMula/toys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0730",
+    "repo": "NEWPLAN/books",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0731",
+    "repo": "MichaelClerx/libcellml",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0732",
+    "repo": "sdruix/AutomaticParallelization",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0733",
+    "repo": "startcode/apollo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0734",
+    "repo": "Johny-C/smartwatch-repo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0735",
+    "repo": "Leont/rakudo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0737",
+    "repo": "bitcraze/crazyflie-firmware",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0738",
+    "repo": "ferzkopp/SDL_gfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0739",
+    "repo": "HongweiQin/holdem-poker-emulator",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0742",
+    "repo": "elliotchance/c2go",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0743",
+    "repo": "goldsborough/tssx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0744",
+    "repo": "camsci/meteor-pi",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0745",
+    "repo": "VisualIdeation/vis5d--1.3.1",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0746",
+    "repo": "BPI-SINOVOIP/BPI-Mainline-kernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0747",
+    "repo": "bitcraze/crazyflie-firmware",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0748",
+    "repo": "CLOUDS-Interactive-Documentary/RTCmix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0749",
+    "repo": "ferzkopp/SDL_gfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0752",
+    "repo": "sharemind-sdk/cheaders",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0753",
+    "repo": "shucommon/little-routine",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0754",
+    "repo": "UniStuttgart-VISUS/megamol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0755",
+    "repo": "manthey/orbitalviewer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0757",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0758",
+    "repo": "119/aircam-openwrt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0760",
+    "repo": "ferzkopp/SDL_gfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0761",
+    "repo": "j003918/code_bak",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0763",
+    "repo": "ferzkopp/SDL_gfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0764",
+    "repo": "cr88192/bgbtech_misc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0765",
+    "repo": "IvanYakimov/huntl",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0766",
+    "repo": "finlay-liu/OJ",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0768",
+    "repo": "kaostao/libowfat",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0770",
+    "repo": "sdruix/AutomaticParallelization",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0772",
+    "repo": "ferzkopp/SDL_gfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0773",
+    "repo": "DeadDork/learning_c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0775",
+    "repo": "live-clones/luatex",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0777",
+    "repo": "Blackburn29/PsycoKernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0778",
+    "repo": "OSLL/pmover",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0779",
+    "repo": "sean-brandt/tinymush",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0783",
+    "repo": "rhae/poly2reg",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0785",
+    "repo": "UniStuttgart-VISUS/megamol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0786",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0787",
+    "repo": "LongY0529/C-programming",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0789",
+    "repo": "startcode/apollo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0790",
+    "repo": "5610110083/Safety-in-residential-project",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0791",
+    "repo": "CLOUDS-Interactive-Documentary/RTCmix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0792",
+    "repo": "bitcraze/crazyflie-firmware",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0796",
+    "repo": "VisualIdeation/vis5d--1.3.1",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0798",
+    "repo": "pcubillos/pytips",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0799",
+    "repo": "ShaunKarran/flash-project",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0802",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0803",
+    "repo": "CLOUDS-Interactive-Documentary/RTCmix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0804",
+    "repo": "AlbertDeFusco/avogadro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0805",
+    "repo": "Sniper/MIPS-Emulator",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0806",
+    "repo": "Bersaelor/D2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0808",
+    "repo": "8l/AutoCorres",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0809",
+    "repo": "Sampas/bm3dcl",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0810",
+    "repo": "hoelzro/lua-linenoise",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0813",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0814",
+    "repo": "LucianoFaretra/Varie",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0816",
+    "repo": "StructuralBioinformaticsLab/octree_example",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0817",
+    "repo": "jjphatt/polyglot-dev",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0818",
+    "repo": "StructuralBioinformaticsLab/octree_example",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0820",
+    "repo": "adeshmukh/learntosolveit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0821",
+    "repo": "Rosalila/DGRealidadAumentada",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0822",
+    "repo": "MAC300-2-2014/MatrizesOrtogonais",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0823",
+    "repo": "willempx/verifast",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0824",
+    "repo": "jbush001/NyuziProcessor",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0826",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0827",
+    "repo": "cpmpercussion/MetaLonsdale",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0828",
+    "repo": "kernelhcy/swiftd",
+    "repo_overlap": false,
+    "body_hash_overlap": true
+  },
+  {
+    "record": "valid_real_0830",
+    "repo": "Ne02ptzero/msh",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0831",
+    "repo": "cnr-isti-vclab/meshlab",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0832",
+    "repo": "bmerry/casacore",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0833",
+    "repo": "nems-nctu/ip-spoofing",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0835",
+    "repo": "link4all/20170920openwrt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0836",
+    "repo": "tupelo-shen/my_test",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0837",
+    "repo": "bad54000/benchmark",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0838",
+    "repo": "vinuesa/get_phylomarkers",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0839",
+    "repo": "ducha-aiki/mods",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0841",
+    "repo": "Gh0stblade/OpenTomb",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0843",
+    "repo": "jasonleaster/Pointer-On-C",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0844",
+    "repo": "czlc/ejoy2d",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0846",
+    "repo": "PiratJones/tvheadend",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0847",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0848",
+    "repo": "frigaut/yorick-imutil",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0849",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0850",
+    "repo": "StructuralBioinformaticsLab/octree_example",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0851",
+    "repo": "PiratJones/tvheadend",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0852",
+    "repo": "nathan818fr/Epitech_Bistromathique",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0854",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0855",
+    "repo": "peterpengwei/HDLRevisit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0856",
+    "repo": "robbertkrebbers/ch2o",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0857",
+    "repo": "vincent040/lab",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0858",
+    "repo": "janscheidegger/alu-project",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0860",
+    "repo": "c64kernal/OpenSubdiv",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0861",
+    "repo": "gbour/kamailio",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0863",
+    "repo": "doc-cloud/ds",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0864",
+    "repo": "jucimarjr/pca",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0865",
+    "repo": "Leont/rakudo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0866",
+    "repo": "libing403/LearningNotes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0867",
+    "repo": "KMU-embedded/mosbench-ext",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0868",
+    "repo": "ZHYfeng/malicious-code-conceal",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0870",
+    "repo": "kubrickfr/darktable",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0871",
+    "repo": "MichaelClerx/libcellml",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0873",
+    "repo": "gearbench/Askatu",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0877",
+    "repo": "asfadmin/ASF_MapReady",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0878",
+    "repo": "tcreech/papi-4.0.0-64-solaris11.2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0879",
+    "repo": "metaliciouz/kandrtcpl",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0880",
+    "repo": "jevinskie/shakespeer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0881",
+    "repo": "Eiamnacken/Semester2HLC",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0882",
+    "repo": "wprzyb/Lampky",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0883",
+    "repo": "iegor/kdenetwork",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0884",
+    "repo": "xxf1995/CS311-Computer-Graphics",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0885",
+    "repo": "larmel/c-compiler",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0886",
+    "repo": "kubrickfr/darktable",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0887",
+    "repo": "loganmc10/mupen64plus-ae",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0888",
+    "repo": "michel2323/omp_amg",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0890",
+    "repo": "OSLL/pmover",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0891",
+    "repo": "jur/linux-2.2.1-ps2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0894",
+    "repo": "8l/AutoCorres",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0895",
+    "repo": "jbush001/NyuziProcessor",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0897",
+    "repo": "loganmc10/mupen64plus-ae",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0899",
+    "repo": "sergev/vak-opensource",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0900",
+    "repo": "karvonz/Mandelbrot",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0907",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0909",
+    "repo": "TacOS-team/tacos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0913",
+    "repo": "AdrianArroyoCalle/lib3ds",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0914",
+    "repo": "ioangogo/space-nerds-in-space",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0916",
+    "repo": "FreakTheMighty/linux-track",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0917",
+    "repo": "jani-hautamaki/gsim",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0920",
+    "repo": "Eric89GXL/scipy",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0921",
+    "repo": "muromec/qtopia-ezx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0922",
+    "repo": "JasonVann/ComputerArchitecture",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0924",
+    "repo": "CLOUDS-Interactive-Documentary/RTCmix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0925",
+    "repo": "jucimarjr/pca",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0926",
+    "repo": "8l/ucc-c-compiler",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0927",
+    "repo": "dmt4/xbs",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0930",
+    "repo": "stanczyk/c.src",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0931",
+    "repo": "Grauniad/valgrind",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0932",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0933",
+    "repo": "YifanCheng/VIC",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0934",
+    "repo": "newsource-trem/darkengine_bba",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0935",
+    "repo": "MichaelClerx/libcellml",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0936",
+    "repo": "JasonVann/ComputerArchitecture",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0938",
+    "repo": "dengue8830/sudoku",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0939",
+    "repo": "aapodoll/ARToolKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0941",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0942",
+    "repo": "JakubBartoszewicz/MUFASA",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0943",
+    "repo": "avsm/xen-unstable",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0945",
+    "repo": "ilyaraz/falconn_polygon",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0946",
+    "repo": "avr-aics-riken/Npatch",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0948",
+    "repo": "tupelo-shen/my_test",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0950",
+    "repo": "WojciechMula/toys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0952",
+    "repo": "iovisor/bpftrace",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0958",
+    "repo": "ILiebhardt/darktable",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0959",
+    "repo": "sugao516/gltron-code",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0960",
+    "repo": "bremond/siconos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0961",
+    "repo": "martinling/imusim",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0963",
+    "repo": "peterpengwei/HDLRevisit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0965",
+    "repo": "tcreech/papi-4.0.0-64-solaris11.2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0966",
+    "repo": "philres/nextgenmap-lr",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0968",
+    "repo": "xxf1995/CS311-Computer-Graphics",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0971",
+    "repo": "DeadWitcher/amber-de0-nano",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0973",
+    "repo": "jpdarago/juampi-os",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0974",
+    "repo": "prool/ccx_prool",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0976",
+    "repo": "bmerry/casacore",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0977",
+    "repo": "kervinck/floyd",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0979",
+    "repo": "mspublic/openair4G-mirror",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0980",
+    "repo": "gemusehaken/sunflower-simulator",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0981",
+    "repo": "ferzkopp/SDL_gfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0982",
+    "repo": "avsm/xen-unstable",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0984",
+    "repo": "Celli119/ssimrenderer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0987",
+    "repo": "phphy/C_HOW_TO_PROGRAM",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0991",
+    "repo": "irawoodring/343",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0994",
+    "repo": "mbelicki/warp",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0995",
+    "repo": "alpertron/calculators",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0996",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0998",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_0999",
+    "repo": "lavratti/TDE_2_Prog",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1000",
+    "repo": "ZHYfeng/malicious-code-conceal",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1001",
+    "repo": "huangwenjun06/libvpx_mips",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1003",
+    "repo": "victorliu/CAD2D",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1004",
+    "repo": "camsci/meteor-pi",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1005",
+    "repo": "AdrianArroyoCalle/lib3ds",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1006",
+    "repo": "0patch/Yate-YateBTS",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1008",
+    "repo": "dmt4/xbs",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1009",
+    "repo": "jani-hautamaki/gsim",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1010",
+    "repo": "zning1994/practice",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1011",
+    "repo": "urkopineda/system-programming-c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1012",
+    "repo": "tupelo-shen/my_test",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1014",
+    "repo": "ilyaraz/falconn_polygon",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1015",
+    "repo": "Asquera/rubyspec",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1016",
+    "repo": "hajuuk/R7000",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1020",
+    "repo": "gozfree/libraries",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1021",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1022",
+    "repo": "jgadams/unicoder-1.0",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1023",
+    "repo": "elliotchance/c2go",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1024",
+    "repo": "BackupTheBerlios/heyu",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1025",
+    "repo": "etch-squeeze/oss-v4.2-build2008",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1027",
+    "repo": "AlexIljin/oo2c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1029",
+    "repo": "geni-lab/ros_open_ear",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1030",
+    "repo": "live-clones/luatex",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1031",
+    "repo": "LongY0529/C-programming",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1032",
+    "repo": "Surfingnet/piscine42",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1033",
+    "repo": "ansgarphilippsen/dino",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1034",
+    "repo": "neffo/conMSN",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1035",
+    "repo": "MichaelClerx/libcellml",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1036",
+    "repo": "aapodoll/ARToolKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1037",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1039",
+    "repo": "hezhengyu/max-flow",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1040",
+    "repo": "CLOUDS-Interactive-Documentary/RTCmix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1044",
+    "repo": "jani-hautamaki/gsim",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1046",
+    "repo": "AmyBSOD/ToME-SX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1048",
+    "repo": "chris-se/dietlibc-packaging",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1049",
+    "repo": "JohannesBuchner/nfft",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1050",
+    "repo": "radek-p/BSTools",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1051",
+    "repo": "Lafriks/mupdf",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1052",
+    "repo": "AvinashPatil/3d0c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1053",
+    "repo": "0x1mason/GribApi.XP",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1054",
+    "repo": "88888yl/unix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1055",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1057",
+    "repo": "insidegui/flux",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1058",
+    "repo": "hanxiaomax/KRC_exercise",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1059",
+    "repo": "c64kernal/OpenSubdiv",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1060",
+    "repo": "DanielJHardy/AIETerm2Projects",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1061",
+    "repo": "duncang/gpsins",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1062",
+    "repo": "ntop/n2n",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1063",
+    "repo": "inolen/redream",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1064",
+    "repo": "FreakTheMighty/linux-track",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1065",
+    "repo": "pipcet/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1067",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1068",
+    "repo": "x893/codec2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1069",
+    "repo": "ILiebhardt/darktable",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1070",
+    "repo": "DeadDork/learning_c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1071",
+    "repo": "aapodoll/ARToolKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1072",
+    "repo": "AbhinavMadahar/Amish-Tech-Support",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1073",
+    "repo": "KMU-embedded/mosbench-ext",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1074",
+    "repo": "AlbertDeFusco/avogadro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1075",
+    "repo": "mbelicki/warp",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1076",
+    "repo": "bill-cotton/XFITSview",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1077",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1079",
+    "repo": "DeadDork/learning_c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1081",
+    "repo": "VisualIdeation/vis5d--1.3.1",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1082",
+    "repo": "execunix/vinos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1083",
+    "repo": "tenpercent/cp-sandbox",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1084",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1085",
+    "repo": "atsidaev/FUZIX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1086",
+    "repo": "AdrianArroyoCalle/lib3ds",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1088",
+    "repo": "emilydolson/forestcat",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1089",
+    "repo": "libing403/LearningNotes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1091",
+    "repo": "DeLaSalleUniversity-Manila/LBYEC72_AY_2015_16",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1092",
+    "repo": "StructuralBioinformaticsLab/octree_example",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1094",
+    "repo": "jeltz/rust-debian-package",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1095",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1097",
+    "repo": "danstadelmann/DSVB",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1099",
+    "repo": "TommesDee/cpachecker",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1100",
+    "repo": "mirror/pcsx2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1102",
+    "repo": "REPLAY5/i2cLCD.net",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1103",
+    "repo": "BPI-SINOVOIP/BPI-Mainline-kernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1104",
+    "repo": "boywert/Rockstar-cubep3m",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1105",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1108",
+    "repo": "rpereira-dev/ENSIIE",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1110",
+    "repo": "Eric89GXL/scipy",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1112",
+    "repo": "samplet/jsonny",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1113",
+    "repo": "Haldir65/AndroidRepo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1115",
+    "repo": "live-clones/luatex",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1116",
+    "repo": "briling/qm",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1117",
+    "repo": "neilbrown/edlib",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1118",
+    "repo": "88888yl/unix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1119",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1120",
+    "repo": "4ment/physher",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1121",
+    "repo": "Mugurell/Learning",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1122",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1129",
+    "repo": "ilyaraz/falconn_polygon",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1130",
+    "repo": "JayWalker512/Game_of_Life",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1131",
+    "repo": "trfiladelfo/tdk",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1132",
+    "repo": "takaakiaoki/my-lammps",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1135",
+    "repo": "vincho7012/po-homework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1137",
+    "repo": "dbusan/ucp",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1139",
+    "repo": "bablon/libstring",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1140",
+    "repo": "luciferfran/codigos-luciferfran",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1141",
+    "repo": "yunghsianglu/CProgramExercise",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1143",
+    "repo": "avr-aics-riken/Npatch",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1145",
+    "repo": "17twenty/radare2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1148",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1149",
+    "repo": "hellobbn/C-X_NEW",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1151",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1152",
+    "repo": "Gh0stblade/OpenTomb",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1153",
+    "repo": "aapodoll/ARToolKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1154",
+    "repo": "Rosalila/DGRealidadAumentada",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1156",
+    "repo": "briling/qm",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1157",
+    "repo": "james34602/JamesDSPManager",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1158",
+    "repo": "briling/qm",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1159",
+    "repo": "UniStuttgart-VISUS/megamol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1161",
+    "repo": "tenpercent/cp-sandbox",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1164",
+    "repo": "221V/kphp-kdb",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1165",
+    "repo": "nems-nctu/ip-spoofing",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1167",
+    "repo": "EXL/Gish",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1168",
+    "repo": "ferzkopp/SDL_gfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1169",
+    "repo": "PremiumGraphics/DirectView",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1171",
+    "repo": "google-code/bitfighter",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1172",
+    "repo": "cpmpercussion/MetaLonsdale",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1173",
+    "repo": "libing403/LearningNotes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1174",
+    "repo": "geni-lab/ros_open_ear",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1177",
+    "repo": "victorliu/CAD2D",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1178",
+    "repo": "HongliYu/firefox-ios",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1179",
+    "repo": "StructuralBioinformaticsLab/octree_example",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1180",
+    "repo": "jrialland/jrc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1181",
+    "repo": "Blackburn29/PsycoKernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1182",
+    "repo": "mctully/tntbasic",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1184",
+    "repo": "pedrovbeltran/8051",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1185",
+    "repo": "NEWPLAN/books",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1186",
+    "repo": "asfadmin/ASF_MapReady",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1187",
+    "repo": "Amatullah/MiniProject",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1188",
+    "repo": "jani-hautamaki/gsim",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1189",
+    "repo": "davidmilligan/MLVFS",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1190",
+    "repo": "live-clones/luatex",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1191",
+    "repo": "geni-lab/ros_open_ear",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1192",
+    "repo": "BackupTheBerlios/heyu",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1193",
+    "repo": "BPI-SINOVOIP/BPI-Mainline-kernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1194",
+    "repo": "zrafa/pse",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1195",
+    "repo": "peterpengwei/HDLRevisit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1196",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1199",
+    "repo": "willempx/verifast",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1200",
+    "repo": "c64kernal/OpenSubdiv",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1201",
+    "repo": "suhetao/stm32f4_flightcontrol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1202",
+    "repo": "Eden55555/code-in-c-language",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1203",
+    "repo": "hajuuk/R7000",
+    "repo_overlap": true,
+    "body_hash_overlap": true
+  },
+  {
+    "record": "valid_real_1204",
+    "repo": "hanxiaomax/KRC_exercise",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1209",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1211",
+    "repo": "Gh0stblade/OpenTomb",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1212",
+    "repo": "FrontISTR/FrontISTR",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1214",
+    "repo": "atztogo/kspclib",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1215",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1216",
+    "repo": "AlbertDeFusco/avogadro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1218",
+    "repo": "jucimarjr/pca",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1219",
+    "repo": "0x1mason/GribApi.XP",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1220",
+    "repo": "BartokW/sagetv",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1221",
+    "repo": "sdruix/AutomaticParallelization",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1222",
+    "repo": "joezuntz/cmbview",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1223",
+    "repo": "mesmerli/mckerneltw",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1224",
+    "repo": "bitcraze/crazyflie-firmware",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1225",
+    "repo": "JohnRThomas/opengl-examples",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1226",
+    "repo": "sdruix/AutomaticParallelization",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1227",
+    "repo": "goldsborough/tssx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1228",
+    "repo": "Dixon3/lammps",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1229",
+    "repo": "WojciechMula/toys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1230",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1232",
+    "repo": "dennis-sheil/GLWallpaperService",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1236",
+    "repo": "ducha-aiki/mods",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1238",
+    "repo": "dennis-sheil/GLWallpaperService",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1239",
+    "repo": "atztogo/kspclib",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1241",
+    "repo": "adamkovics/atmosphere",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1242",
+    "repo": "AdrianArroyoCalle/lib3ds",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1243",
+    "repo": "peterpengwei/HDLRevisit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1244",
+    "repo": "ZigFisher/FlyRouter",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1245",
+    "repo": "abh/ezmlm-idx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1246",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1249",
+    "repo": "manthey/orbitalviewer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1250",
+    "repo": "ceyhunc/graphviz-win",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1251",
+    "repo": "ArcherSys/ArcherSys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1254",
+    "repo": "bioinfo-ut/GenomeTester4",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1255",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1259",
+    "repo": "michel2323/omp_amg",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1262",
+    "repo": "libing403/LearningNotes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1263",
+    "repo": "adamdempsey90/linearwaves",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1264",
+    "repo": "Jappsy/jappsy",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1265",
+    "repo": "ntop/n2n",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1266",
+    "repo": "8l/AutoCorres",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1267",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1268",
+    "repo": "rpereira-dev/ENSIIE",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1269",
+    "repo": "xiaokeng/tcpl-exercise-answers",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1271",
+    "repo": "jhbsz/OSI-OS",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1273",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1275",
+    "repo": "96boards/linux",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1278",
+    "repo": "janscheidegger/alu-project",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1281",
+    "repo": "straceX/Ectoplasm",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1282",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1283",
+    "repo": "AntonMirgorod/Redcode",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1286",
+    "repo": "ferzkopp/SDL_gfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1287",
+    "repo": "DavadDi/AsyncNet",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1289",
+    "repo": "nettings/drc-fir",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1290",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1291",
+    "repo": "DeLaSalleUniversity-Manila/LBYEC72_AY_2015_16",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1292",
+    "repo": "roatienza/C-Programming",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1294",
+    "repo": "GaloisInc/saw-script",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1295",
+    "repo": "monzie9000/rory",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1296",
+    "repo": "scs/uclinux",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1298",
+    "repo": "atten/zodiac",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1299",
+    "repo": "PremiumGraphics/DirectView",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1303",
+    "repo": "Sentimentron/DBSCAN-Cluster",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1304",
+    "repo": "EXL/Gish",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1305",
+    "repo": "ensc/cfailban",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1306",
+    "repo": "elominp/BSQ",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1307",
+    "repo": "Blackburn29/PsycoKernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1308",
+    "repo": "victorliu/CAD2D",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1309",
+    "repo": "wibbe/framework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1310",
+    "repo": "unisx/motsognir",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1312",
+    "repo": "8l/AutoCorres",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1314",
+    "repo": "aapodoll/ARToolKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1317",
+    "repo": "rlk/electro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1318",
+    "repo": "UniStuttgart-VISUS/megamol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1319",
+    "repo": "prjemian/lake",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1320",
+    "repo": "link4all/20170920openwrt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1321",
+    "repo": "victorliu/CAD2D",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1322",
+    "repo": "bbuchfink/diamond",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1323",
+    "repo": "PremiumGraphics/DirectView",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1324",
+    "repo": "dilawar/sesc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1327",
+    "repo": "Mixser/tutorials",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1328",
+    "repo": "4doemaster/openembedded",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1329",
+    "repo": "packetlss/aishack",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1330",
+    "repo": "119/aircam-openwrt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1331",
+    "repo": "MichaelClerx/libcellml",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1332",
+    "repo": "prool/ccx_prool",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1335",
+    "repo": "bremond/siconos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1336",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1337",
+    "repo": "xianyi/OpenBLAS",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1338",
+    "repo": "MichaelClerx/libcellml",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1339",
+    "repo": "DanielJHardy/AIETerm2Projects",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1340",
+    "repo": "nerimarcelo/lpiii",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1341",
+    "repo": "Stephane-T/fPOSIX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1343",
+    "repo": "aapodoll/ARToolKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1344",
+    "repo": "8l/AutoCorres",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1345",
+    "repo": "iovisor/bpftrace",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1349",
+    "repo": "Mugurell/Learning",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1353",
+    "repo": "fahadsiddiqui3/C_CodeCollection",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1354",
+    "repo": "peterpengwei/HDLRevisit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1355",
+    "repo": "UniStuttgart-VISUS/megamol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1358",
+    "repo": "JonSteinn/Kattis-Solutions",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1359",
+    "repo": "rpereira-dev/ENSIIE",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1361",
+    "repo": "victorliu/CAD2D",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1362",
+    "repo": "PremiumGraphics/DirectView",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1363",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1364",
+    "repo": "YifanCheng/VIC",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1366",
+    "repo": "cpmpercussion/MetaLonsdale",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1367",
+    "repo": "cran/mprobit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1372",
+    "repo": "aapodoll/ARToolKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1374",
+    "repo": "ilyaraz/falconn_polygon",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1375",
+    "repo": "Washington-University/workbench",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1376",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1377",
+    "repo": "Devronium/ConceptApplicationServer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1378",
+    "repo": "Cnidarias/al-go-rithms",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1379",
+    "repo": "Dixon3/lammps",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1380",
+    "repo": "BytesGalore/PetersRIOT",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1381",
+    "repo": "victorliu/CAD2D",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1383",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1384",
+    "repo": "google-code/btcrack-open-source",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1388",
+    "repo": "link4all/20170920openwrt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1389",
+    "repo": "hezhengyu/max-flow",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1390",
+    "repo": "briling/qm",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1391",
+    "repo": "austensatterlee/VOSIMSynth",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1395",
+    "repo": "metaliciouz/kandrtcpl",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1399",
+    "repo": "ilyaraz/falconn_polygon",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1400",
+    "repo": "0patch/Yate-YateBTS",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1401",
+    "repo": "alnvdl/Life",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1403",
+    "repo": "iiag/iiag-legacy",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1405",
+    "repo": "jedisct1/c-ipcrypt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1406",
+    "repo": "metaliciouz/kandrtcpl",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1407",
+    "repo": "loganmc10/mupen64plus-ae",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1411",
+    "repo": "WojciechMula/toys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1412",
+    "repo": "xxf1995/CS311-Computer-Graphics",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1413",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1414",
+    "repo": "EtchedPixels/FUZIX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1417",
+    "repo": "her0m31/Studys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1419",
+    "repo": "foobnix/LirbiReader",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1420",
+    "repo": "EXL/Gish",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1422",
+    "repo": "bill-cotton/XFITSview",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1424",
+    "repo": "HenrikSamuelsson/Programming-in-C",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1426",
+    "repo": "mohangorai/Collection",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1427",
+    "repo": "FreakTheMighty/linux-track",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1428",
+    "repo": "TatsuMaster/Tatsu-Development-Kit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1432",
+    "repo": "ETrun/ETrun",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1434",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1435",
+    "repo": "hajuuk/R7000",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1436",
+    "repo": "libing403/LearningNotes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1441",
+    "repo": "mirror/pcsx2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1442",
+    "repo": "Gh0stblade/OpenTomb",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1445",
+    "repo": "muromec/linux-ezxdev",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1446",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1448",
+    "repo": "Stephane-T/fPOSIX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1449",
+    "repo": "119/aircam-openwrt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1450",
+    "repo": "jcaracciolo/Arqui2016",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1451",
+    "repo": "TacOS-team/tacos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1452",
+    "repo": "ilyaraz/falconn_polygon",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1453",
+    "repo": "HongliYu/firefox-ios",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1456",
+    "repo": "WojciechMula/toys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1458",
+    "repo": "ferzkopp/SDL_gfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1460",
+    "repo": "88888yl/unix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1462",
+    "repo": "VisualIdeation/vis5d--1.3.1",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1463",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1466",
+    "repo": "viktorianer/applied-computer-science-htw-berlin",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1468",
+    "repo": "mbelicki/warp",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1469",
+    "repo": "atztogo/kspclib",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1472",
+    "repo": "Reyets/SI3_G2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1474",
+    "repo": "karvonz/Mandelbrot",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1476",
+    "repo": "bill-cotton/XFITSview",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1477",
+    "repo": "alexandru-elisei/hdd_simulation",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1480",
+    "repo": "anicusan/get_next_line",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1481",
+    "repo": "JohnRThomas/opengl-examples",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1484",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1485",
+    "repo": "her0m31/Studys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1487",
+    "repo": "iovisor/bpftrace",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1488",
+    "repo": "ntop/n2n",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1489",
+    "repo": "OceanPARCELS/parcels",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1491",
+    "repo": "manthey/orbitalviewer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1492",
+    "repo": "JasonVann/ComputerArchitecture",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1493",
+    "repo": "119/aircam-openwrt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1496",
+    "repo": "EXL/Gish",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1498",
+    "repo": "ers35/luakernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1501",
+    "repo": "priikone/tempest-AM",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1502",
+    "repo": "sdruix/AutomaticParallelization",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1503",
+    "repo": "ColinIanKing/stress-ng",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1504",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1505",
+    "repo": "UniStuttgart-VISUS/megamol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1508",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1513",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1514",
+    "repo": "lilianglaoding/codeprimer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1516",
+    "repo": "Ne02ptzero/puissance4",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1517",
+    "repo": "EtchedPixels/FUZIX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1519",
+    "repo": "avsm/xen-unstable",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1520",
+    "repo": "zimmski/tirion",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1525",
+    "repo": "straceX/Ectoplasm",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1526",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": true
+  },
+  {
+    "record": "valid_real_1527",
+    "repo": "8l/AutoCorres",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1529",
+    "repo": "bablon/libstring",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1531",
+    "repo": "jetuk/pyspei",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1532",
+    "repo": "cnr-isti-vclab/meshlab",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1533",
+    "repo": "ObadiahCrowe/Edinburgh",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1534",
+    "repo": "AlbertDeFusco/avogadro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1535",
+    "repo": "IoT-Geeks/p2p-video",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1536",
+    "repo": "FreakTheMighty/linux-track",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1537",
+    "repo": "iterami/common",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1540",
+    "repo": "Distrotech/mdadm",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1541",
+    "repo": "pratas/goose",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1542",
+    "repo": "iPodLinux/linux-2.4.24-ipod",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1543",
+    "repo": "LucianoFaretra/Varie",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1545",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1546",
+    "repo": "aapodoll/ARToolKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1549",
+    "repo": "iiag/iiag-legacy",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1550",
+    "repo": "albert-github/doxygen",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1552",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1553",
+    "repo": "hustlijian/oj-jobdu",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1554",
+    "repo": "robbertkrebbers/ch2o",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1556",
+    "repo": "IvanYakimov/huntl",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1559",
+    "repo": "najib999/C",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1561",
+    "repo": "geni-lab/ros_open_ear",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1562",
+    "repo": "karelbre/FITracer2015",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1563",
+    "repo": "sharemind-sdk/cheaders",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1564",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1566",
+    "repo": "ansgarphilippsen/dino",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1567",
+    "repo": "FrontISTR/FrontISTR",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1570",
+    "repo": "ensc/cfailban",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1571",
+    "repo": "bremond/siconos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1574",
+    "repo": "DeLaSalleUniversity-Manila/LBYEC72_AY_2015_16",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1575",
+    "repo": "elsys/po-homework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1576",
+    "repo": "heiyeluren/tmhttpd",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1577",
+    "repo": "elsys/po-homework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1578",
+    "repo": "AlexIljin/oo2c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1582",
+    "repo": "raymondt8/fas_mrst",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1583",
+    "repo": "FreeScienceCommunity/PLPlot",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1588",
+    "repo": "apache/avro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1589",
+    "repo": "gozfree/libraries",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1590",
+    "repo": "iovisor/bpftrace",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1591",
+    "repo": "nettings/drc-fir",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1593",
+    "repo": "COSC499Project/critic2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1595",
+    "repo": "DeLaSalleUniversity-Manila/LBYEC72_AY_2015_16",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1598",
+    "repo": "cpmpercussion/MetaLonsdale",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1599",
+    "repo": "ballicoragroup/didimama",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1600",
+    "repo": "BartokW/sagetv",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1601",
+    "repo": "manchicken/Programming-Utilities-Distribution",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1602",
+    "repo": "lucianodato/noise-repellent",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1604",
+    "repo": "frigaut/yorick-imutil",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1605",
+    "repo": "DeadWitcher/amber-de0-nano",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1607",
+    "repo": "willempx/verifast",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1608",
+    "repo": "urmyfaith/roadofios",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1610",
+    "repo": "forrestcavalier/awsFillAndSign",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1614",
+    "repo": "lilianglaoding/codeprimer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1615",
+    "repo": "KMU-embedded/mosbench-ext",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1616",
+    "repo": "NEWPLAN/books",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1617",
+    "repo": "88888yl/unix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1618",
+    "repo": "vinuesa/get_phylomarkers",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1620",
+    "repo": "tenpoku1000/UEFI_FreeType_MSVC",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1621",
+    "repo": "fanfuqiang/iec_old",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1622",
+    "repo": "janscheidegger/alu-project",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1623",
+    "repo": "Shakadak/libft",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1624",
+    "repo": "AntonMirgorod/Redcode",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1625",
+    "repo": "BartokW/sagetv",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1626",
+    "repo": "gbour/kamailio",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1631",
+    "repo": "clobrother/duperemove",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1632",
+    "repo": "peterpengwei/HDLRevisit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1636",
+    "repo": "prool/ccx_prool",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1637",
+    "repo": "doc-cloud/ds",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1639",
+    "repo": "aapodoll/ARToolKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1641",
+    "repo": "DaoWen/hclib-debug",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1644",
+    "repo": "2mac/obs-studio",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1645",
+    "repo": "lucianodato/noise-repellent",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1647",
+    "repo": "jucimarjr/pca",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1648",
+    "repo": "prool/ccx_prool",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1649",
+    "repo": "RokKos/FRI_Programiranje",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1651",
+    "repo": "vincent040/lab",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1652",
+    "repo": "muromec/qtopia-ezx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1653",
+    "repo": "ducha-aiki/mods",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1654",
+    "repo": "iovisor/bpftrace",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1655",
+    "repo": "libing403/LearningNotes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1656",
+    "repo": "willempx/verifast",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1657",
+    "repo": "jucimarjr/pca",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1659",
+    "repo": "gmarkall/numba",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1660",
+    "repo": "james34602/JamesDSPManager",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1661",
+    "repo": "alexhilton/miscellaneous",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1662",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1663",
+    "repo": "KMU-embedded/mosbench-ext",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1665",
+    "repo": "jani-hautamaki/gsim",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1666",
+    "repo": "ansgarphilippsen/dino",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1667",
+    "repo": "sharemind-sdk/cheaders",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1668",
+    "repo": "asfadmin/ASF_MapReady",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1670",
+    "repo": "StructuralBioinformaticsLab/octree_example",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1671",
+    "repo": "fanfuqiang/iec_old",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1672",
+    "repo": "sharemind-sdk/cheaders",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1673",
+    "repo": "bremond/siconos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1674",
+    "repo": "muromec/qtopia-ezx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1675",
+    "repo": "Legend/Elune",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1676",
+    "repo": "AntonMirgorod/Redcode",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1677",
+    "repo": "JasonVann/ComputerArchitecture",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1678",
+    "repo": "OptimistLabyrinth/ccpp",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1680",
+    "repo": "rlk/electro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1681",
+    "repo": "atomrend/Jukebox",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1682",
+    "repo": "asfadmin/ASF_MapReady",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1683",
+    "repo": "Blackburn29/PsycoKernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1684",
+    "repo": "jmsypkens/42_piscine",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1685",
+    "repo": "michel2323/omp_amg",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1689",
+    "repo": "realtsiry/rockbox4linux",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1690",
+    "repo": "ShaunKarran/flash-project",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1695",
+    "repo": "prool/ccx_prool",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1696",
+    "repo": "andrecosta90/algoritmo-genetico-c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1698",
+    "repo": "berryerlouis/crius",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1699",
+    "repo": "najib999/C",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1700",
+    "repo": "zning1994/practice",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1702",
+    "repo": "victorliu/CAD2D",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1703",
+    "repo": "jani-hautamaki/gsim",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1704",
+    "repo": "albert-github/doxygen",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1706",
+    "repo": "Celli119/ssimrenderer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1708",
+    "repo": "quchunguang/test",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1709",
+    "repo": "s20121035/rk3288_android5.1_repo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1710",
+    "repo": "fahadsiddiqui3/C_CodeCollection",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1711",
+    "repo": "hillerlab/CESAR2.0",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1714",
+    "repo": "HeadhunterXamd/daala",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1716",
+    "repo": "brchiu/raytracing",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1717",
+    "repo": "wibbe/framework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1719",
+    "repo": "ballicoragroup/didimama",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1720",
+    "repo": "Gh0stblade/OpenTomb",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1722",
+    "repo": "janscheidegger/alu-project",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1724",
+    "repo": "alexhilton/miscellaneous",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1725",
+    "repo": "atztogo/kspclib",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1729",
+    "repo": "Dixon3/lammps",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1730",
+    "repo": "ibarland/misc-c-ibarland",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1731",
+    "repo": "narner/AudioKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1732",
+    "repo": "mohangorai/Collection",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1733",
+    "repo": "libing403/LearningNotes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1734",
+    "repo": "dtzWill/inewsgroup",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1735",
+    "repo": "karvonz/Mandelbrot",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1736",
+    "repo": "peterpengwei/HDLRevisit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1738",
+    "repo": "Stratus51/discrete_world",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1739",
+    "repo": "Devronium/ConceptApplicationServer",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1740",
+    "repo": "BharathTalloju/mission_RnD_my_submissions",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1742",
+    "repo": "DeadDork/learning_c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1743",
+    "repo": "ferzkopp/SDL_gfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1744",
+    "repo": "abinit/abinit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1745",
+    "repo": "prool/ccx_prool",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1746",
+    "repo": "TacOS-team/tacos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1747",
+    "repo": "ElwynWang/REMC",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1748",
+    "repo": "jmsypkens/42_piscine",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1749",
+    "repo": "iovisor/bpftrace",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1750",
+    "repo": "czlc/ejoy2d",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1751",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1752",
+    "repo": "JamesHight/fidlib",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1754",
+    "repo": "jucimarjr/pca",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1755",
+    "repo": "ClaudioNahmad/Servicio-Social",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1756",
+    "repo": "GNOME/babl",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1757",
+    "repo": "sirhans/BM_CReverb",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1763",
+    "repo": "jpirsch/piscines",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1764",
+    "repo": "karvonz/Mandelbrot",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1766",
+    "repo": "12019/svn.gov.pt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1768",
+    "repo": "jcaracciolo/Arqui2016",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1770",
+    "repo": "wolfidan/cosmo_query",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1771",
+    "repo": "BPI-SINOVOIP/BPI-Mainline-kernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1772",
+    "repo": "anuragpallaprolu/crepo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1773",
+    "repo": "AdrianArroyoCalle/lib3ds",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1774",
+    "repo": "ucsd-progsys/csolve",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1778",
+    "repo": "prool/ccx_prool",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1779",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1780",
+    "repo": "suhetao/stm32f4_flightcontrol",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1782",
+    "repo": "Argonne-National-Laboratory/ProMC",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1783",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1785",
+    "repo": "libing403/LearningNotes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1786",
+    "repo": "crafn/revolc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1790",
+    "repo": "jani-hautamaki/gsim",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1791",
+    "repo": "bremond/siconos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1794",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1796",
+    "repo": "MichaelClerx/libcellml",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1797",
+    "repo": "adamdempsey90/linearwaves",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1798",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1802",
+    "repo": "sean-brandt/tinymush",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1806",
+    "repo": "muromec/qtopia-ezx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1807",
+    "repo": "nems-nctu/ip-spoofing",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1809",
+    "repo": "DougBurke/astropy",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1812",
+    "repo": "bbuchfink/diamond",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1813",
+    "repo": "ali1234/piroverd",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1814",
+    "repo": "LucianoFaretra/Esercizi-Svolti-Pearson-IL-LINGUAGGIO-C",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1816",
+    "repo": "CLOUDS-Interactive-Documentary/RTCmix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1818",
+    "repo": "IvanYakimov/huntl",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1819",
+    "repo": "robbertkrebbers/ch2o",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1820",
+    "repo": "urmyfaith/roadofios",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1821",
+    "repo": "JohnRThomas/opengl-examples",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1823",
+    "repo": "MichaelClerx/libcellml",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1824",
+    "repo": "xxf1995/CS311-Computer-Graphics",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1826",
+    "repo": "clobrother/duperemove",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1829",
+    "repo": "vinuesa/get_phylomarkers",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1830",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1833",
+    "repo": "cnr-isti-vclab/meshlab",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1834",
+    "repo": "Amatullah/MiniProject",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1836",
+    "repo": "StructuralBioinformaticsLab/octree_example",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1837",
+    "repo": "ProjectZeroSlackr/ProjectZeroSlackr-SVN",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1841",
+    "repo": "KMU-embedded/mosbench-ext",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1842",
+    "repo": "nettings/drc-fir",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1844",
+    "repo": "StructuralBioinformaticsLab/octree_example",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1847",
+    "repo": "leaf8742/hsv-circle-opengles",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1848",
+    "repo": "FreakTheMighty/linux-track",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1849",
+    "repo": "anicusan/get_next_line",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1850",
+    "repo": "briling/qm",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1851",
+    "repo": "Sampas/bm3dcl",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1852",
+    "repo": "JohnRThomas/opengl-examples",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1853",
+    "repo": "ferzkopp/SDL_gfx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1854",
+    "repo": "Leont/rakudo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1855",
+    "repo": "muromec/qtopia-ezx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1856",
+    "repo": "alexhilton/miscellaneous",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1857",
+    "repo": "her0m31/Studys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1860",
+    "repo": "wibbe/framework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1862",
+    "repo": "foobnix/LirbiReader",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1863",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1864",
+    "repo": "adeshmukh/learntosolveit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1865",
+    "repo": "kwanty/sdrdab",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1867",
+    "repo": "ivanamihalek/struct",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1868",
+    "repo": "viktorianer/applied-computer-science-htw-berlin",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1869",
+    "repo": "MichaelClerx/libcellml",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1870",
+    "repo": "narner/AudioKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1871",
+    "repo": "michel2323/omp_amg",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1872",
+    "repo": "mesmerli/mckerneltw",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1874",
+    "repo": "Brother-Simon/MyDBAtools",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1876",
+    "repo": "wallamejorge/ADSD_ProyectoFinal_VestibulumSensorium",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1878",
+    "repo": "tijko/Project-Euler",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1879",
+    "repo": "victorliu/CAD2D",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1881",
+    "repo": "slsuse/tt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1882",
+    "repo": "anicusan/get_next_line",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1883",
+    "repo": "marcelothebuilder/uri",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1885",
+    "repo": "abinit/abinit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1886",
+    "repo": "sharemind-sdk/cheaders",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1887",
+    "repo": "FeiLi0211/432053414D504C4553",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1889",
+    "repo": "Gallard88/PWM_Controller",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1891",
+    "repo": "jasemi/nanite",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1892",
+    "repo": "iterami/common",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1893",
+    "repo": "mirror/pcsx2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1895",
+    "repo": "CollabraMusic/VLCKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1896",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1898",
+    "repo": "andrasfuchs/EDFbrowser",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1900",
+    "repo": "execunix/vinos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1901",
+    "repo": "naens/c-kr-exs",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1903",
+    "repo": "peterpengwei/HDLRevisit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1904",
+    "repo": "adamdempsey90/fargo3d",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1905",
+    "repo": "sdruix/AutomaticParallelization",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1906",
+    "repo": "james34602/JamesDSPManager",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1907",
+    "repo": "muromec/qtopia-ezx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1908",
+    "repo": "aapodoll/ARToolKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1909",
+    "repo": "ShooShoSha/Course-Work",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1910",
+    "repo": "jur/linux-2.2.1-ps2",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1911",
+    "repo": "wibbe/framework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1914",
+    "repo": "hillerlab/CESAR2.0",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1915",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1916",
+    "repo": "jeltz/rust-debian-package",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1917",
+    "repo": "victorliu/CAD2D",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1918",
+    "repo": "AlbertDeFusco/avogadro",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1924",
+    "repo": "fanfuqiang/iec_old",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1925",
+    "repo": "Small-Bodies-Node/ntl_archive_db_demo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1927",
+    "repo": "misty-fungus/ejudge-debian",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1930",
+    "repo": "kairne/furlang",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1931",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1933",
+    "repo": "straceX/Ectoplasm",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1936",
+    "repo": "berryerlouis/crius",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1937",
+    "repo": "ucsd-progsys/csolve",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1939",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1940",
+    "repo": "Ne02ptzero/puissance4",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1942",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1947",
+    "repo": "urmyfaith/roadofios",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1948",
+    "repo": "haseeb-heaven/GameGenie_in_C",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1949",
+    "repo": "willempx/verifast",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1950",
+    "repo": "nems-nctu/ip-spoofing",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1952",
+    "repo": "wibbe/framework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1953",
+    "repo": "marcelothebuilder/uri",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1954",
+    "repo": "8l/ucc-c-compiler",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1955",
+    "repo": "FrontISTR/FrontISTR",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1956",
+    "repo": "xxf1995/CS311-Computer-Graphics",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1958",
+    "repo": "molmod/molmod",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1959",
+    "repo": "janscheidegger/alu-project",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1960",
+    "repo": "WojciechMula/toys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1961",
+    "repo": "muromec/qtopia-ezx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1962",
+    "repo": "peterpengwei/HDLRevisit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1963",
+    "repo": "4ment/physher",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1964",
+    "repo": "sharemind-sdk/cheaders",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1965",
+    "repo": "Gh0stblade/OpenTomb",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1966",
+    "repo": "WojciechMula/toys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1967",
+    "repo": "james34602/JamesDSPManager",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1969",
+    "repo": "ali1234/piroverd",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1970",
+    "repo": "fanfuqiang/iec_old",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1971",
+    "repo": "turboscrew/rpi_stub",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1973",
+    "repo": "VisualIdeation/vis5d--1.3.1",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1975",
+    "repo": "cr88192/bgbtech_misc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1976",
+    "repo": "wentam/Graffiks",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1977",
+    "repo": "cirline/ct",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1978",
+    "repo": "Gh0stblade/OpenTomb",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1979",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1980",
+    "repo": "BytesGalore/PetersRIOT",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1981",
+    "repo": "joezuntz/cmbview",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1982",
+    "repo": "avsm/xen-unstable",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1983",
+    "repo": "janscheidegger/alu-project",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1985",
+    "repo": "guonaihong/exercise",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1989",
+    "repo": "aapodoll/ARToolKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1992",
+    "repo": "m-labs/mtk",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1993",
+    "repo": "ILiebhardt/darktable",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1994",
+    "repo": "asfadmin/ASF_MapReady",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1995",
+    "repo": "VisualIdeation/vis5d--1.3.1",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1996",
+    "repo": "GNOME/babl",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1997",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1998",
+    "repo": "srdja/Omul",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_1999",
+    "repo": "vincho7012/po-homework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2001",
+    "repo": "execunix/vinos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2002",
+    "repo": "bentiss/i2c-read-register",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2003",
+    "repo": "prool/ccx_prool",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2004",
+    "repo": "link4all/20170920openwrt",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2005",
+    "repo": "loganmc10/mupen64plus-ae",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2009",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2011",
+    "repo": "WojciechMula/toys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2013",
+    "repo": "nickbp/euler",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2014",
+    "repo": "filonik/cross_product",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2016",
+    "repo": "NandanPhadke/oslab",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2017",
+    "repo": "Ne02ptzero/msh",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2018",
+    "repo": "willempx/verifast",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2019",
+    "repo": "startcode/apollo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2022",
+    "repo": "AE4317group07/paparazzi",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2023",
+    "repo": "JohnRThomas/opengl-examples",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2024",
+    "repo": "cr88192/bgbtech_misc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2025",
+    "repo": "88888yl/unix",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2026",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2027",
+    "repo": "wibbe/framework",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2029",
+    "repo": "AdrianArroyoCalle/lib3ds",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2030",
+    "repo": "Blackburn29/PsycoKernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2032",
+    "repo": "michel2323/omp_amg",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2034",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2035",
+    "repo": "driftluo/AlgorithmPractice",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2036",
+    "repo": "nickw444/COMP1917-15s1",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2038",
+    "repo": "YifanCheng/VIC",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2040",
+    "repo": "0x7F800000/gcc",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2042",
+    "repo": "TommesDee/cpachecker",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2043",
+    "repo": "boywert/Rockstar-cubep3m",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2044",
+    "repo": "jhbsz/OSI-OS",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2046",
+    "repo": "ObadiahCrowe/Edinburgh",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2047",
+    "repo": "vishnunk/code_ghost",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2048",
+    "repo": "WojciechMula/toys",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2049",
+    "repo": "StructuralBioinformaticsLab/octree_example",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2050",
+    "repo": "clemensv/D2C-RPi-OBDLogger",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2051",
+    "repo": "xxf1995/CS311-Computer-Graphics",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2052",
+    "repo": "fixos/fixos",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2053",
+    "repo": "muromec/qtopia-ezx",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2054",
+    "repo": "karvonz/Mandelbrot",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2057",
+    "repo": "Flamefire/s-c",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2058",
+    "repo": "willempx/verifast",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2060",
+    "repo": "Asquera/rubyspec",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2061",
+    "repo": "narner/AudioKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2063",
+    "repo": "DanielRS/cmus",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2064",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2065",
+    "repo": "pmur/sphde",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2068",
+    "repo": "AmyBSOD/ToME-SX",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2069",
+    "repo": "BharathTalloju/mission_RnD_my_submissions",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2070",
+    "repo": "demorest/mark5access",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2071",
+    "repo": "ManyBodyPhysics/CENS",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2072",
+    "repo": "alexrayne/uos-embedded",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2073",
+    "repo": "narner/AudioKit",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2074",
+    "repo": "8l/AutoCorres",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2076",
+    "repo": "monzie9000/rory",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2077",
+    "repo": "muromec/linux-ezxdev",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2078",
+    "repo": "briling/qm",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2079",
+    "repo": "VladSerhiienko/Nena.v.1",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2080",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2081",
+    "repo": "AdrianArroyoCalle/lib3ds",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2084",
+    "repo": "alenic/microBLAS",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2085",
+    "repo": "bmybbs/bmybbs",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2087",
+    "repo": "takaakiaoki/my-lammps",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2089",
+    "repo": "tectronics/toycars",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2090",
+    "repo": "gbour/kamailio",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2091",
+    "repo": "jasemi/nanite",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2092",
+    "repo": "hezhengyu/max-flow",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2094",
+    "repo": "Mustaavalkosta/toolchain_gcc-4.9",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2096",
+    "repo": "filonik/cross_product",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2097",
+    "repo": "Blackburn29/PsycoKernel",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2098",
+    "repo": "libing403/LearningNotes",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2099",
+    "repo": "berryerlouis/crius",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2101",
+    "repo": "00wendi00/MyProject",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2102",
+    "repo": "StructuralBioinformaticsLab/octree_example",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2104",
+    "repo": "DaoWen/hclib-debug",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2106",
+    "repo": "hrautila/matops",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2107",
+    "repo": "gowenrw/junkyard",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2108",
+    "repo": "IoT-Geeks/p2p-video",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2109",
+    "repo": "hsean/ECE-411-Practicum",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2110",
+    "repo": "dennis-sheil/GLWallpaperService",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2111",
+    "repo": "yasserglez/programming-problems",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2112",
+    "repo": "EliasOenal/multimon-ng",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2113",
+    "repo": "habib256/fractall",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2116",
+    "repo": "Johny-C/smartwatch-repo",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2118",
+    "repo": "tenpercent/cp-sandbox",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2119",
+    "repo": "DanielRS/cmus",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2122",
+    "repo": "JohannesBuchner/nfft",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2126",
+    "repo": "GaloisInc/saw-script",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2127",
+    "repo": "yunteng/EULERSF",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2129",
+    "repo": "duncang/gpsins",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2130",
+    "repo": "JasonVann/ComputerArchitecture",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  },
+  {
+    "record": "valid_real_2131",
+    "repo": "inolen/redream",
+    "repo_overlap": true,
+    "body_hash_overlap": false
+  }
+]

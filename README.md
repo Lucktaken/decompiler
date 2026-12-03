@@ -10,6 +10,8 @@ We predict whether C recovered by Ghidra or RetDec will recompile and pass all t
 
 The automated evaluation covers four supervised estimators, two baselines, function- and repository-held-out evaluation, a clean final split, calibration, routing, and the optional `-Os` transfer check. The readability study has three blind packets and an analysis script. Its results require independent ratings from the three team members.
 
+The random forest reached ROC-AUC 0.960 with function-grouped validation and 0.916 on the clean final test. In the paired evaluation, the router improved on the best fixed tool by 1.72 percentage points and closed 66.7% of the available oracle gap. The report gives the confidence intervals, per-condition metrics, and performance on outputs that compiled.
+
 ## Reproduce the experiment
 
 Use Linux x86-64 with Python 3.12, GNU GCC and Binutils, Ghidra 12.2, JDK 25, and RetDec 5.0. The Voyager run used Ubuntu 24.04 and GCC 13.3. The Dockerfile pins and checks the three tool archives. On Windows, use WSL2, Docker, or the Linux checkout on Voyager for the pipeline. The earlier scripts under `feasibility/` intentionally retain their WSL-only pilot setup.
@@ -27,7 +29,7 @@ make size-transfer
 make report poster
 ```
 
-`make labels`, `make features`, `make models`, and `make figures` expose the individual stages. `make results` can reuse the local run cache. Set `RUN` to a fresh directory for a new experiment; set `GHIDRA_WORKERS`, `RETDEC_WORKERS`, and `JOBS` to fit the host. On Voyager we used 24 Ghidra batch workers with in-JVM parallelism capped. The pipeline pins the SHA-256 of each ExeBench archive. With the official tool releases extracted, `make results` downloads only ExeBench and creates its own artifacts under `runs/full/`.
+`make labels`, `make features`, `make models`, and `make figures` expose the individual stages. `make results` can reuse the frozen local run cache. Set `RUN` to a fresh directory to change the label protocol or start a new experiment. Set `GHIDRA_WORKERS`, `RETDEC_WORKERS`, and `JOBS` to fit the host. On Voyager we used 24 Ghidra batch workers with in-JVM parallelism capped. The pipeline pins the SHA-256 of each ExeBench archive. With the official tool releases extracted, `make results` downloads only ExeBench and creates its own artifacts under `runs/full/`.
 
 ```bash
 docker build --platform linux/amd64 -t si670-man .
@@ -47,6 +49,6 @@ The primary target is the raw harness result. RetDec's and Ghidra's extra or mis
 
 ## Artifacts and licenses
 
-The reproducible local cache contains `index.csv`, `labels.parquet`, `features.parquet`, fold assignments, and per-output validation traces. Small, source-free result tables and the manifest are tracked. Downloaded archives, binaries, decompiled bodies, run logs, and the blind answer key stay in the private cache. The GitHub working branch follows [the experiment plan](TODO.md) based on `9d2bd87`.
+The portable cache includes `index.csv`, `labels.parquet`, `features.parquet`, fold assignments, measured results, and plot inputs. Per-output validation traces and full decompiled bodies remain with the original run on Voyager. The repository tracks source-free copies of the labels, numeric features, results, and manifest. Downloaded archives, binaries, decompiled bodies, run logs, and the blind answer key stay in the private cache. The GitHub working branch follows [the experiment plan](TODO.md) based on `9d2bd87`.
 
 ExeBench's inputs and wrapper additions are MIT licensed. The original C functions keep their [upstream repository licenses](https://github.com/jordiae/exebench#license), which also matter when redistributing recovered code. Ghidra is Apache 2.0 and RetDec is MIT. The course handout is kept in the private repository. Remove it before making the project public.

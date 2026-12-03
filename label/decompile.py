@@ -1,6 +1,7 @@
 """Run pinned decompilers on the experiment's own ELF binaries."""
 
 import os
+import signal
 import subprocess
 import time
 from pathlib import Path
@@ -29,6 +30,21 @@ def status_of(out, name):
     return "decompiler_error", None, None
 
 
+def run_logged(cmd, log, timeout, env=None):
+    with subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, env=env,
+                          start_new_session=True) as process:
+        try:
+            return process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            # Each job owns a process group, including the native tool helpers.
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            process.wait()
+            return 124
+
+
 def ghidra_batch(batch, path, out, long=False):
     path.mkdir(parents=True, exist_ok=True)
     inputs, project = path / "inputs", path / "project"
@@ -51,12 +67,7 @@ def ghidra_batch(batch, path, out, long=False):
     env = os.environ.copy()
     env["JAVA_TOOL_OPTIONS"] = (env.get("JAVA_TOOL_OPTIONS", "") + " -XX:ActiveProcessorCount=2").strip()
     with (path / "headless.log").open("wb") as log:
-        try:
-            result = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, env=env,
-                                    timeout=90 + len(batch) * (100 if long else 35))
-            code = result.returncode
-        except subprocess.TimeoutExpired:
-            code = 124
+        code = run_logged(cmd, log, 90 + len(batch) * (100 if long else 35), env)
     for binary, _, _ in batch:
         status = status_file(out, binary.name)
         if status.exists():
@@ -83,12 +94,7 @@ def retdec(binary, address, size, out, log_path):
                "--timeout", str(timeout), "--max-memory", "2147483648",
                str(binary), "-o", str(output)]
         with log_path.open("ab") as log:
-            try:
-                result = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=timeout+5,
-                                        start_new_session=True)
-                code = result.returncode
-            except subprocess.TimeoutExpired:
-                code = 124
+            code = run_logged(cmd, log, timeout+5)
         if code == 0 and output.is_file():
             break
     state = "ok" if code == 0 and output.is_file() else "decompiler_error"

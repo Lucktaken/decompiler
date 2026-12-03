@@ -1,0 +1,1696 @@
+[
+  {
+    "target": "raw",
+    "split": "final",
+    "fold": 0,
+    "model": "forest",
+    "training_rows": 7343,
+    "held_rows": 2192,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.48214285714285715
+  },
+  {
+    "target": "raw",
+    "split": "final",
+    "fold": 0,
+    "model": "hist",
+    "training_rows": 7343,
+    "held_rows": 2192,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "final",
+    "fold": 0,
+    "model": "level",
+    "training_rows": 7343,
+    "held_rows": 2192,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5578180998725287
+  },
+  {
+    "target": "raw",
+    "split": "final",
+    "fold": 0,
+    "model": "logistic",
+    "training_rows": 7343,
+    "held_rows": 2192,
+    "parameters": {
+      "logisticregression__C": 1.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4251824817518249
+  },
+  {
+    "target": "raw",
+    "split": "final",
+    "fold": 0,
+    "model": "prior",
+    "training_rows": 7343,
+    "held_rows": 2192,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "final",
+    "fold": 0,
+    "model": "svm",
+    "training_rows": 7343,
+    "held_rows": 2192,
+    "parameters": {
+      "svc__C": 15.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.47619047619047616
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 0,
+    "model": "forest",
+    "training_rows": 5895,
+    "held_rows": 1448,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 96
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.456
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 1,
+    "model": "forest",
+    "training_rows": 5844,
+    "held_rows": 1499,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5035971223021583
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 2,
+    "model": "forest",
+    "training_rows": 5887,
+    "held_rows": 1456,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.49315068493150693
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 3,
+    "model": "forest",
+    "training_rows": 5893,
+    "held_rows": 1450,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.45652173913043476
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 4,
+    "model": "forest",
+    "training_rows": 5853,
+    "held_rows": 1490,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 96
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4752475247524752
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 0,
+    "model": "hist",
+    "training_rows": 5895,
+    "held_rows": 1448,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.453416149068323
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 1,
+    "model": "hist",
+    "training_rows": 5844,
+    "held_rows": 1499,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4694533762057878
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 2,
+    "model": "hist",
+    "training_rows": 5887,
+    "held_rows": 1456,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5193798449612403
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 3,
+    "model": "hist",
+    "training_rows": 5893,
+    "held_rows": 1450,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.12,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.47058823529411764
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 4,
+    "model": "hist",
+    "training_rows": 5853,
+    "held_rows": 1490,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.48905109489051096
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 0,
+    "model": "level",
+    "training_rows": 5895,
+    "held_rows": 1448,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5493749591940753
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 1,
+    "model": "level",
+    "training_rows": 5844,
+    "held_rows": 1499,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5504824058177897
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 2,
+    "model": "level",
+    "training_rows": 5887,
+    "held_rows": 1456,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5550522532425238
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 3,
+    "model": "level",
+    "training_rows": 5893,
+    "held_rows": 1450,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5596640297121311
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 4,
+    "model": "level",
+    "training_rows": 5853,
+    "held_rows": 1490,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5455458355437951
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 0,
+    "model": "logistic",
+    "training_rows": 5895,
+    "held_rows": 1448,
+    "parameters": {
+      "logisticregression__C": 10.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.43103448275862066
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 1,
+    "model": "logistic",
+    "training_rows": 5844,
+    "held_rows": 1499,
+    "parameters": {
+      "logisticregression__C": 10.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5229357798165137
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 2,
+    "model": "logistic",
+    "training_rows": 5887,
+    "held_rows": 1456,
+    "parameters": {
+      "logisticregression__C": 10.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5202702702702703
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 3,
+    "model": "logistic",
+    "training_rows": 5893,
+    "held_rows": 1450,
+    "parameters": {
+      "logisticregression__C": 1.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4757575757575758
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 4,
+    "model": "logistic",
+    "training_rows": 5853,
+    "held_rows": 1490,
+    "parameters": {
+      "logisticregression__C": 1.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4647887323943662
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 0,
+    "model": "prior",
+    "training_rows": 5895,
+    "held_rows": 1448,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 1,
+    "model": "prior",
+    "training_rows": 5844,
+    "held_rows": 1499,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 2,
+    "model": "prior",
+    "training_rows": 5887,
+    "held_rows": 1456,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 3,
+    "model": "prior",
+    "training_rows": 5893,
+    "held_rows": 1450,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 4,
+    "model": "prior",
+    "training_rows": 5853,
+    "held_rows": 1490,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 0,
+    "model": "svm",
+    "training_rows": 5895,
+    "held_rows": 1448,
+    "parameters": {
+      "svc__C": 15.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4576271186440678
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 1,
+    "model": "svm",
+    "training_rows": 5844,
+    "held_rows": 1499,
+    "parameters": {
+      "svc__C": 3.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 2,
+    "model": "svm",
+    "training_rows": 5887,
+    "held_rows": 1456,
+    "parameters": {
+      "svc__C": 15.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.44254278728606355
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 3,
+    "model": "svm",
+    "training_rows": 5893,
+    "held_rows": 1450,
+    "parameters": {
+      "svc__C": 15.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4385026737967914
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 4,
+    "model": "svm",
+    "training_rows": 5853,
+    "held_rows": 1490,
+    "parameters": {
+      "svc__C": 15.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4375
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 0,
+    "model": "forest",
+    "training_rows": 6869,
+    "held_rows": 474,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4857142857142857
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 1,
+    "model": "forest",
+    "training_rows": 6861,
+    "held_rows": 482,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.47368421052631576
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 2,
+    "model": "forest",
+    "training_rows": 6889,
+    "held_rows": 450,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4787878787878789
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 3,
+    "model": "forest",
+    "training_rows": 6931,
+    "held_rows": 412,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4666666666666667
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 4,
+    "model": "forest",
+    "training_rows": 6839,
+    "held_rows": 504,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 0,
+    "model": "hist",
+    "training_rows": 6869,
+    "held_rows": 474,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4675324675324675
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 1,
+    "model": "hist",
+    "training_rows": 6861,
+    "held_rows": 482,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 2,
+    "model": "hist",
+    "training_rows": 6889,
+    "held_rows": 450,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 3,
+    "model": "hist",
+    "training_rows": 6931,
+    "held_rows": 412,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4738955823293172
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 4,
+    "model": "hist",
+    "training_rows": 6839,
+    "held_rows": 504,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.47692307692307695
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 0,
+    "model": "level",
+    "training_rows": 6869,
+    "held_rows": 474,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5386573514429658
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 1,
+    "model": "level",
+    "training_rows": 6861,
+    "held_rows": 482,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5675004485048638
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 2,
+    "model": "level",
+    "training_rows": 6889,
+    "held_rows": 450,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5606243050555939
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 3,
+    "model": "level",
+    "training_rows": 6931,
+    "held_rows": 412,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5588715814816028
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 4,
+    "model": "level",
+    "training_rows": 6839,
+    "held_rows": 504,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5581740962939203
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 0,
+    "model": "logistic",
+    "training_rows": 6869,
+    "held_rows": 474,
+    "parameters": {
+      "logisticregression__C": 10.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5117739403453689
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 1,
+    "model": "logistic",
+    "training_rows": 6861,
+    "held_rows": 482,
+    "parameters": {
+      "logisticregression__C": 10.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4444444444444444
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 2,
+    "model": "logistic",
+    "training_rows": 6889,
+    "held_rows": 450,
+    "parameters": {
+      "logisticregression__C": 10.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 3,
+    "model": "logistic",
+    "training_rows": 6931,
+    "held_rows": 412,
+    "parameters": {
+      "logisticregression__C": 10.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4882903981264636
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 4,
+    "model": "logistic",
+    "training_rows": 6839,
+    "held_rows": 504,
+    "parameters": {
+      "logisticregression__C": 10.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4482758620689655
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 0,
+    "model": "prior",
+    "training_rows": 6869,
+    "held_rows": 474,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 1,
+    "model": "prior",
+    "training_rows": 6861,
+    "held_rows": 482,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 2,
+    "model": "prior",
+    "training_rows": 6889,
+    "held_rows": 450,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 3,
+    "model": "prior",
+    "training_rows": 6931,
+    "held_rows": 412,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 4,
+    "model": "prior",
+    "training_rows": 6839,
+    "held_rows": 504,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 0,
+    "model": "svm",
+    "training_rows": 6869,
+    "held_rows": 474,
+    "parameters": {
+      "svc__C": 3.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 1,
+    "model": "svm",
+    "training_rows": 6861,
+    "held_rows": 482,
+    "parameters": {
+      "svc__C": 15.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4444444444444444
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 2,
+    "model": "svm",
+    "training_rows": 6889,
+    "held_rows": 450,
+    "parameters": {
+      "svc__C": 3.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.4666666666666667
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 3,
+    "model": "svm",
+    "training_rows": 6931,
+    "held_rows": 412,
+    "parameters": {
+      "svc__C": 3.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.46835443037974667
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 4,
+    "model": "svm",
+    "training_rows": 6839,
+    "held_rows": 504,
+    "parameters": {
+      "svc__C": 15.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "final",
+    "fold": 0,
+    "model": "forest",
+    "training_rows": 4471,
+    "held_rows": 1653,
+    "parameters": {
+      "randomforestclassifier__max_depth": 8,
+      "randomforestclassifier__n_estimators": 96
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.546875
+  },
+  {
+    "target": "semantic",
+    "split": "final",
+    "fold": 0,
+    "model": "hist",
+    "training_rows": 4471,
+    "held_rows": 1653,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5483870967741935
+  },
+  {
+    "target": "semantic",
+    "split": "final",
+    "fold": 0,
+    "model": "level",
+    "training_rows": 4471,
+    "held_rows": 1653,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9277948013791685
+  },
+  {
+    "target": "semantic",
+    "split": "final",
+    "fold": 0,
+    "model": "logistic",
+    "training_rows": 4471,
+    "held_rows": 1653,
+    "parameters": {
+      "logisticregression__C": 0.1
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "final",
+    "fold": 0,
+    "model": "prior",
+    "training_rows": 4471,
+    "held_rows": 1653,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "final",
+    "fold": 0,
+    "model": "svm",
+    "training_rows": 4471,
+    "held_rows": 1653,
+    "parameters": {
+      "svc__C": 3.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.6372549019607843
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 0,
+    "model": "forest",
+    "training_rows": 3580,
+    "held_rows": 891,
+    "parameters": {
+      "randomforestclassifier__max_depth": 8,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 1,
+    "model": "forest",
+    "training_rows": 3559,
+    "held_rows": 912,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5111111111111111
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 2,
+    "model": "forest",
+    "training_rows": 3593,
+    "held_rows": 878,
+    "parameters": {
+      "randomforestclassifier__max_depth": 8,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 3,
+    "model": "forest",
+    "training_rows": 3594,
+    "held_rows": 877,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5555555555555556
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 4,
+    "model": "forest",
+    "training_rows": 3558,
+    "held_rows": 913,
+    "parameters": {
+      "randomforestclassifier__max_depth": 8,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5185185185185185
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 0,
+    "model": "hist",
+    "training_rows": 3580,
+    "held_rows": 891,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 3
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 1,
+    "model": "hist",
+    "training_rows": 3559,
+    "held_rows": 912,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 3
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5909090909090909
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 2,
+    "model": "hist",
+    "training_rows": 3593,
+    "held_rows": 878,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5806451612903226
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 3,
+    "model": "hist",
+    "training_rows": 3594,
+    "held_rows": 877,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5384615384615384
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 4,
+    "model": "hist",
+    "training_rows": 3558,
+    "held_rows": 913,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.712
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 0,
+    "model": "level",
+    "training_rows": 3580,
+    "held_rows": 891,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9316108532944917
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 1,
+    "model": "level",
+    "training_rows": 3559,
+    "held_rows": 912,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9342261283752821
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 2,
+    "model": "level",
+    "training_rows": 3593,
+    "held_rows": 878,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9334319451482682
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 3,
+    "model": "level",
+    "training_rows": 3594,
+    "held_rows": 877,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9311909353469013
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 4,
+    "model": "level",
+    "training_rows": 3558,
+    "held_rows": 913,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9347962557415426
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 0,
+    "model": "logistic",
+    "training_rows": 3580,
+    "held_rows": 891,
+    "parameters": {
+      "logisticregression__C": 0.1
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 1,
+    "model": "logistic",
+    "training_rows": 3559,
+    "held_rows": 912,
+    "parameters": {
+      "logisticregression__C": 0.1
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.6344086021505375
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 2,
+    "model": "logistic",
+    "training_rows": 3593,
+    "held_rows": 878,
+    "parameters": {
+      "logisticregression__C": 0.1
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5660377358490566
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 3,
+    "model": "logistic",
+    "training_rows": 3594,
+    "held_rows": 877,
+    "parameters": {
+      "logisticregression__C": 0.1
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.6666666666666666
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 4,
+    "model": "logistic",
+    "training_rows": 3558,
+    "held_rows": 913,
+    "parameters": {
+      "logisticregression__C": 0.1
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5360824742268042
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 0,
+    "model": "prior",
+    "training_rows": 3580,
+    "held_rows": 891,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 1,
+    "model": "prior",
+    "training_rows": 3559,
+    "held_rows": 912,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 2,
+    "model": "prior",
+    "training_rows": 3593,
+    "held_rows": 878,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 3,
+    "model": "prior",
+    "training_rows": 3594,
+    "held_rows": 877,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 4,
+    "model": "prior",
+    "training_rows": 3558,
+    "held_rows": 913,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 0,
+    "model": "svm",
+    "training_rows": 3580,
+    "held_rows": 891,
+    "parameters": {
+      "svc__C": 0.3,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.6956521739130435
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 1,
+    "model": "svm",
+    "training_rows": 3559,
+    "held_rows": 912,
+    "parameters": {
+      "svc__C": 3.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.7142857142857143
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 2,
+    "model": "svm",
+    "training_rows": 3593,
+    "held_rows": 878,
+    "parameters": {
+      "svc__C": 3.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 3,
+    "model": "svm",
+    "training_rows": 3594,
+    "held_rows": 877,
+    "parameters": {
+      "svc__C": 3.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 4,
+    "model": "svm",
+    "training_rows": 3558,
+    "held_rows": 913,
+    "parameters": {
+      "svc__C": 3.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 0,
+    "model": "forest",
+    "training_rows": 4177,
+    "held_rows": 294,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 96
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 1,
+    "model": "forest",
+    "training_rows": 4289,
+    "held_rows": 182,
+    "parameters": {
+      "randomforestclassifier__max_depth": 8,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 2,
+    "model": "forest",
+    "training_rows": 4267,
+    "held_rows": 200,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 96
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5138888888888888
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 3,
+    "model": "forest",
+    "training_rows": 4235,
+    "held_rows": 236,
+    "parameters": {
+      "randomforestclassifier__max_depth": null,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5000000000000001
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 4,
+    "model": "forest",
+    "training_rows": 4191,
+    "held_rows": 280,
+    "parameters": {
+      "randomforestclassifier__max_depth": 8,
+      "randomforestclassifier__n_estimators": 192
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5217391304347826
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 0,
+    "model": "hist",
+    "training_rows": 4177,
+    "held_rows": 294,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 3
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 1,
+    "model": "hist",
+    "training_rows": 4289,
+    "held_rows": 182,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.6470588235294118
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 2,
+    "model": "hist",
+    "training_rows": 4267,
+    "held_rows": 200,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 3
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 3,
+    "model": "hist",
+    "training_rows": 4235,
+    "held_rows": 236,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.05,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.6111111111111112
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 4,
+    "model": "hist",
+    "training_rows": 4191,
+    "held_rows": 280,
+    "parameters": {
+      "histgradientboostingclassifier__learning_rate": 0.12,
+      "histgradientboostingclassifier__max_depth": 7
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 0,
+    "model": "level",
+    "training_rows": 4177,
+    "held_rows": 294,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9309916435031979
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 1,
+    "model": "level",
+    "training_rows": 4289,
+    "held_rows": 182,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.937404859114985
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 2,
+    "model": "level",
+    "training_rows": 4267,
+    "held_rows": 200,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9343772258617082
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 3,
+    "model": "level",
+    "training_rows": 4235,
+    "held_rows": 236,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9335587045324982
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 4,
+    "model": "level",
+    "training_rows": 4191,
+    "held_rows": 280,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9358886297542915
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 0,
+    "model": "logistic",
+    "training_rows": 4177,
+    "held_rows": 294,
+    "parameters": {
+      "logisticregression__C": 1.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.6052631578947368
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 1,
+    "model": "logistic",
+    "training_rows": 4289,
+    "held_rows": 182,
+    "parameters": {
+      "logisticregression__C": 1.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 2,
+    "model": "logistic",
+    "training_rows": 4267,
+    "held_rows": 200,
+    "parameters": {
+      "logisticregression__C": 1.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5888888888888889
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 3,
+    "model": "logistic",
+    "training_rows": 4235,
+    "held_rows": 236,
+    "parameters": {
+      "logisticregression__C": 0.1
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 4,
+    "model": "logistic",
+    "training_rows": 4191,
+    "held_rows": 280,
+    "parameters": {
+      "logisticregression__C": 1.0
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 0,
+    "model": "prior",
+    "training_rows": 4177,
+    "held_rows": 294,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 1,
+    "model": "prior",
+    "training_rows": 4289,
+    "held_rows": 182,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 2,
+    "model": "prior",
+    "training_rows": 4267,
+    "held_rows": 200,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 3,
+    "model": "prior",
+    "training_rows": 4235,
+    "held_rows": 236,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 4,
+    "model": "prior",
+    "training_rows": 4191,
+    "held_rows": 280,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 0,
+    "model": "svm",
+    "training_rows": 4177,
+    "held_rows": 294,
+    "parameters": {
+      "svc__C": 3.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5217391304347826
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 1,
+    "model": "svm",
+    "training_rows": 4289,
+    "held_rows": 182,
+    "parameters": {
+      "svc__C": 3.0,
+      "svc__gamma": 0.012
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 2,
+    "model": "svm",
+    "training_rows": 4267,
+    "held_rows": 200,
+    "parameters": {
+      "svc__C": 3.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.625
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 3,
+    "model": "svm",
+    "training_rows": 4235,
+    "held_rows": 236,
+    "parameters": {
+      "svc__C": 3.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5853658536585366
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 4,
+    "model": "svm",
+    "training_rows": 4191,
+    "held_rows": 280,
+    "parameters": {
+      "svc__C": 15.0,
+      "svc__gamma": "scale"
+    },
+    "calibration": "isotonic",
+    "classification_threshold": 0.5
+  }
+]

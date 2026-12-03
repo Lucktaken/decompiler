@@ -1,0 +1,166 @@
+{
+  "reference_eligible_cases_tested": 200,
+  "passed": 200,
+  "unique_reference_variants": 197,
+  "unexpected_failures": [],
+  "diagnostic_rerun": {
+    "key": "test_real_0484_O0_u",
+    "label_excluded_from_primary": true,
+    "outcomes": {
+      "raw": [
+        {
+          "status": "output_mismatch",
+          "cases": [
+            "output_mismatch",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "status": "pass",
+          "cases": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "status": "pass",
+          "cases": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "status": "output_mismatch",
+          "cases": [
+            "pass",
+            "output_mismatch",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "status": "pass",
+          "cases": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        }
+      ],
+      "shimmed": [
+        {
+          "status": "pass",
+          "cases": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "status": "pass",
+          "cases": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "status": "pass",
+          "cases": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "status": "crash",
+          "cases": [
+            "pass",
+            "crash",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "status": "crash",
+          "cases": [
+            "pass",
+            "crash",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        }
+      ]
+    }
+  }
+}

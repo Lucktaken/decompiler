@@ -15,6 +15,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph, Table, TableStyle
+from sklearn.metrics import average_precision_score, roc_auc_score
 
 from models.metrics import all_metrics
 from .figures import BLOCK_NAMES, cell_label
@@ -44,12 +45,29 @@ def pct(score, digits=1):
     return f"{100*score:.{digits}f}%" if score is not None and math.isfinite(score) else "n/a"
 
 
+def signed(score):
+    return f"{score:+.3f}" if round(score, 3) else "0.000"
+
+
 def ci(pair, scale=1, digits=3):
     return " to ".join(value(v*scale, digits) if v is not None else "n/a" for v in pair)
 
 
 def metric_ci(row, metric):
     return ci([row[f"{metric}_lo"], row[f"{metric}_hi"]])
+
+
+def conditional_metrics(predictions):
+    keys = ["target", "split", "model", "tool", "level", "stripped"]
+    values = []
+    for cell, group in predictions.groupby(keys):
+        if group.y.nunique() == 2:
+            auc, ap = roc_auc_score(group.y, group.score), average_precision_score(group.y, group.score)
+        else:
+            auc, ap = np.nan, np.nan
+        values.append({**dict(zip(keys, cell)), "n": len(group), "positive": int(group.y.sum()),
+                       "roc_auc": auc, "pr_auc": ap})
+    return pd.DataFrame(values)
 
 
 def load(run):
@@ -65,12 +83,17 @@ def load(run):
         transfer = pd.concat([transfer, pd.read_csv(size)], ignore_index=True)
     router = read_json(result / "router.json")
     cov = pd.read_csv(result / "coverage.csv").query("coverage == .70").copy()
+    gain_ceiling = np.minimum(1, cov.n*cov.base_rate/cov.accepted) - cov.base_rate
+    capped = gain_ceiling[gain_ceiling < .10]
+    coverage_note = (f"For {len(capped)} conditions, even retaining every pass could add at most "
+                     f"{100*capped.max():.1f} points at 70% coverage. ") if len(capped) else ""
 
     def model_row(split, name=model, target="raw"):
         f = comparison[(comparison.target == target) & (comparison.model == name) & (comparison.split == split)]
         return f.iloc[0]
 
     dev, final, repo, sem = model_row("function"), model_row("final"), model_row("repository"), model_row("function", target="semantic")
+    sem_final = model_row("final", target="semantic")
     base = model_row("function", "level")
     deltas = pd.read_csv(result / "paired_differences.csv")
     difference = deltas[(deltas.target == "raw") & (deltas.split == "function") & (deltas.model == model)
@@ -80,6 +103,9 @@ def load(run):
     dropped = ablation[ablation.analysis == "without_"+largest].iloc[0]
     predictions = pd.read_parquet(result / "predictions.parquet")
     p = predictions[(predictions.target == "raw") & (predictions.split == "function") & (predictions.model == model)]
+    semantic_predictions = predictions[(predictions.target == "semantic") & (predictions.split == "function")
+                                       & (predictions.model == model)]
+    conditional = conditional_metrics(semantic_predictions)
     raw_p = p.raw_p.to_numpy()
     before = all_metrics(p.y.to_numpy(), raw_p, raw_p, (raw_p >= .5).astype(int), np.ones((1, len(p))))[0]
     labels = pd.read_parquet(run / "labels.parquet", columns=["tool", "split", "raw_detail", "raw_status"])
@@ -124,10 +150,13 @@ def load(run):
                  base_ap=value(base.pr_auc), base_auc=value(base.roc_auc), roc_delta=value(difference.roc_auc),
                  roc_delta_ci=metric_ci(difference, "roc_auc"), auc_target="met" if dev.roc_auc >= .75 else "missed",
                  repo_auc=value(repo.roc_auc), sem_auc=value(sem.roc_auc), sem_n=int(sem.n),
-                 best_block=BLOCK_NAMES[largest].lower(), best_ablation=f"{dropped.delta_roc_auc:+.3f}",
+                 sem_final_auc=value(sem_final.roc_auc), sem_final_ci=metric_ci(sem_final, "roc_auc"),
+                 sem_cell_min=value(conditional.roc_auc.min()), sem_cell_max=value(conditional.roc_auc.max()),
+                 best_block=BLOCK_NAMES[largest].lower(), best_ablation=signed(dropped.delta_roc_auc),
                  brier_before=value(before[4]), ece_before=value(before[5]), brier_after=value(dev.brier), ece_after=value(dev.ece),
                  coverage_min=value(100*cov.gain.min(), 1), coverage_max=value(100*cov.gain.max(), 1),
-                 coverage_met=int((cov.gain >= .10).sum()), router_n=router["n"], router_functions=router["functions"],
+                 coverage_met=int((cov.gain >= .10).sum()), coverage_note=coverage_note,
+                 router_n=router["n"], router_functions=router["functions"],
                  router_rate=pct(router["router"]), fixed_rate=pct(router["fixed"]), router_delta=f"{100*router['gain']:+.2f}",
                  router_delta_ci=ci(router["gain_ci"], 100, 2), oracle_gap=value(100*router["oracle_gap"], 2),
                  share_closed=pct(router["share_closed"]), switches=router["switches"], retdec_only=router["r_only"],
@@ -298,8 +327,8 @@ def result_tables(pdf, data):
     top = title_at(pdf, "Ablations, transfer, and paired policy")
     rows = [["Features", "n", "Pass", "ROC-AUC", "ROC change", "AP", "AP change"]]
     for r in ablation.itertuples():
-        rows.append([r.analysis.replace("_", " ").capitalize(), r.n, r.positive, value(r.roc_auc), f"{r.delta_roc_auc:+.3f}",
-                     value(r.pr_auc), f"{r.delta_pr_auc:+.3f}"])
+        rows.append([r.analysis.replace("_", " ").capitalize(), r.n, r.positive, value(r.roc_auc), signed(r.delta_roc_auc),
+                     value(r.pr_auc), signed(r.delta_pr_auc)])
     top = table_at(pdf, "Table A5. Effect of changing the feature set", rows, top, [140, 55, 51, 64, 64, 42, BODY-416])
     rows = [["Train → held-out test", "Rows", "Pass", "ROC-AUC", "Average precision"]]
     for r in transfer.itertuples():

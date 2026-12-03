@@ -5,7 +5,10 @@ import json
 import shutil
 from pathlib import Path
 
-from .deliverables import load, value
+import pandas as pd
+
+from features.extract import schema
+from .deliverables import conditional_metrics, load, value
 from .report_content import NAMES
 
 TABLES = ("comparison.csv", "paired_differences.csv", "repository_macro.csv", "reliability.csv", "coverage.csv",
@@ -23,6 +26,26 @@ def write(run, out):
             shutil.copyfile(path, out / name)
     for name in ("acceptance.json", "feature_audit.json", "label_audit.csv", "counts.csv", "folds.csv", "split_overlap.json"):
         shutil.copyfile(run / name, out / name)
+    for name in ("verified_twins.json", "roundtrip_rerun.json"):
+        supplement = run.parent / "acceptance-supplement" / name
+        if supplement.exists():
+            shutil.copyfile(supplement, out / name)
+    memory = run.parent / "acceptance-supplement" / "memory"
+    if all((memory / name).exists() for name in ("resource.json", "outcomes.json")):
+        probe = {**json.loads((memory / "outcomes.json").read_text()), **json.loads((memory / "resource.json").read_text())}
+        (out / "ghidra_resource_probe.json").write_text(json.dumps(probe, indent=2) + "\n", encoding="utf-8")
+    extension_manifest = run.parent / "size_transfer" / "manifest.json"
+    if extension_manifest.exists():
+        shutil.copyfile(extension_manifest, out / "size_transfer_manifest.json")
+    # Retain deidentified outcomes and numeric predictors for the course
+    # handoff. The explicit column lists exclude the input/output examples,
+    # the source paths, validation logs, and the recovered text.
+    key = ["record", "split", "body_hash", "level", "stripped", "tool"]
+    outcomes = ["raw_status", "raw_y", "raw_compilable", "raw_n_pass", "raw_y5", "shimmed_status", "shimmed_y",
+                "shimmed_compilable"]
+    pd.read_parquet(run / "labels.parquet", columns=key+outcomes).to_parquet(out / "labels.parquet", index=False)
+    pd.read_parquet(run / "features.parquet", columns=key+list(schema())).to_parquet(out / "features.parquet", index=False)
+    conditional_metrics(pd.read_parquet(result / "predictions.parquet")).to_csv(out / "condition_metrics.csv", index=False)
     audit["evidence"].pop("rerun", None)
     (out / "label_audit.json").write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
     cases = json.loads((result / "case_studies.json").read_text(encoding="utf-8"))
@@ -48,8 +71,9 @@ def write(run, out):
                 f"The oracle gap was {s['oracle_gap']} points and the share closed was {s['share_closed']}.", "",
                 f"{s['transfer_summary']} The packet generation identified 120 main outputs and ten practice items. "
                 "See the report for the status of the independent human ratings.", "",
-                "This directory excludes original and recovered source code, binaries, I/O examples, and annotation keys. "
-                "The individual observations remain in the private experiment cache. `make results` regenerates the statistics and figures.", ""]
+                "This directory contains numeric predictors and outcome statuses. Original and recovered code, binaries, "
+                "I/O examples, validator traces, and annotation keys are held in the private experiment cache. "
+                "`make results` regenerates the statistics and figures.", ""]
     (out / "README.md").write_text("\n".join(summary), encoding="utf-8")
     pitch = ("# Poster pitch\n\n"
              "Decompilers can return plausible C that fails when you test it. We asked whether you can predict that from the output alone. "

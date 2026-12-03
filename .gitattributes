@@ -1,0 +1,9 @@
+Makefile text eol=lf
+Dockerfile text eol=lf
+*.py text eol=lf
+*.java text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.pdf binary
+*.docx binary
+*.parquet binary

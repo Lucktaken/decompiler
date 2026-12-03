@@ -1,0 +1,152 @@
+[
+  {
+    "case": "false_positive",
+    "record": "test_real_0849",
+    "tool": "ghidra",
+    "level": "O3",
+    "stripped": true,
+    "probability": 0.9918032786885246,
+    "threshold": 0.4752475247524752,
+    "outcome": "compile_fail",
+    "test_case_index": null,
+    "test_status": "not_run",
+    "mismatched_liveouts": [],
+    "diagnostic": [
+      "inferred parameter count differs from ExeBench"
+    ]
+  },
+  {
+    "case": "false_positive",
+    "record": "test_real_0662",
+    "tool": "ghidra",
+    "level": "O0",
+    "stripped": true,
+    "probability": 0.9914893617021276,
+    "threshold": 0.5035971223021583,
+    "outcome": "compile_fail",
+    "test_case_index": null,
+    "test_status": "not_run",
+    "mismatched_liveouts": [],
+    "diagnostic": [
+      "inferred return presence differs from ExeBench"
+    ]
+  },
+  {
+    "case": "false_positive",
+    "record": "test_real_1654",
+    "tool": "ghidra",
+    "level": "O3",
+    "stripped": false,
+    "probability": 0.9863945578231292,
+    "threshold": 0.49315068493150693,
+    "outcome": "compile_fail",
+    "test_case_index": null,
+    "test_status": "not_run",
+    "mismatched_liveouts": [],
+    "diagnostic": [
+      "inferred return presence differs from ExeBench"
+    ]
+  },
+  {
+    "case": "false_positive",
+    "record": "test_real_1238",
+    "tool": "ghidra",
+    "level": "O0",
+    "stripped": false,
+    "probability": 0.9855072463768116,
+    "threshold": 0.456,
+    "outcome": "compile_fail",
+    "test_case_index": null,
+    "test_status": "not_run",
+    "mismatched_liveouts": [],
+    "diagnostic": [
+      "inferred parameter count differs from ExeBench"
+    ]
+  },
+  {
+    "case": "false_positive",
+    "record": "test_real_1445",
+    "tool": "ghidra",
+    "level": "O3",
+    "stripped": false,
+    "probability": 0.9793103448275862,
+    "threshold": 0.45652173913043476,
+    "outcome": "compile_fail",
+    "test_case_index": null,
+    "test_status": "not_run",
+    "mismatched_liveouts": [],
+    "diagnostic": [
+      "inferred return presence differs from ExeBench"
+    ]
+  },
+  {
+    "case": "false_negative",
+    "record": "test_real_1960",
+    "tool": "retdec",
+    "level": "O0",
+    "stripped": false,
+    "probability": 0.020833333333333332,
+    "threshold": 0.49315068493150693,
+    "outcome": "pass",
+    "test_case_index": 0,
+    "test_status": "pass",
+    "mismatched_liveouts": [],
+    "diagnostic": []
+  },
+  {
+    "case": "false_negative",
+    "record": "test_real_1972",
+    "tool": "ghidra",
+    "level": "O0",
+    "stripped": false,
+    "probability": 0.020833333333333332,
+    "threshold": 0.49315068493150693,
+    "outcome": "pass",
+    "test_case_index": 0,
+    "test_status": "pass",
+    "mismatched_liveouts": [],
+    "diagnostic": []
+  },
+  {
+    "case": "false_negative",
+    "record": "test_real_1185",
+    "tool": "retdec",
+    "level": "O0",
+    "stripped": true,
+    "probability": 0.020833333333333332,
+    "threshold": 0.49315068493150693,
+    "outcome": "pass",
+    "test_case_index": 0,
+    "test_status": "pass",
+    "mismatched_liveouts": [],
+    "diagnostic": []
+  },
+  {
+    "case": "false_negative",
+    "record": "test_real_0646",
+    "tool": "retdec",
+    "level": "O0",
+    "stripped": false,
+    "probability": 0.04060913705583756,
+    "threshold": 0.456,
+    "outcome": "pass",
+    "test_case_index": 0,
+    "test_status": "pass",
+    "mismatched_liveouts": [],
+    "diagnostic": []
+  },
+  {
+    "case": "false_negative",
+    "record": "test_real_1316",
+    "tool": "ghidra",
+    "level": "O3",
+    "stripped": true,
+    "probability": 0.04060913705583756,
+    "threshold": 0.456,
+    "outcome": "pass",
+    "test_case_index": 0,
+    "test_status": "pass",
+    "mismatched_liveouts": [],
+    "diagnostic": []
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "eligible_outputs": 1623,
+  "selected": 120,
+  "practice": 10,
+  "expected_ratings": 360,
+  "received_ratings": 0,
+  "status": "awaiting three independent human ratings",
+  "bins": [
+    {
+      "bin": 1,
+      "population": 406,
+      "selected": 30,
+      "p_min": 0.0,
+      "p_max": 0.23913043478260876
+    },
+    {
+      "bin": 2,
+      "population": 406,
+      "selected": 30,
+      "p_min": 0.23913043478260876,
+      "p_max": 0.905982905982906
+    },
+    {
+      "bin": 3,
+      "population": 406,
+      "selected": 30,
+      "p_min": 0.905982905982906,
+      "p_max": 0.975609756097561
+    },
+    {
+      "bin": 4,
+      "population": 405,
+      "selected": 30,
+      "p_min": 0.975609756097561,
+      "p_max": 1.0
+    }
+  ]
+}
