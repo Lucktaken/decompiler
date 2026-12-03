@@ -16,6 +16,7 @@ routing decision between two decompilers.
 .
 ├── SI670F26_project_proposal_MAN.docx / .pdf        current Team MAN proposal (one page)
 ├── SI670F26_project_proposal_TeamName.docx / .pdf   earlier proposal draft
+├── TODO.md                                          milestone plan with acceptance criteria
 ├── Final Project Requirements - FA26.pdf / .docx    course handout
 └── feasibility/
     ├── RESULTS.md               every check, with numbers and caveats
