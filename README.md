@@ -14,10 +14,10 @@ routing decision between two decompilers.
 
 ```
 .
-├── SI670F26_project_proposal_MAN.docx / .pdf        current Team MAN proposal (one page)
-├── SI670F26_project_proposal_TeamName.docx / .pdf   earlier proposal draft
+├── SI670F26_project_proposal_MAN.docx / .pdf        current Team MAN proposal (1 page, Helvetica)
 ├── TODO.md                                          milestone plan with acceptance criteria
 ├── Final Project Requirements - FA26.pdf / .docx    course handout
+├── archive/                                         superseded proposal draft (TeamName)
 └── feasibility/
     ├── RESULTS.md               every check, with numbers and caveats
     ├── check_exebench.py        dataset statistics + 50-function compile check
