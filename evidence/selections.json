@@ -66,6 +66,17 @@
     "target": "raw",
     "split": "final",
     "fold": 0,
+    "model": "size",
+    "training_rows": 7343,
+    "held_rows": 2192,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5352136118107953
+  },
+  {
+    "target": "raw",
+    "split": "final",
+    "fold": 0,
     "model": "svm",
     "training_rows": 7343,
     "held_rows": 2192,
@@ -75,6 +86,17 @@
     },
     "calibration": "isotonic",
     "classification_threshold": 0.47619047619047616
+  },
+  {
+    "target": "raw",
+    "split": "final",
+    "fold": 0,
+    "model": "tool",
+    "training_rows": 7343,
+    "held_rows": 2192,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.6307743068298193
   },
   {
     "target": "raw",
@@ -395,6 +417,61 @@
     "target": "raw",
     "split": "function",
     "fold": 0,
+    "model": "size",
+    "training_rows": 5895,
+    "held_rows": 1448,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.537412792243462
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 1,
+    "model": "size",
+    "training_rows": 5844,
+    "held_rows": 1499,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.45565791309546605
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 2,
+    "model": "size",
+    "training_rows": 5887,
+    "held_rows": 1456,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5421413586962455
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 3,
+    "model": "size",
+    "training_rows": 5893,
+    "held_rows": 1450,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5384460840450389
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 4,
+    "model": "size",
+    "training_rows": 5853,
+    "held_rows": 1490,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5431678443525928
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 0,
     "model": "svm",
     "training_rows": 5895,
     "held_rows": 1448,
@@ -460,6 +537,61 @@
     },
     "calibration": "isotonic",
     "classification_threshold": 0.4375
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 0,
+    "model": "tool",
+    "training_rows": 5895,
+    "held_rows": 1448,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.6256399036776807
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 1,
+    "model": "tool",
+    "training_rows": 5844,
+    "held_rows": 1499,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.6258013702609653
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 2,
+    "model": "tool",
+    "training_rows": 5887,
+    "held_rows": 1456,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.6208963814194233
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 3,
+    "model": "tool",
+    "training_rows": 5893,
+    "held_rows": 1450,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.6295317905357094
+  },
+  {
+    "target": "raw",
+    "split": "function",
+    "fold": 4,
+    "model": "tool",
+    "training_rows": 5853,
+    "held_rows": 1490,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.6094555595062603
   },
   {
     "target": "raw",
@@ -780,6 +912,61 @@
     "target": "raw",
     "split": "repository",
     "fold": 0,
+    "model": "size",
+    "training_rows": 6869,
+    "held_rows": 474,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.46688518209962165
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 1,
+    "model": "size",
+    "training_rows": 6861,
+    "held_rows": 482,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.41334656519598834
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 2,
+    "model": "size",
+    "training_rows": 6889,
+    "held_rows": 450,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.3093071302501015
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 3,
+    "model": "size",
+    "training_rows": 6931,
+    "held_rows": 412,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5394024329503162
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 4,
+    "model": "size",
+    "training_rows": 6839,
+    "held_rows": 504,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 6.309421962903294e-07
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 0,
     "model": "svm",
     "training_rows": 6869,
     "held_rows": 474,
@@ -845,6 +1032,61 @@
     },
     "calibration": "isotonic",
     "classification_threshold": 0.5
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 0,
+    "model": "tool",
+    "training_rows": 6869,
+    "held_rows": 474,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.6115958993741675
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 1,
+    "model": "tool",
+    "training_rows": 6861,
+    "held_rows": 482,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.6422207128947789
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 2,
+    "model": "tool",
+    "training_rows": 6889,
+    "held_rows": 450,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.6305965415637937
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 3,
+    "model": "tool",
+    "training_rows": 6931,
+    "held_rows": 412,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.6266105111675255
+  },
+  {
+    "target": "raw",
+    "split": "repository",
+    "fold": 4,
+    "model": "tool",
+    "training_rows": 6839,
+    "held_rows": 504,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.6184591163510986
   },
   {
     "target": "semantic",
@@ -913,6 +1155,17 @@
     "target": "semantic",
     "split": "final",
     "fold": 0,
+    "model": "size",
+    "training_rows": 4471,
+    "held_rows": 1653,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9155319131146915
+  },
+  {
+    "target": "semantic",
+    "split": "final",
+    "fold": 0,
     "model": "svm",
     "training_rows": 4471,
     "held_rows": 1653,
@@ -922,6 +1175,17 @@
     },
     "calibration": "isotonic",
     "classification_threshold": 0.6372549019607843
+  },
+  {
+    "target": "semantic",
+    "split": "final",
+    "fold": 0,
+    "model": "tool",
+    "training_rows": 4471,
+    "held_rows": 1653,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.4471194155258114
   },
   {
     "target": "semantic",
@@ -1242,6 +1506,61 @@
     "target": "semantic",
     "split": "function",
     "fold": 0,
+    "model": "size",
+    "training_rows": 3580,
+    "held_rows": 891,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.650941205918271
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 1,
+    "model": "size",
+    "training_rows": 3559,
+    "held_rows": 912,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9312087985431032
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 2,
+    "model": "size",
+    "training_rows": 3593,
+    "held_rows": 878,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.8895672830940233
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 3,
+    "model": "size",
+    "training_rows": 3594,
+    "held_rows": 877,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9370887122380859
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 4,
+    "model": "size",
+    "training_rows": 3558,
+    "held_rows": 913,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.8326067440370257
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 0,
     "model": "svm",
     "training_rows": 3580,
     "held_rows": 891,
@@ -1307,6 +1626,61 @@
     },
     "calibration": "isotonic",
     "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 0,
+    "model": "tool",
+    "training_rows": 3580,
+    "held_rows": 891,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.47417388730736904
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 1,
+    "model": "tool",
+    "training_rows": 3559,
+    "held_rows": 912,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5013524763440794
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 2,
+    "model": "tool",
+    "training_rows": 3593,
+    "held_rows": 878,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5111565056328841
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 3,
+    "model": "tool",
+    "training_rows": 3594,
+    "held_rows": 877,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5110537753562744
+  },
+  {
+    "target": "semantic",
+    "split": "function",
+    "fold": 4,
+    "model": "tool",
+    "training_rows": 3558,
+    "held_rows": 913,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.4919128256001295
   },
   {
     "target": "semantic",
@@ -1627,6 +2001,61 @@
     "target": "semantic",
     "split": "repository",
     "fold": 0,
+    "model": "size",
+    "training_rows": 4177,
+    "held_rows": 294,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.16825748104308558
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 1,
+    "model": "size",
+    "training_rows": 4289,
+    "held_rows": 182,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9412170978791545
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 2,
+    "model": "size",
+    "training_rows": 4267,
+    "held_rows": 200,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 3.0937559510789436e-09
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 3,
+    "model": "size",
+    "training_rows": 4235,
+    "held_rows": 236,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.032626470057870935
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 4,
+    "model": "size",
+    "training_rows": 4191,
+    "held_rows": 280,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.9423920907526625
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 0,
     "model": "svm",
     "training_rows": 4177,
     "held_rows": 294,
@@ -1692,5 +2121,60 @@
     },
     "calibration": "isotonic",
     "classification_threshold": 0.5
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 0,
+    "model": "tool",
+    "training_rows": 4177,
+    "held_rows": 294,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.4493845273373986
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 1,
+    "model": "tool",
+    "training_rows": 4289,
+    "held_rows": 182,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.4856346384134984
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 2,
+    "model": "tool",
+    "training_rows": 4267,
+    "held_rows": 200,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.44946896280761783
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 3,
+    "model": "tool",
+    "training_rows": 4235,
+    "held_rows": 236,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5093029459971274
+  },
+  {
+    "target": "semantic",
+    "split": "repository",
+    "fold": 4,
+    "model": "tool",
+    "training_rows": 4191,
+    "held_rows": 280,
+    "parameters": {},
+    "calibration": "identity",
+    "classification_threshold": 0.5012189216666733
   }
 ]

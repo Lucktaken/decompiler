@@ -1,0 +1,53 @@
+{
+  "sampling": {
+    "seed": 670,
+    "n": 50,
+    "unit": "function/optimization-level attempt",
+    "method": "simple random sample of sorted reference-exclusion keys; manual review of source, input shapes and traces"
+  },
+  "population": {
+    "eligible": {
+      "attempts": 6551,
+      "functions": 3290,
+      "median_source_lines": 8.0,
+      "pointer_argument_rate": 1.0,
+      "array_argument_rate": 0.8330025950236605,
+      "return_shapes": {
+        "void": 4367,
+        "value": 1859,
+        "pointer": 325
+      },
+      "status_counts": {
+        "pass": 6551
+      }
+    },
+    "reference_mismatch": {
+      "attempts": 1433,
+      "functions": 731,
+      "median_source_lines": 11.0,
+      "pointer_argument_rate": 1.0,
+      "array_argument_rate": 0.5380321004884857,
+      "return_shapes": {
+        "void": 747,
+        "value": 387,
+        "pointer": 299
+      },
+      "status_counts": {
+        "output_mismatch": 1105,
+        "crash": 255,
+        "before_reference": 60,
+        "compile_fail": 8,
+        "timeout": 5
+      }
+    }
+  },
+  "sample_categories": {
+    "string_capacity": 21,
+    "array_extent": 14,
+    "unresolved": 9,
+    "other_undefined_behavior": 2,
+    "representation": 2,
+    "environment": 1,
+    "build_dependency": 1
+  }
+}

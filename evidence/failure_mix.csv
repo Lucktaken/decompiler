@@ -1,0 +1,7 @@
+tool,raw_status,n
+ghidra,compile_fail,2250
+ghidra,crash,47
+ghidra,output_mismatch,105
+retdec,compile_fail,1292
+retdec,crash,6
+retdec,output_mismatch,162

@@ -14,7 +14,7 @@ from threadpoolctl import threadpool_limits
 
 from features.extract import schema
 from label.audit import CELL
-from .fit import BASELINES, FAMILIES, SEED, tune
+from .fit import BASELINE_COLUMNS, BASELINES, FAMILIES, SEED, tune
 from .metrics import model_stats, summarize
 
 IDENTITY = ["row_id", "record", "repo", "body_hash", "tool", "level", "stripped", "target_c", "result",
@@ -62,7 +62,7 @@ def design(split, train, held):
 
 def evaluate(name, target, split, fold, train, held, cols, inner=None, groups=None, fixed=None):
     design(split, train, held)
-    columns = ["meta_o3"] if name == "level" else cols
+    columns = BASELINE_COLUMNS.get(name, cols)
     x = train[columns].to_numpy(dtype=float)
     y = train.raw_y.to_numpy(dtype=int)
     model = tune(x, y, train.body_hash.to_numpy() if groups is None else groups, name, inner, fixed=fixed)
@@ -134,6 +134,14 @@ def point(predictions, name):
     return {"analysis": name, **{k: metrics[k] for k in ("n", "positive", "roc_auc", "pr_auc", "f1", "brier")}}
 
 
+def within_tool(predictions, nbootstrap):
+    keys = ["target", "split", "tool", "model"]
+    return pd.DataFrame(
+        {**dict(zip(keys, cell)), **model_stats(group, nbootstrap)[0]}
+        for cell, group in predictions.groupby(keys, sort=True)
+    )
+
+
 def explain(full, all_labeled, features, winner, fitted, workers):
     columns = list(features)
     blocks = {block: [name for name, spec in features.items() if spec["block"] == block]
@@ -192,12 +200,16 @@ def explain(full, all_labeled, features, winner, fitted, workers):
 
 def load(run):
     features = pd.read_parquet(run / "features.parquet")
-    with (run / "label_audit.json").open() as stream:
-        audit = json.load(stream)
     with (run / "split_overlap.json").open() as stream:
         overlapping = json.load(stream)
     index = pd.read_csv(run / "index.csv")
     folds = fold_index(index, overlapping)
+    return evaluation_frames(features, folds, run / "label_audit.json")
+
+
+def evaluation_frames(features, folds, audit_path):
+    with audit_path.open() as stream:
+        audit = json.load(stream)
     order = ["record", "level", "stripped", "tool"]
     features = features.sort_values(order).reset_index(drop=True).reset_index(names="row_id")
     features = features.merge(folds.drop(columns=["body_hash", "repo", "split"]), on="record", validate="many_to_one")
@@ -207,16 +219,11 @@ def load(run):
     return features, features.merge(cells, on=CELL, how="inner", validate="many_to_one"), folds
 
 
-def run_experiments(run, nbootstrap, workers):
-    from .policy import evaluate_policies
-
-    directory = run / "results"
-    directory.mkdir(exist_ok=True)
-    all_labeled, headline, folds = load(run)
-    folds.to_csv(run / "folds.csv", index=False)
-    features = schema()
+def fit_comparison(headline, directory, columns, nbootstrap, workers):
+    """Train the same nested comparison from either raw-cache or evidence inputs."""
+    directory.mkdir(parents=True, exist_ok=True)
     with threadpool_limits(limits=1):
-        results = compare(headline, list(features), workers)
+        results = compare(headline, columns, workers)
         dev = pd.concat([row[0] for row in results])
         primary = dev[(dev.target == "raw") & (dev.split == "function") & dev.model.isin(FAMILIES)]
         scores = [(average_precision_score(part.y, part.score), roc_auc_score(part.y, part.score), name)
@@ -225,16 +232,29 @@ def run_experiments(run, nbootstrap, workers):
         (directory / "winner.json").write_text(json.dumps({"model": winner, "criterion": "development function-grouped AP",
                                                            "seed": SEED, "bootstrap": nbootstrap}, indent=2) + "\n")
         print(f"Function-grouped AP selected {winner}; opening the clean final split", flush=True)
-        results.extend(compare(headline, list(features), workers, final=True))
+        results.extend(compare(headline, columns, workers, final=True))
         predictions = pd.concat([row[0] for row in results]).sort_values(["target", "split", "model", "row_id"])
         predictions.to_parquet(directory / "predictions.parquet", index=False)
         table, deltas = summarize(predictions, nbootstrap)
         table.to_csv(directory / "comparison.csv", index=False)
         deltas.to_csv(directory / "paired_differences.csv", index=False)
         macro_repository(predictions).to_csv(directory / "repository_macro.csv", index=False)
+        within_tool(predictions, nbootstrap).to_csv(directory / "within_tool.csv", index=False)
         selections = sorted([row[1] for row in results], key=lambda r: (r["target"], r["split"], r["model"], r["fold"]))
         (directory / "selections.json").write_text(json.dumps(selections, indent=2) + "\n")
         fitted = {row[1]["fold"]: row[2] for row in results if row[1]["model"] == winner and row[2] is not None}
+    return table, predictions, winner, fitted
+
+
+def run_experiments(run, nbootstrap, workers):
+    from .policy import evaluate_policies
+
+    directory = run / "results"
+    all_labeled, headline, folds = load(run)
+    folds.to_csv(run / "folds.csv", index=False)
+    features = schema()
+    table, predictions, winner, fitted = fit_comparison(headline, directory, list(features), nbootstrap, workers)
+    with threadpool_limits(limits=1):
         print("Evaluating held-out policies and explanations", flush=True)
         evaluate_policies(run, predictions, all_labeled, winner, list(features), nbootstrap, workers)
         permutation, ablation, transfer = explain(headline, all_labeled, features, winner, fitted, workers)

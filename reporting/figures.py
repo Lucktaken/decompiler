@@ -18,6 +18,7 @@ CORAL = "#AF5C51"
 MUTED = "#61758B"
 GRID = "#D9E2EB"
 TOOL_COLOR = {"ghidra": TEAL, "retdec": OCHRE}
+TOOL_NAMES = {"ghidra": "Ghidra", "retdec": "RetDec"}
 BLOCK_NAMES = {"asm": "Instruction mix", "cfg": "CFG & size", "c": "Recovered C artifacts",
                "halstead": "Halstead measures", "ratio": "Cross-feature ratios", "meta": "Build metadata"}
 
@@ -29,7 +30,7 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.labelco
 
 
 def cell_label(tool, level, strip):
-    return f"{tool.title()}, {level}, {'stripped' if strip else 'symbols'}"
+    return f"{TOOL_NAMES[tool]}, {level}, {'stripped' if strip else 'symbols'}"
 
 
 def save(fig, directory, name):
@@ -144,26 +145,31 @@ def route(result, directory):
 
 def readability(result, directory):
     ratings = result / "readability_scatter.csv"
+    if not ratings.exists():
+        return
+    frame = pd.read_csv(ratings).rename(columns={"failure": "predicted_failure"})
     fig, ax = plt.subplots(figsize=(5.9, 2.4))
-    if ratings.exists():
-        frame = pd.read_csv(ratings)
-        ax.scatter(frame.failure, frame.readability, alpha=.48, color=TEAL, edgecolor="white", linewidth=.4)
-        ax.set(xlim=(0, 1), ylim=(1, 5), xlabel="Predicted failure probability", ylabel="Mean human rating")
-        ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
-    else:
-        source = json.loads((result / "readability_design.json").read_text())
-        for row in source["bins"]:
-            start, end, quartile = 1-row["p_max"], 1-row["p_min"], row["bin"]
-            n = row["selected"]
-            ax.plot([start, end], [quartile, quartile], color=TEAL, lw=6, solid_capstyle="round")
-            ax.text(end+.018 if end < .86 else start-.02, quartile, f"{n} selected",
-                    va="center", ha="left" if end < .86 else "right", color=INK, fontsize=8)
-        ax.set(xlim=(0, 1.03), ylim=(.5, 4.5), yticks=range(1, 5),
-               yticklabels=["Lowest pass scores", "Quartile 2", "Quartile 3", "Highest pass scores"],
-               xlabel="Predicted failure probability in the sampling frame")
-        ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    ax.scatter(frame.predicted_failure, frame.readability, alpha=.48, color=TEAL, edgecolor="white", linewidth=.4)
+    ax.set(xlim=(0, 1), ylim=(1, 5), xlabel="Predicted failure probability", ylabel="Mean human rating")
+    ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     ax.grid(axis="x")
     save(fig, directory, "06_readability")
+
+
+def instruction_subgroups(result, directory):
+    source = result / "instruction_subgroups.csv"
+    if not source.exists():
+        return
+    rows = pd.read_csv(source)
+    folds = rows.groupby(["instruction_group", "fold"]).ap_loss.mean()
+    frame = folds.groupby(level="instruction_group").agg(["mean", "std"]).sort_values("mean")
+    fig, ax = plt.subplots(figsize=(6.4, 2.25))
+    ax.barh(frame.index, frame["mean"], xerr=frame["std"], color=TEAL, height=.58,
+            error_kw={"ecolor": INK, "elinewidth": 1, "capsize": 3})
+    ax.axvline(0, color=MUTED, lw=.85)
+    ax.grid(axis="x")
+    ax.set_xlabel("Average precision lost after within-condition permutation")
+    save(fig, directory, "07_instruction_subgroups")
 
 
 def generate(run):
@@ -176,6 +182,7 @@ def generate(run):
     permutation(result, directory)
     route(result, directory)
     readability(result, directory)
+    instruction_subgroups(result, directory)
 
 
 def main():

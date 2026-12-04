@@ -16,6 +16,7 @@ from models.metrics import interval
 
 DIMENSIONS = ["control_flow", "naming", "types", "trust"]
 ANNOTATORS = ["A", "B", "C"]
+OUTCOME_KEY = ["record", "tool", "level", "stripped"]
 RUBRIC = """Team MAN readability study
 
 Read each output as if you had to understand and independently validate it.
@@ -58,7 +59,7 @@ def write_packets(run, out):
         selected.append((item, None, True))
     rng.shuffle(selected)
     out.mkdir(parents=True, exist_ok=True)
-    key = pd.DataFrame([{**frame.iloc[position][["record", "p", "target_c", "fold"]].to_dict(),
+    key = pd.DataFrame([{**frame.iloc[position][[*OUTCOME_KEY, "p", "target_c", "fold"]].to_dict(),
                         "item": f"MAN-{i:03d}", "bin": bin_id, "practice": practice}
                        for i, (position, bin_id, practice) in enumerate(selected, 1)])
     key.to_csv(directory / "readability_key.csv", index=False)
@@ -115,26 +116,54 @@ def alphas(frame):
     return {d: ordinal_alpha(frame.pivot(index="item", columns="annotator", values=d).to_numpy()) for d in DIMENSIONS}
 
 
+def scoring_key(run, key):
+    # The original packets sampled only unstripped Ghidra -O0 output.
+    fields = OUTCOME_KEY[1:]
+    if not set(fields).intersection(key.columns):
+        key = key.assign(tool="ghidra", level="O0", stripped=False)
+    labels = pd.read_parquet(run / "labels.parquet", columns=[*OUTCOME_KEY, "raw_y"])
+    merged = key.merge(labels, on=OUTCOME_KEY, how="left", validate="one_to_one")
+    if not merged.raw_y.isin([0, 1]).all():
+        raise ValueError("each readability item must have an observed raw label for its exact output")
+    return merged.assign(predicted_failure=1-merged.p, observed_failure=1-merged.raw_y)
+
+
+def rank_correlation(x, y):
+    if np.unique(x).size < 2 or np.unique(y).size < 2:
+        return None
+    return float(spearmanr(x, y).statistic)
+
+
+def correlate(failure, means, raters, repeats):
+    def by_rating(x, ratings):
+        return rank_correlation(np.repeat(x, ratings.shape[1]), ratings.ravel())
+
+    bootstrap = [by_rating(failure[sample], raters[sample]) for sample in repeats]
+    return {
+        "spearman_collapsed": rank_correlation(failure, means),
+        "spearman_by_rating": by_rating(failure, raters),
+        "function_cluster_ci": interval([score for score in bootstrap if score is not None]),
+    }
+
+
 def report(run, received, adjudicated=None):
     directory = run / "results"
     key = pd.read_csv(directory / "readability_key.csv")
-    main = key[~key.practice]
+    main = scoring_key(run, key[~key.practice])
     frame = ratings(received, main.item)
     alpha = alphas(frame)
-    rows = frame.merge(main[["item", "p"]], on="item", validate="many_to_one")
+    outcomes = ["predicted_failure", "observed_failure"]
+    rows = frame.merge(main[["item", *outcomes]], on="item", validate="many_to_one")
     rows["readability"] = rows[DIMENSIONS].mean(axis=1)
-    collapsed = rows.groupby("item", sort=True).agg(failure=("p", lambda value: 1-value.iloc[0]),
-                                                    readability=("readability", "mean"))
-    x, y = collapsed.failure.to_numpy(), collapsed.readability.to_numpy()
-    observed = spearmanr(x, y).statistic
+    collapsed = rows.groupby("item", sort=True).agg(
+        predicted_failure=("predicted_failure", "first"), observed_failure=("observed_failure", "first"),
+        readability=("readability", "mean"))
     raters = rows.pivot(index="item", columns="annotator", values="readability").loc[collapsed.index].to_numpy()
-    repeats = np.random.default_rng(SEED).integers(len(x), size=(1000, len(x)))
-    bootstrap = [spearmanr(np.repeat(x[sample], raters.shape[1]), raters[sample].ravel()).statistic for sample in repeats]
-    checker = float(spearmanr(np.repeat(x, raters.shape[1]), raters.ravel()).statistic)
+    repeats = np.random.default_rng(SEED).integers(len(collapsed), size=(1000, len(collapsed)))
     outcome = {"n_items": len(collapsed), "received_ratings": len(frame), "ordinal_alpha": alpha,
-               "spearman_collapsed": float(observed) if np.isfinite(observed) else None,
-               "spearman_by_rating": checker if np.isfinite(checker) else None,
-               "function_cluster_ci": interval(bootstrap), "bias": "The annotators are the project's three authors."}
+               "correlations": {column: correlate(collapsed[column].to_numpy(), collapsed.readability.to_numpy(),
+                                                  raters, repeats) for column in outcomes},
+               "bias": "The annotators are the project's three authors."}
     below = [d for d, value in alpha.items() if value is not None and value < .6]
     if below:
         subset = main.sample(n=20, random_state=SEED).item.tolist()

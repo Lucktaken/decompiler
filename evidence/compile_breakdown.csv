@@ -1,0 +1,6 @@
+reason,ghidra,retdec,total
+Return presence,113,930,1043
+Type / declaration,868,80,948
+Argument count,573,266,839
+Other,692,16,708
+Syntax / parse,4,0,4

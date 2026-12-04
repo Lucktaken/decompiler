@@ -17,11 +17,16 @@ from sklearn.svm import SVC
 
 SEED = 670
 FAMILIES = ("logistic", "svm", "forest", "hist")
-BASELINES = ("prior", "level")
+BASELINE_COLUMNS = {
+    "level": ["meta_o3"],
+    "size": ["cfg_instructions"],
+    "tool": ["meta_retdec"],
+}
+BASELINES = ("prior", *BASELINE_COLUMNS)
 
 
 def setup(name):
-    if name in {"logistic", "level"}:
+    if name == "logistic" or name in BASELINE_COLUMNS:
         clf = LogisticRegression(max_iter=1000, random_state=SEED)
         return (make_pipeline(SimpleImputer(strategy="median", keep_empty_features=True), StandardScaler(), clf),
                 {"logisticregression__C": [.1, 1., 10.]} if name == "logistic" else {})

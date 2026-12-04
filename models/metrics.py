@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from .fit import SEED
+from .fit import BASELINES, SEED
 
 METRICS = ["roc_auc", "pr_auc", "f1", "balanced_accuracy", "brier", "ece"]
 
@@ -98,9 +98,9 @@ def summarize(frame, nbootstrap):
         samples[keys] = (part.sort_values("row_id").row_id.to_numpy(), metrics, draws)
     differences = []
     for (target, split, name), (ids, metric, draws) in samples.items():
-        if name in {"prior", "level"}:
+        if name in BASELINES:
             continue
-        for baseline in ("prior", "level"):
+        for baseline in BASELINES:
             ref_ids, ref_m, ref_draws = samples[target, split, baseline]
             if not np.array_equal(ids, ref_ids):
                 raise ValueError("paired observations differ between estimators")

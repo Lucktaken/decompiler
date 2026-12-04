@@ -14,6 +14,7 @@ from .parse_c import declarator_name, definitions, function_declarator
 
 HERE = Path(__file__).resolve().parent
 PREFIX = b"\n@SI670@"
+RETURN_PRESENCE_ERROR = "inferred return presence differs from ExeBench"
 CTYPES = {f"{prefix}int{width}": f"{prefix}int{width}_t"
           for prefix in ("", "u") for width in (8, 16, 32, 64)}
 CTYPES.update(float32="float", float64="double", bool="_Bool", string="char *")
@@ -127,7 +128,7 @@ def adapter_return(tag, signature):
     return CTYPES[tag]
 
 
-def adapt(record, recovered, tool, shimmed=False):
+def adapt(record, recovered, tool, shimmed=False, *, ignore_extra_return=False):
     code = recovered.encode()
     found = list(definitions(code))
     if len(found) != 1:
@@ -142,8 +143,10 @@ def adapt(record, recovered, tool, shimmed=False):
         raise AdapterError("inferred parameter count differs from ExeBench")
     is_void = code[node.start_byte:name.start_byte].strip() == b"void"
     returns = record.spec["returnvarname"]
-    if is_void == bool(returns):
-        raise AdapterError("inferred return presence differs from ExeBench")
+    # The sensitivity policy permits discarding a recovered result when the
+    # benchmark expects only live-outs. It still requires every expected result.
+    if (is_void and returns) or (not is_void and not returns and not ignore_extra_return):
+        raise AdapterError(RETURN_PRESENCE_ERROR)
 
     # Rename the definition and any recursive calls. Token boundaries prevent
     # changing similarly named variables. Leading warning comments are kept.

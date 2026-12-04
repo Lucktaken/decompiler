@@ -13,19 +13,20 @@ The full run on Voyager processed 19,068 planned rows from both ExeBench splits.
 | --- | --- |
 | Interface counts | 2,002 of 2,134 development functions and 1,990 of 2,133 final-source functions supported. In addition to type and global exclusions, the complete audit found missing arguments in 80 development and 90 final-source signature records. |
 | Binary twins | The original 50-function check verified both levels for 48 functions. Two supplemental builds with OpenGL and GMP headers verified both levels for the other two. This header check did not change the frozen modeling cohort. |
-| Reference harness | 200 of 200 newly run reference-eligible cases matched, across 197 distinct reference variants. In the unfiltered audit, 188 of 200 matched. Cases outside the reference gate remain explicit exclusions. The driver embeds the JSON-derived values as typed C literals and launches a new process per test case. |
+| Reference harness | The unfiltered audit matched 188 of 200 original cases (94%). The 200/200 rerun across 197 reference-eligible variants checks repeatability after selection. Across both source splits, 1,433 of 7,984 supported function/level attempts (17.95%) failed the reference gate. See the [50-attempt audit](evidence/reference_review.json) and [review notes](evidence/reference_audit_notes.csv). |
 | Adapter and extraction | 73 paired functions had both raw outputs compile in at least one common setting. The seeded address audit recovered 100 of 100 samples per tool. |
 | Repeatability | 737 rows from 666 functions were independently recompiled and rerun. One Ghidra -O0 row varied on a test case and was excluded; no harness error was recorded. |
 | Features and final hygiene | 14,731 labeled rows, 69 predictors, no missing values or development-cell absolute correlations above 0.95. The clean final evaluation excludes 1,377 records that share a development repository or body hash. |
 | Prevalence gate | Six of eight development cells qualified. RetDec -O3 had 34 passes among 408 labeled rows in each symbol setting, below 10%. Both -O3 RetDec cells remain in the audit and paired policy evaluation. |
-| Nested validation | Random forest reached grouped ROC-AUC 0.960, grouped AP 0.966, and clean final ROC-AUC 0.916. The clean final score uses 2,192 labeled rows. |
+| Nested validation | On Ghidra outputs, random forest reached grouped ROC-AUC 0.955, compilable-only ROC-AUC 0.933, and clean final ROC-AUC 0.916 on 2,192 rows. Pooled development ROC-AUC was 0.960 and AP was 0.966. The comparison includes size-only and tool-only baselines and can be refit with `make reproduce`. |
 | Acceptance and routing | Four of six headline cells met the 70% coverage lift target. In both RetDec headline cells, even accepting all successes could lift the pass rate by at most 5.4 points. The router improved by 1.72 points (95% interval 0.80 to 2.82) over training-selected fixed tools, closing 66.7% of the oracle gap. |
+| Return-rule sensitivity | Across the same 1,624 pairs, allowing void callers to discard extra inferred results raised RetDec's pass rate from 10.5% to 25.7%. The router's gain over the fixed tool was +1.97 points under the strict rule and +2.59 points under the relaxed rule. [Matched rerun](evidence/return_sensitivity.json) |
 | Voyager timing | Full builds and reference checks took 150 s, headless decompilation 1,453 s, validation 225 s, and the label rerun 10 s. A separate 72-binary Ghidra batch succeeded 72/72 in 136 s with peak single-process RSS about 1.37 GiB. |
 | Transfer | The -O0 to -O3 ROC-AUC was 0.852 versus 0.944 with matched -O3 training. Ghidra to RetDec ROC-AUC was 0.654 versus 0.921 with matched RetDec training. The optional 300-function -Os extension yielded 454 labeled rows. Training on -O0 gave -Os ROC-AUC 0.864, and training on -O3 gave 0.903. |
 
-The [report](output/pdf/SI670F26_Final_Report_MAN.pdf) contains six single-spaced pages of 12-point prose, with references and appendix exhibits on separate pages. The [48 × 36 inch poster](output/pdf/SI670F26_Poster_MAN.pdf) and [pitch](evidence/POSTER_PITCH.md) are ready for rehearsal and printing. The native Voyager run verified the complete pipeline and the `make report` and `make poster` cache paths. The Dockerfile pins the tool releases. The image was not built on this host.
+The [report](output/pdf/SI670F26_Final_Report_MAN.pdf) uses single-spaced 12-point prose with the key evaluation figures alongside their results. The [48 × 36 inch poster](output/pdf/SI670F26_Poster_MAN.pdf) and [pitch](evidence/POSTER_PITCH.md) are ready for rehearsal and printing. The pipeline ran natively on Voyager. The Dockerfile pins the tool releases, and the image remains unbuilt.
 
-The three readability packets are ready for independent human ratings. The RQ5 scatter, agreement, and correlations remain open until those ratings exist. Physical printing, pitch rehearsal, Canvas submission, and the associated release tag also remain open.
+Human readability is future work. The blind packets and analysis script are available for that study. Physical printing, pitch rehearsal, Canvas submission, and the associated release tag remain open.
 
 ## Research questions
 
@@ -38,7 +39,6 @@ file and in the report.
 | RQ2 | Which feature groups carry the signal, and does it transfer across levels and tools? | M7 |
 | RQ3 | Are the probabilities calibrated enough to accept the safest functions first? | M6.1-M6.2 |
 | RQ4 | Does a probability-based router beat the best fixed decompiler? | M6.3-M6.5 |
-| RQ5 | Does predicted failure track human-rated readability? (exploratory) | M8 |
 
 Success targets (from the proposal): ROC-AUC >= 0.75 on function-grouped CV;
 at 70% coverage, a pass rate at least 10 points above the base rate of that
@@ -95,7 +95,7 @@ logs, roughly 0.6-0.8 GB.
 | M5 | Models and validation | results tables, calibration curves | M6-M7 |
 | M6 | Calibration and router | coverage curve, gap-closed estimate with CI | M9 |
 | M7 | Explanation (RQ2) | importance and ablation tables | M9 |
-| M8 | Human study (RQ5) | 360 ratings, alpha, correlation | M9 |
+| M8 | Future human readability study | 360 ratings, alpha, correlations | — |
 | M9 | Report, poster, release | PDF, poster, tagged repo | — |
 
 M4.1-M4.2 (assembly features) need only the binaries from M2.1, and the model
@@ -148,12 +148,14 @@ start while M1 is in progress.
       11 overlap) — 51 in total. Supporting globals is an optional extension.
       Done when: supported + excluded = 2,134 (and 2,133 for valid_real), and
       the exclusion reasons are counted by type.
-- [x] M1.2 Parameter marshalling. Build one C `main` per (function, case):
+- [ ] M1.2 Parameter marshalling. Build one C `main` per (function, case):
       read a JSON case, declare variables exactly as the typemap says, call the
       function, print liveouts as JSON. Fixed-size arrays are declared on the
       stack; strings are `strdup`-ed into a buffer of the original length.
       Done when: 200 random cases round-trip through the harness with the
       original function and match `real_io_pairs` under `label/compare.py`.
+      The implemented driver embeds JSON-derived typed literals and launches a
+      new process per case. The unfiltered audit passed 188 of 200 cases.
 - [x] M1.3 Signature adapter. Ghidra infers `(long, long)`; RetDec emits
       `int64_t`. Rename the decompiled definition and add a wrapper with the
       ExeBench signature that calls it, converting each argument by C value
@@ -280,8 +282,8 @@ start while M1 is in progress.
       depth, trees, learning rate.
 - [x] M5.4 Metrics: ROC-AUC, PR-AUC (primary), F1 and balanced accuracy at the
       inner-fold threshold, Brier, ECE (10 bins).
-- [x] M5.5 Baselines: majority class; logistic regression on optimization
-      level alone.
+- [x] M5.5 Baselines include majority class and one-feature logistic regression
+      on optimization level, instruction count, and decompiler identity.
 - [x] M5.6 Headline table: model x split x metric with bootstrap CIs
       (1,000 resamples, clustered by repository). Model-vs-baseline
       differences use the same clustered bootstrap on the paired difference
@@ -324,7 +326,7 @@ start while M1 is in progress.
       Done when: each claim about "what drives failure" is backed by an
       ablation number, not by intuition.
 
-## M8 — RQ5 human study
+## M8 — Future human readability study
 
 - [x] M8.1 Sampling: 120 functions in four predicted-probability bins (30
       each), drawn only from held-out folds; record the sampling frame.
@@ -335,10 +337,10 @@ start while M1 is in progress.
       10 to align anchors.
 - [ ] M8.4 Reliability: Krippendorff's alpha per dimension; if alpha < 0.6,
       adjudicate a 20-item subset and re-report.
-- [ ] M8.5 Analysis: Spearman correlation between readability and predicted
-      failure, plus a cluster-robust check by function.
+- [ ] M8.5 Analysis: Spearman correlations of readability with predicted and
+      observed raw failure for the same output, with a function-level bootstrap.
 - [x] M8.6 Bias note: annotators are the authors; state it, keep the
-      probability hidden, and treat RQ5 as exploratory.
+      probability hidden, and treat the study as exploratory.
 
 ## M9 — Report, poster, release
 
@@ -349,13 +351,15 @@ start while M1 is in progress.
       C decompilers" (ISSTA 2020); Dramko et al., "A taxonomy of C decompiler
       fidelity issues" (USENIX Security 2024). Also complete the full
       reference for Pelayo-Benedet et al. (2026).
-- [ ] M9.2 Figures (at least six): label base rates by cell, calibration
-      curve, risk-coverage, permutation importance, router gain, RQ5 scatter.
+- [x] M9.2 Figures: label outcomes, calibration, risk-coverage, router gain,
+      feature-block permutation, and instruction-group permutation.
 - [x] M9.3 Tables: dataset summary, model comparison with CIs, ablation,
       routing.
 - [ ] M9.4 Poster 48 x 36 in, one-minute pitch rehearsed.
-- [x] M9.5 Reproducibility: `requirements.txt`, Dockerfile for Ghidra/RetDec,
-      `make labels|features|models|figures`, fixed seeds, `runs/manifest.json`.
+- [x] M9.5 Reproducibility: `make reproduce` refits from the committed labels,
+      features, and folds. The full pipeline provides
+      `make labels|features|models|figures`, the native run manifest, pinned
+      dependencies, and a Dockerfile.
 - [x] M9.6 Repository hygiene: `README` updated, `feasibility/` kept as the
       pilot record, licence note for ExeBench and for redistributed
       decompiled code; remove the course handout before making the repo
@@ -393,7 +397,7 @@ start while M1 is in progress.
 | --- | --- | --- |
 | Compilation, decompilation, labels, harness | Yifei Xu | Chenxi Jiang |
 | Features, models, cross-validation | Chenxi Jiang | Wentao He |
-| Calibration, router, RQ5, figures | Wentao He | Yifei Xu |
+| Calibration, router, future readability study, figures | Wentao He | Yifei Xu |
 | Report and poster | all three | — |
 
 ## 5. Ordered backlog (start here)

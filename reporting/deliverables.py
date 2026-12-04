@@ -17,9 +17,10 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph, Table, TableStyle
 from sklearn.metrics import average_precision_score, roc_auc_score
 
+from models.experiment import within_tool
 from models.metrics import all_metrics
 from .figures import BLOCK_NAMES, cell_label
-from .report_content import NAMES, REFERENCES, pages
+from .report_content import NAMES, REFERENCES, analysis_pages, pages
 
 TITLE = "Predicting When Decompilers Fail"
 AUTHORS = "Yifei Xu, Chenxi Jiang, and Wentao He"
@@ -70,6 +71,13 @@ def conditional_metrics(predictions):
     return pd.DataFrame(values)
 
 
+def review_artifacts(result):
+    tables = ("compile_breakdown", "stripped_pairs", "instruction_subgroups", "case_context")
+    findings = ("reference_review", "return_sensitivity")
+    return {**{name: pd.read_csv(result / f"{name}.csv") for name in tables if (result / f"{name}.csv").is_file()},
+            **{name: read_json(result / f"{name}.json") for name in findings if (result / f"{name}.json").is_file()}}
+
+
 def load(run):
     result = run / "results"
     manifest = read_json(run / "manifest.json")
@@ -93,64 +101,62 @@ def load(run):
         return f.iloc[0]
 
     dev, final, repo, sem = model_row("function"), model_row("final"), model_row("repository"), model_row("function", target="semantic")
-    sem_final = model_row("final", target="semantic")
-    base = model_row("function", "level")
-    deltas = pd.read_csv(result / "paired_differences.csv")
-    difference = deltas[(deltas.target == "raw") & (deltas.split == "function") & (deltas.model == model)
-                        & (deltas.baseline == "level")].iloc[0]
     perm = pd.read_csv(result / "permutation.csv").groupby("block").pr_auc_loss.mean().sort_values(ascending=False)
     largest = perm.index[0]
     dropped = ablation[ablation.analysis == "without_"+largest].iloc[0]
     predictions = pd.read_parquet(result / "predictions.parquet")
+    by_tool = result / "within_tool.csv"
+    by_tool = pd.read_csv(by_tool) if by_tool.exists() else within_tool(predictions[predictions.model == model], 1000)
+
+    def ghidra(split, target):
+        rows = by_tool[(by_tool.tool == "ghidra") & (by_tool.split == split)
+                       & (by_tool.target == target) & (by_tool.model == model)]
+        return rows.iloc[0]
+
+    gh_dev = ghidra("function", "raw")
+    gh_sem = ghidra("function", "semantic")
+    gh_final = ghidra("final", "raw")
     p = predictions[(predictions.target == "raw") & (predictions.split == "function") & (predictions.model == model)]
     semantic_predictions = predictions[(predictions.target == "semantic") & (predictions.split == "function")
                                        & (predictions.model == model)]
     conditional = conditional_metrics(semantic_predictions)
     raw_p = p.raw_p.to_numpy()
     before = all_metrics(p.y.to_numpy(), raw_p, raw_p, (raw_p >= .5).astype(int), np.ones((1, len(p))))[0]
-    labels = pd.read_parquet(run / "labels.parquet", columns=["tool", "split", "raw_detail", "raw_status"])
-    return_mismatches = labels[(labels.tool == "retdec") & (labels.split == "test_real") & (labels.raw_status == "compile_fail")
-                                & labels.raw_detail.str.contains("return presence", regex=False, na=False)]
     transfer_rows = transfer.set_index("analysis")
     sentence = "Transfer ROC-AUC was {} from -O0 to -O3 and {} from Ghidra to RetDec.".format(
         value(transfer_rows.at["O0_to_O3", "roc_auc"]), value(transfer_rows.at["Ghidra_to_RetDec", "roc_auc"]))
     if "O0_to_Os" in transfer_rows.index:
         sentence += (f" On the optional -Os cohort it was {value(transfer_rows.at['O0_to_Os', 'roc_auc'])} "
                      f"after training on -O0 and {value(transfer_rows.at['O3_to_Os', 'roc_auc'])} after training on -O3.")
-    readability = read_json(result / "readability_design.json")
-    ratings_path = result / "readability_results.json"
-    if ratings_path.exists():
-        ratings = read_json(ratings_path)
-        human = (f"Three authors provided {ratings['received_ratings']} ratings. Spearman's rho across functions was "
-                 f"{value(ratings['spearman_collapsed'])}. The interval from resampling whole functions for the "
-                 f"rating-level check was {ci(ratings['function_cluster_ci'])}. Because the readers were also the "
-                 "authors, this is exploratory and may reflect familiarity with the project.")
-    else:
-        human = (f"We sampled {readability['selected']} held-out Ghidra outputs across four score quartiles and prepared "
-                 f"{readability['practice']} separate practice items. The three authors are the intended annotators. "
-                 "The packets hide the outcomes and probabilities, and each author receives an independent order. "
-                 "Human ratings were pending at report generation. Figure A6 describes the sampling frame. "
-                 "readability agreement and correlation remain unmeasured.")
     cases = read_json(result / "case_studies.json")
-    fp = next((case for case in cases if case["case"] == "false_positive"), None)
-    fn = next((case for case in cases if case["case"] == "false_negative"), None)
-    short_cases = (f"For example, {fp['record']} received a pass score of {value(fp['probability'])} and had outcome "
-                   f"{fp['outcome'].replace('_', ' ')}. On the other side of the cutoff, {fn['record']} received "
-                   f"{value(fn['probability'])} and passed all ten cases.") if fp and fn else ""
+    review = review_artifacts(result)
+    context = review.get("case_context")
+    if context is not None:
+        key = ["record", "tool", "level", "stripped"]
+        cases = pd.DataFrame(cases).merge(context.drop(columns="case"), on=key, validate="one_to_one").to_dict("records")
+    cases = [next((row for row in cases if row["case"] == kind), None) for kind in ("false_positive", "false_negative")]
+    readings = [f"{NAMES[name].lower()} {value(model_row('function', name).roc_auc)}"
+                for name in ("level", "size", "tool") if name in comparison.model.unique()]
+    clip = review.get("instruction_subgroups")
+    subgroup_ap = {} if clip is None else clip.groupby("instruction_group").ap_loss.mean().to_dict()
     stats = dict(dev_records=manifest["records"]["test_real"], valid_records=manifest["records"]["valid_real"],
                  paired_requested=manifest["planned_paired_functions"], model=NAMES[model], model_lower=NAMES[model].lower(),
-                 dev_ap=value(dev.pr_auc), dev_auc=value(dev.roc_auc), dev_n=int(dev.n), final_auc=value(final.roc_auc),
+                 ghidra_dev_auc=value(gh_dev.roc_auc), ghidra_dev_ci=metric_ci(gh_dev, "roc_auc"),
+                 ghidra_dev_n=int(gh_dev.n),
+                 ghidra_sem_auc=value(gh_sem.roc_auc), ghidra_sem_ci=metric_ci(gh_sem, "roc_auc"), ghidra_sem_n=int(gh_sem.n),
+                 ghidra_final_auc=value(gh_final.roc_auc), ghidra_final_ci=metric_ci(gh_final, "roc_auc"),
+                 baselines=", ".join(readings),
+                 marshal=read_json(run / "acceptance.json")["marshal_unfiltered"] if (run / "acceptance.json").exists() else None,
+                 dev_ap=value(dev.pr_auc), dev_auc=value(dev.roc_auc), dev_n=int(dev.n),
                  final_ap=value(final.pr_auc), final_n=int(final.n), overlap=manifest["clean_valid_exclude"],
                  matrix=manifest["matrix_rows"], twins=audit["evidence"]["verified_twins"],
                  reference_bad=audit["evidence"]["reference"].get("reference_mismatch", 0),
                  feature_count=read_json(run / "feature_audit.json")["columns"], headline_cells=len(audit["headline_cells"]),
+                 labeled_dev=sum(c["labeled"] for c in base_cells), ghidra_sem_pass=int(gh_sem.positive),
                  compile_fails=sum(c["compile_fail"] for c in base_cells), execution_fails=sum(c["semantic_fail"] for c in base_cells),
                  five_diff=sum(c["five_disagree"] for c in base_cells), shim_repairs=sum(c["shim_0_to_1"] for c in base_cells),
-                 dev_ap_ci=metric_ci(dev, "pr_auc"), dev_auc_ci=metric_ci(dev, "roc_auc"),
-                 base_ap=value(base.pr_auc), base_auc=value(base.roc_auc), roc_delta=value(difference.roc_auc),
-                 roc_delta_ci=metric_ci(difference, "roc_auc"), auc_target="met" if dev.roc_auc >= .75 else "missed",
-                 repo_auc=value(repo.roc_auc), sem_auc=value(sem.roc_auc), sem_n=int(sem.n),
-                 sem_final_auc=value(sem_final.roc_auc), sem_final_ci=metric_ci(sem_final, "roc_auc"),
+                 dev_auc_ci=metric_ci(dev, "roc_auc"), auc_target="met" if dev.roc_auc >= .75 else "missed",
+                 repo_auc=value(repo.roc_auc), sem_auc=value(sem.roc_auc),
                  sem_cell_min=value(conditional.roc_auc.min()), sem_cell_max=value(conditional.roc_auc.max()),
                  best_block=BLOCK_NAMES[largest].lower(), best_ablation=signed(dropped.delta_roc_auc),
                  brier_before=value(before[4]), ece_before=value(before[5]), brier_after=value(dev.brier), ece_after=value(dev.ece),
@@ -160,13 +166,10 @@ def load(run):
                  router_rate=pct(router["router"]), fixed_rate=pct(router["fixed"]), router_delta=f"{100*router['gain']:+.2f}",
                  router_delta_ci=ci(router["gain_ci"], 100, 2), oracle_gap=value(100*router["oracle_gap"], 2),
                  share_closed=pct(router["share_closed"]), switches=router["switches"], retdec_only=router["r_only"],
-                 ghidra_only=router["g_only"], transfer_summary=sentence, return_mismatches=len(return_mismatches),
-                 human_paragraph=human, case_summary=short_cases,
+                 ghidra_only=router["g_only"], transfer_summary=sentence, router_ghidra_auc=value(router["g_auc"]),
+                 review=review, cases=cases, subgroup_ap=subgroup_ap,
                  transfer_tool_auc=value(transfer_rows.at["Ghidra_to_RetDec", "roc_auc"]),
-                 transfer_level_auc=value(transfer_rows.at["O0_to_O3", "roc_auc"]),
-                 router_diagnostic=(f"On matched rows, mean predicted pass probabilities were {pct(router['g_mean_probability'])} "
-                                    f"for Ghidra and {pct(router['r_mean_probability'])} for RetDec. "
-                                    f"Within-tool ROC-AUCs were {value(router['g_auc'])} and {value(router['r_auc'])}."))
+                 transfer_level_auc=value(transfer_rows.at["O0_to_O3", "roc_auc"]))
     return stats, audit, manifest, comparison, ablation, transfer, cov, router
 
 
@@ -192,8 +195,20 @@ def header(pdf, number, section):
     pdf.drawRightString(WIDTH-MARGIN, 31, str(number))
 
 
-def prose(pdf, evidence):
-    for i, (section, paragraphs) in enumerate(pages(evidence), 1):
+def paragraphs_at(pdf, paragraphs, top):
+    for paragraph in paragraphs:
+        top = text_at(pdf, escape(paragraph), MARGIN, top, BODY)-9
+    return top
+
+
+def check_floor(section, top):
+    if top < 56:
+        raise ValueError(f"report section {section} overflows at y={top:.1f}")
+
+
+def prose(pdf, evidence, figure_dir):
+    sections = pages(evidence)
+    for i, (section, paragraphs) in enumerate(sections[:4], 1):
         header(pdf, i, "Final report")
         top = 716
         if i == 1:
@@ -202,13 +217,18 @@ def prose(pdf, evidence):
             top = text_at(pdf, "SI 670 Applied Machine Learning &nbsp; • &nbsp; Fall 2026 &nbsp; • &nbsp; University of Michigan",
                           MARGIN, top, BODY, 9, 11, "Helvetica", MUTED)-18
         top = text_at(pdf, f"{i}. {escape(section)}", MARGIN, top, BODY, 16, 19, "Helvetica-Bold")-10
-        for index, paragraph in enumerate(paragraphs):
-            if i == 6 and index == 4:
-                top = text_at(pdf, "Reflection", MARGIN, top-4, BODY, 13, 15, "Helvetica-Bold")-7
-            top = text_at(pdf, escape(paragraph), MARGIN, top, BODY)-9
-        if top < 57:
-            raise ValueError(f"report section {section} overflows page {i} at y={top:.1f}")
+        check_floor(section, paragraphs_at(pdf, paragraphs, top))
         pdf.showPage()
+    page = evaluation(pdf, evidence, figure_dir, 5)
+    header(pdf, page, "Final report")
+    top = 716
+    for section, paragraphs in sections[4:]:
+        title = "6. Discussion and conclusion" if section == "Discussion and conclusion" else section
+        top = text_at(pdf, escape(title), MARGIN, top, BODY, 16, 19, "Helvetica-Bold")-10
+        top = paragraphs_at(pdf, paragraphs, top)-3
+    check_floor("Discussion and conclusion", top)
+    pdf.showPage()
+    return page + 1
 
 
 def image_at(pdf, path, x, top, width, max_height=None):
@@ -247,8 +267,8 @@ def table_at(pdf, title, rows, top, widths, fontsize=8.2):
     return top-height-17
 
 
-def reference_page(pdf):
-    header(pdf, 7, "References")
+def reference_page(pdf, page):
+    header(pdf, page, "References")
     top = title_at(pdf, "References")
     for n, (citation, url) in enumerate(REFERENCES, 1):
         item = f'<b>[{n}]</b> {escape(citation)} <link href="{escape(url)}" color="#157B72">Source</link>'
@@ -258,32 +278,69 @@ def reference_page(pdf):
     pdf.showPage()
 
 
-FIGURES = [
-    ("01_outcomes", "Figure A1. Development label outcomes by build setting and tool. Exclusions include failed originals and unsupported interfaces."),
-    ("02_calibration", "Figure A2. Reliability before and after calibration on the same grouped predictions. Symbol size reflects the count in each populated bin."),
-    ("03_coverage", "Figure A3. Pass rate within the accepted fraction of outputs, ordered by calibrated probability. The vertical mark is 70% coverage."),
-    ("04_permutation", "Figure A4. Mean average-precision loss after permuting one feature block at a time in held-out folds. Error bars show the standard deviation of fold means."),
-    ("05_routing", "Figure A5. Paired policy performance and absolute differences from the best fixed tool. Error bars show 95% repository bootstrap intervals."),
-    ("06_readability", "Figure A6. Readability study. The sampling ranges are shown until independent human ratings are available."),
-]
+def exhibit(pdf, directory, filename, caption, top, max_height=164):
+    top = image_at(pdf, directory / f"{filename}.png", MARGIN, top, BODY, max_height=max_height)-6
+    return text_at(pdf, escape(caption), MARGIN, top, BODY, 9.3, 11.2, "Helvetica", MUTED)-9
 
 
-def exhibits(pdf, figure_dir):
-    for page, indices in [(8, range(3)), (9, range(3, 6))]:
-        header(pdf, page, "Appendix figures")
-        top = title_at(pdf, "Appendix figures" if page == 8 else "Feature, routing, and study analyses")
-        for i in indices:
-            filename, desc = FIGURES[i]
-            top = image_at(pdf, figure_dir / f"{filename}.png", MARGIN, top, BODY, max_height=169)-6
-            top = text_at(pdf, escape(desc), MARGIN, top, BODY, 9.3, 11.2, "Helvetica", MUTED)-9
-        if top < 56:
-            raise ValueError(f"figures overflow on page {page}")
+def evaluation(pdf, s, figure_dir, page):
+    for i, (section, paragraphs) in enumerate(analysis_pages(s), 1):
+        header(pdf, page, "Evaluation and analysis")
+        top = 716
+        if i == 1:
+            top = text_at(pdf, "5. Evaluation and analysis", MARGIN, top, BODY, 16, 19, "Helvetica-Bold")-7
+        top = text_at(pdf, f"5.{i} {escape(section)}", MARGIN, top, BODY, 13, 16, "Helvetica-Bold")-9
+        top = paragraphs_at(pdf, paragraphs, top)
+        if i == 1:
+            top = exhibit(pdf, figure_dir, "01_outcomes", "Figure 1. Outcomes across all eight development "
+                          "settings. Exclusions include failed references and unsupported interfaces.", top, 132)
+            breakdown = s["review"].get("compile_breakdown")
+            if breakdown is not None:
+                rows = [["First blocking issue", "Ghidra", "RetDec", "Total"]]
+                rows.extend([[r["reason"], r["ghidra"], r["retdec"], r["total"]] for r in breakdown.to_dict("records")])
+                top = table_at(pdf, "Table 1. Compilation-stage failures by adapter reason or first GCC diagnostic",
+                               rows, top, [230, 82, 82, BODY-394])
+        if i == 3:
+            top = exhibit(pdf, figure_dir, "03_coverage", "Figure 2. Observed pass rate by fraction of outputs accepted "
+                          "in each headline setting. The vertical mark shows 70% coverage.", top, 225)
+        if i == 4:
+            top = exhibit(pdf, figure_dir, "05_routing", "Figure 3. Strict paired policies and their differences "
+                          "from the fixed tool. The 95% intervals resample repositories.", top, 147)
+            if sensitivity := s["review"].get("return_sensitivity"):
+                rules = [sensitivity[name]["paired"] for name in ("strict", "relaxed")]
+                rows = [["Matched-pair outcome", "Strict returns", "Ignore extra inferred return"]]
+                for label, key in [("Always Ghidra", "ghidra"), ("Always RetDec", "retdec"), ("Training-selected fixed", "fixed"),
+                                   ("Router", "router"), ("Oracle", "oracle")]:
+                    rows.append([label, *[pct(rule[key], 2) for rule in rules]])
+                rows.append(["Router gain (95% CI), pp",
+                             *[f"{100*rule['gain']:+.2f} ({ci(rule['gain_ci'], 100, 2)})" for rule in rules]])
+                rows.append(["Oracle gap, pp", *[value(100*rule["oracle_gap"], 2) for rule in rules]])
+                top = table_at(pdf, f"Table 2. Sensitivity analysis on the same {rules[0]['n']:,} function/setting pairs",
+                               rows, top, [184, 138, BODY-322])
+        check_floor(section, top)
         pdf.showPage()
+        page += 1
+    return page
 
 
-def result_tables(pdf, data):
+def exhibits(pdf, figure_dir, page, subgroups):
+    header(pdf, page, "Appendix figures")
+    top = title_at(pdf, "Appendix figures")
+    top = exhibit(pdf, figure_dir, "02_calibration", "Figure A1. Reliability before and after calibration "
+                  "on the same grouped predictions. Symbol size reflects the bin count.", top)
+    top = exhibit(pdf, figure_dir, "04_permutation", "Figure A2. Average precision lost after permuting "
+                  "one feature block. Error bars show the standard deviation of fold means.", top)
+    if subgroups:
+        top = exhibit(pdf, figure_dir, "07_instruction_subgroups", "Figure A3. Average precision lost after "
+                      "within-setting permutation of instruction groups. Error bars show the standard deviation "
+                      "of fold means.", top)
+    check_floor("Appendix figures", top)
+    pdf.showPage()
+
+
+def result_tables(pdf, data, page):
     s, audit, manifest, comparison, ablation, transfer, coverage, router = data
-    header(pdf, 10, "Appendix tables")
+    header(pdf, page, "Appendix tables")
     top = title_at(pdf, "Dataset, labels, and acceptance")
     dataset = [["Source split", "Functions", "Interfaces supported", "Final overlap", "I/O cases"]]
     for name in ("test_real", "valid_real"):
@@ -304,13 +361,19 @@ def result_tables(pdf, data):
     table_at(pdf, "Table A3. Lift over the condition base rate at 70% coverage", selected, top, [145, 91, 52, 55, 50, BODY-393])
     pdf.showPage()
 
-    header(pdf, 11, "Appendix tables")
-    top = title_at(pdf, "Validated model comparisons")
-    for label, split in [("Function-grouped development", "function"), ("Repository-held-out development", "repository"), ("Clean final test", "final")]:
+    top = 0
+    for label, split in [("Function-grouped development", "function"),
+                         ("Repository-held-out development", "repository"), ("Clean final test", "final")]:
+        if split in ("function", "final"):
+            if split == "final":
+                pdf.showPage()
+            page += 1
+            header(pdf, page, "Appendix tables")
+            top = title_at(pdf, "Clean final and compilable results" if split == "final" else "Development model comparisons")
         group = comparison[(comparison.target == "raw") & (comparison.split == split)].sort_values("pr_auc", ascending=False)
         rows = [["Estimator", "ROC-AUC [95% CI]", "AP [95% CI]", "F1", "Bal. acc.", "Brier", "ECE"]]
         for r in group.to_dict("records"):
-            name = NAMES[r["model"]].replace("Optimization-level logistic regression", "Level-only logistic")
+            name = NAMES[r["model"]].replace("-only logistic regression", "-only logistic")
             rows.append([name, f"{value(r['roc_auc'])} [{metric_ci(r, 'roc_auc')}]",
                          f"{value(r['pr_auc'])} [{metric_ci(r, 'pr_auc')}]", *[value(r[k]) for k in ("f1", "balanced_accuracy", "brier", "ece")]])
         n, pos = (int(group.iloc[0][column]) for column in ("n", "positive"))
@@ -323,11 +386,13 @@ def result_tables(pdf, data):
     table_at(pdf, "Table A4. Best development family on rows that compiled", both, top, [127, 73, 51, 48, 95, BODY-394], 7.9)
     pdf.showPage()
 
-    header(pdf, 12, "Appendix tables")
+    header(pdf, page+1, "Appendix tables")
     top = title_at(pdf, "Ablations, transfer, and paired policy")
     rows = [["Features", "n", "Pass", "ROC-AUC", "ROC change", "AP", "AP change"]]
     for r in ablation.itertuples():
-        rows.append([r.analysis.replace("_", " ").capitalize(), r.n, r.positive, value(r.roc_auc), signed(r.delta_roc_auc),
+        name = r.analysis.removeprefix("without_")
+        label = f"Without {BLOCK_NAMES[name].lower()}" if name in BLOCK_NAMES else r.analysis.replace("_", " ").capitalize()
+        rows.append([label, r.n, r.positive, value(r.roc_auc), signed(r.delta_roc_auc),
                      value(r.pr_auc), signed(r.delta_pr_auc)])
     top = table_at(pdf, "Table A5. Effect of changing the feature set", rows, top, [140, 55, 51, 64, 64, 42, BODY-416])
     rows = [["Train → held-out test", "Rows", "Pass", "ROC-AUC", "Average precision"]]
@@ -350,10 +415,10 @@ def report(data, figure_dir, output):
     pdf.setTitle(TITLE)
     pdf.setAuthor(AUTHORS)
     pdf.setSubject("SI 670 Team MAN final report")
-    prose(pdf, data[0])
-    reference_page(pdf)
-    exhibits(pdf, figure_dir)
-    result_tables(pdf, data)
+    page = prose(pdf, data[0], figure_dir)
+    reference_page(pdf, page)
+    exhibits(pdf, figure_dir, page+1, bool(data[0]["subgroup_ap"]))
+    result_tables(pdf, data, page+2)
     pdf.save()
 
 
@@ -375,9 +440,9 @@ def poster(data, figure_dir, output):
     text_at(pdf, TITLE, start, h-140, body_w, 112, 120, "Helvetica-Bold", colors.white)
     text_at(pdf, AUTHORS + "   |   TEAM MAN   |   FALL 2026", start, h-290, body_w, 36, 42, "Helvetica", colors.white)
 
-    summaries = [(s["dev_auc"], "Grouped ROC-AUC", f"{s['dev_n']:,} held-out development rows"),
-                 (s["final_auc"], "ROC-AUC on the final split", f"{s['final_n']:,} repository-disjoint rows"),
-                 (s["router_delta"]+" pp", "Routing gain over fixed tool", f"{s['router_n']:,} paired rows")]
+    summaries = [(s["ghidra_dev_auc"], "Ghidra development ROC-AUC", f"{s['ghidra_dev_n']:,} held-out Ghidra rows"),
+                 (s["ghidra_final_auc"], "Ghidra final-test ROC-AUC", f"{s['final_n']:,} clean Ghidra rows"),
+                 (s["router_delta"]+" pp", "Strict routing gain over fixed tool", f"{s['router_n']:,} paired rows")]
     for i, (number, label, supporting) in enumerate(summaries):
         x, y = start+i*(col+gutter), h-697
         pdf.setFillColor(colors.white)
@@ -401,11 +466,11 @@ def poster(data, figure_dir, output):
     y = image_at(pdf, figure_dir / "01_outcomes.png", left, y, col, 455)-19
     y = paragraph(left, y, "Reference failures and unsupported interfaces were tracked as exclusions. The stripped twin retained the same machine code.")
 
-    y_mid = section(center, top, "What the model learned")
-    y_mid = paragraph(center, y_mid, f"We used {s['feature_count']} static features covering instructions, control flow, and recovered C. Folds kept all settings of a function together.")
+    y_mid = section(center, top, "Pooled model comparison")
+    y_mid = paragraph(center, y_mid, f"The {s['feature_count']} features describe instructions, control flow, and recovered C. Folds kept each function together.")
     selection = comparison[(comparison.split == "function") & (comparison.target == "raw")].sort_values("pr_auc", ascending=False)
     for r in selection.itertuples():
-        label = NAMES[r.model].replace("Optimization-level logistic regression", "Level-only logistic")
+        label = NAMES[r.model].replace("-only logistic regression", "-only logistic")
         pdf.setFillColor(colors.white)
         pdf.rect(center, y_mid-52, col, 49, stroke=False, fill=True)
         pdf.setFont("Helvetica", 28)
@@ -415,14 +480,19 @@ def poster(data, figure_dir, output):
         y_mid -= 58
     y_mid -= 37
     y_mid = image_at(pdf, figure_dir / "03_coverage.png", center, y_mid, col, 449)-20
-    y_mid = paragraph(center, y_mid, f"At 70% coverage, pass rate improved by {s['coverage_min']} to {s['coverage_max']} points over the setting's base rate. Compilable-only ROC-AUC was {s['sem_auc']}.")
+    y_mid = paragraph(center, y_mid, f"At 70% coverage, pass rate improved by {s['coverage_min']} to {s['coverage_max']} points over each setting's base rate. Ghidra's compilable-only ROC-AUC was {s['ghidra_sem_auc']}.")
 
     y_right = section(right, top, "Can we pick the tool?")
     y_right = paragraph(right, y_right, "The router switched to RetDec when its calibrated pass probability exceeded Ghidra's by a margin learned in training folds.")
     y_right = image_at(pdf, figure_dir / "05_routing.png", right, y_right, col, 422)-24
     y_right = paragraph(right, y_right, f"The fixed tool passed {s['fixed_rate']}. The router passed {s['router_rate']}. An oracle had {s['oracle_gap']} additional percentage points available.")
-    y_right = paragraph(right, y_right, "Each pass represents agreement on ten benchmark cases. The stricter result on already-compilable code helps separate execution behavior from problems with recovered types or signatures.")
-    y_right = paragraph(right, y_right, "Readability is a separate question. The study prepares 120 blinded outputs, with three independent author ratings planned.")
+    if sensitivity := s["review"].get("return_sensitivity"):
+        strict, relaxed = (sensitivity[key]["paired"] for key in ("strict", "relaxed"))
+        y_right = paragraph(right, y_right,
+                            "The strict protocol penalizes RetDec for inferring return values for void targets. "
+                            f"On {strict['n']:,} matched pairs, ignoring those returns raised RetDec from "
+                            f"{strict['retdec']:.1%} to {relaxed['retdec']:.1%} and the routing gain from "
+                            f"{100*strict['gain']:+.2f} to {100*relaxed['gain']:+.2f} points.")
     band_top = min(y, y_mid, y_right) - 45
     band_base = 205
     if band_top-band_base < 270:

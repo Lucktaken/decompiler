@@ -7,17 +7,20 @@ RETDEC_WORKERS ?= 4
 BOOTSTRAP ?= 1000
 EXTENSION ?= runs/size_transfer
 DELIVERABLES ?= output/pdf
+REPLAY ?= runs/reproduced
 
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 
-.PHONY: labels features models figures results report poster evidence readability size-transfer
+.PHONY: labels features models figures results report poster evidence readability size-transfer reproduce
 labels: $(RUN)/label_audit.json
 features: $(RUN)/features.parquet
 models: $(RUN)/results/.models-complete
 figures: $(RUN)/results/figures/.figures-complete
 results: figures
+reproduce:
+	$(PYTHON) -m models.reproduce --evidence evidence --out $(REPLAY) --jobs $(JOBS) --bootstrap $(BOOTSTRAP)
 readability: $(RUN)/results/readability_design.json
 
 # A run is a frozen cohort. Use a fresh RUN to evaluate changes to labeling.
@@ -37,7 +40,7 @@ $(RUN)/results/.models-complete: $(RUN)/features.parquet $(wildcard models/*.py)
 $(RUN)/results/readability_design.json: $(RUN)/results/.models-complete reporting/readability.py
 	$(PYTHON) -m reporting.readability --run-dir $(RUN)
 
-$(RUN)/results/figures/.figures-complete: $(RUN)/results/readability_design.json $(wildcard $(RUN)/results/readability_results.json) reporting/figures.py
+$(RUN)/results/figures/.figures-complete: $(RUN)/results/.models-complete $(wildcard $(RUN)/results/readability_scatter.csv $(RUN)/results/instruction_subgroups.csv) reporting/figures.py
 	$(PYTHON) -m reporting.figures --run-dir $(RUN)
 	touch $@
 

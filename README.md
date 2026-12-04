@@ -8,13 +8,23 @@ We predict whether C recovered by Ghidra or RetDec will recompile and pass all t
 - [Measured results](evidence/README.md), [run manifest](runs/manifest.json), and [poster pitch](evidence/POSTER_PITCH.md)
 - [Milestones and acceptance criteria](TODO.md), [proposal](SI670F26_project_proposal_MAN.pdf), and [feasibility pilot](feasibility/RESULTS.md)
 
-The automated evaluation covers four supervised estimators, two baselines, function- and repository-held-out evaluation, a clean final split, calibration, routing, and the optional `-Os` transfer check. The readability study has three blind packets and an analysis script. Its results require independent ratings from the three team members.
+The evaluation compares four supervised estimators with majority, optimization-level, instruction-count, and tool-identity baselines. It uses function- and repository-held-out validation, a clean final split, calibration, routing, and an optional `-Os` transfer check.
 
-The random forest reached ROC-AUC 0.960 with function-grouped validation and 0.916 on the clean final test. In the paired evaluation, the router improved on the best fixed tool by 1.72 percentage points and closed 66.7% of the available oracle gap. The report gives the confidence intervals, per-condition metrics, and performance on outputs that compiled.
+On Ghidra outputs, the random forest reached ROC-AUC 0.955 in function-grouped validation, 0.933 on compilable development outputs, and 0.916 on the clean final test. Its pooled development ROC-AUC across both tools' headline cells was 0.960. With strict return checking, the router gained 1.72 percentage points over the fixed tool across 1,630 pairs. On a common 1,624-pair sensitivity sample, the gain was 1.97 points under the strict rule and 2.59 points when void callers ignored extra inferred returns. [Measured results and intervals](evidence/README.md)
 
-## Reproduce the experiment
+## Refit the model comparison from this repository
 
-Use Linux x86-64 with Python 3.12, GNU GCC and Binutils, Ghidra 12.2, JDK 25, and RetDec 5.0. The Voyager run used Ubuntu 24.04 and GCC 13.3. The Dockerfile pins and checks the three tool archives. On Windows, use WSL2, Docker, or the Linux checkout on Voyager for the pipeline. The earlier scripts under `feasibility/` intentionally retain their WSL-only pilot setup.
+With Python 3.12, GNU Make, and the packages in `requirements.txt` installed, run:
+
+```bash
+make reproduce
+```
+
+This refits all estimators and baselines using the committed Parquet files, frozen fold assignments, and headline-cell audit in [evidence/](evidence/). It writes comparison tables, paired intervals, within-tool results, and predictions under `runs/reproduced/`. Set `JOBS` to fit your machine. The command runs without the ExeBench archives, Ghidra, RetDec, or the private cache.
+
+## Run the full pipeline
+
+The native run used Voyager, a University of Michigan School of Information Linux server with 80 logical CPUs and 503 GiB RAM. It ran Ubuntu 24.04, GCC 13.3, and Python 3.12. Use Linux x86-64 with GNU GCC and Binutils, Ghidra 12.2, JDK 25, and RetDec 5.0. The feasibility scripts retain their original WSL setup.
 
 ```bash
 python3 -m venv .venv
@@ -29,7 +39,18 @@ make size-transfer
 make report poster
 ```
 
-`make labels`, `make features`, `make models`, and `make figures` expose the individual stages. `make results` can reuse the frozen local run cache. Set `RUN` to a fresh directory to change the label protocol or start a new experiment. Set `GHIDRA_WORKERS`, `RETDEC_WORKERS`, and `JOBS` to fit the host. On Voyager we used 24 Ghidra batch workers with in-JVM parallelism capped. The pipeline pins the SHA-256 of each ExeBench archive. With the official tool releases extracted, `make results` downloads only ExeBench and creates its own artifacts under `runs/full/`.
+`make labels`, `make features`, `make models`, and `make figures` expose individual stages. `make results` can reuse the frozen local cache or download the pinned ExeBench archives and generate the run under `runs/full/`. Set `RUN` to a fresh directory for a different label protocol or experiment. Set `GHIDRA_WORKERS`, `RETDEC_WORKERS`, and `JOBS` to fit the host. Voyager used 24 Ghidra batch workers with in-JVM parallelism capped.
+
+With the frozen raw run available, regenerate the supplemental evidence used by the revised report, then rebuild the PDFs:
+
+```bash
+python -m models.review_diagnostics --out runs/full/results
+python -m models.return_sensitivity --out runs/full/results
+python -m label.reference_review --notes evidence/reference_audit_notes.csv --out runs/full/results/reference_review.json
+make report poster
+```
+
+The Dockerfile pins and checks the three tool archives. The project verified the native Voyager run. The Docker image remains unbuilt.
 
 ```bash
 docker build --platform linux/amd64 -t si670-man .
@@ -43,12 +64,12 @@ Choose a writable mount for the container's non-root user. On Ubuntu without Doc
 - `label/` builds hidden-symbol shared objects, verifies the stripped twins, and generates and runs a typed harness. Ghidra is told the target entry point, including for stripped objects, and RetDec uses the same address range. Any unsupported interface, failed original, or absent target has an explicit exclusion rather than a negative label.
 - `features/` and [`features.yaml`](features.yaml) define 69 predictors across disassembly, control flow, decompiled C, Halstead measures, ratios, and build metadata. Source paths, IDs, compiler errors, label statuses, and test results are excluded from estimator inputs.
 - `models/` saves common outer folds, tunes estimators and calibrators inside those folds, and removes cross-split repository and body-hash overlap from final evaluation. The paired router learns a switching margin in training and is compared with the fixed tools and an oracle in held-out pairs.
-- `reporting/` generates figures, the final report, the poster, and separately randomized readability packets. `make readability` creates those packets under `runs/full/blind_packets/`. After ratings are collected, put the independently filled sheets in `A.csv`, `B.csv`, and `C.csv` and run `python -m reporting.readability --ratings path/to/ratings`. The analysis computes ordinal agreement, proposes a second round when appropriate, and draws the scatter only once human data exist.
+- `reporting/` generates figures, the final report, and the poster. A future human readability study can use `make readability` to create blind packets under `runs/full/blind_packets/`. After collecting independent ratings in `A.csv`, `B.csv`, and `C.csv`, run `python -m reporting.readability --ratings path/to/ratings`. The analysis computes ordinal agreement and correlations with both predicted and observed failure for each rated output.
 
-The primary target is the raw harness result. RetDec's and Ghidra's extra or missing inferred return values are counted against the raw label per the frozen protocol. `-Os` is evaluated separately and does not inform the model comparison. A pass measures agreement on the supplied tests. The report gives the reference exclusions and shows performance within the subset that compiled.
+The primary target is the raw harness result with strict return-presence checking. The sensitivity run lets a caller discard an extra inferred return for a void target while requiring a result for targets that return a value. The `-Os` evaluation is separate. A pass measures agreement on the supplied tests.
 
 ## Artifacts and licenses
 
-The portable cache includes `index.csv`, `labels.parquet`, `features.parquet`, fold assignments, measured results, and plot inputs. Per-output validation traces and full decompiled bodies remain with the original run on Voyager. The repository tracks source-free copies of the labels, numeric features, results, and manifest. Downloaded archives, binaries, decompiled bodies, run logs, and the blind answer key stay in the private cache. The GitHub working branch follows [the experiment plan](TODO.md) based on `9d2bd87`.
+The repository tracks source-free labels, numeric features, fold assignments, measured results, and the manifest. The full Voyager cache also holds the original index, validation traces, binaries, and decompiled bodies. Downloaded archives and the blind answer key stay in the private cache. The GitHub working branch follows [the experiment plan](TODO.md) based on `9d2bd87`.
 
 ExeBench's inputs and wrapper additions are MIT licensed. The original C functions keep their [upstream repository licenses](https://github.com/jordiae/exebench#license), which also matter when redistributing recovered code. Ghidra is Apache 2.0 and RetDec is MIT. The course handout is kept in the private repository. Remove it before making the project public.
