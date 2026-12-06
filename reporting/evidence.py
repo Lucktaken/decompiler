@@ -14,6 +14,7 @@ from .report_content import NAMES
 TABLES = ("comparison.csv", "paired_differences.csv", "repository_macro.csv", "reliability.csv", "coverage.csv",
           "within_tool.csv", "permutation.csv", "ablation.csv", "transfer.csv", "size_transfer.csv", "router.json", "selections.json",
           "compile_breakdown.csv", "failure_mix.csv", "stripped_pairs.csv", "instruction_subgroups.csv", "case_context.csv",
+          "adapter_rejections.csv", "interface_exclusions.csv",
           "reference_review.json", "return_sensitivity.json", "return_sensitivity_rows.csv",
           "readability_design.json", "readability_results.json", "winner.json")
 
@@ -55,7 +56,8 @@ def write(run, out):
         row.pop("candidate_excerpt", None)
     (out / "case_studies.json").write_text(json.dumps(cases, indent=2) + "\n", encoding="utf-8")
     summary = ["# Measured project results", "",
-               "Full ExeBench evaluation on Voyager. See the final report for the label and split protocol.", "",
+               "Full ExeBench evaluation on Voyager. The strict target is a drop-in replacement under the known original "
+               "interface that passes all ten tests. ROC-AUC and average precision (AP) use pre-calibration scores.", "",
                f"The main matrix planned {s['matrix']:,} rows across {s['dev_records']+s['valid_records']:,} functions. "
                f"We verified {s['twins']:,} binary twins and excluded {s['overlap']:,} final records with development overlap. "
                f"The headline evaluation used {s['headline_cells']} development cells after the 10%-90% pass-rate gate.", "",
@@ -84,6 +86,20 @@ def write(run, out):
             f"({blocked/(accepted+blocked):.2%}). The hand audit covers {ref['sampling']['n']} randomly selected exclusions. "
             "[Population and audit summary](reference_review.json) · [Sample notes](reference_audit_notes.csv)", "",
         ])
+    if "interface_exclusions" in s["review"]:
+        exclusions = s["review"]["interface_exclusions"].set_index(["cohort", "tool"])
+        summary.extend([
+            "For interface sensitivity, we refit on the original function folds after removing one rejection category "
+            "from both training and held-out rows. [Row-level adapter reasons](adapter_rejections.csv) · "
+            "[ROC-AUC, sample sizes, and intervals](interface_exclusions.csv)", "",
+            "| Development cohort | Pooled ROC-AUC | Ghidra ROC-AUC | RetDec ROC-AUC |",
+            "| --- | ---: | ---: | ---: |",
+        ])
+        for key, label in [("full", "Full strict cohort"), ("without_return_presence", "Exclude return presence"),
+                           ("without_argument_count", "Exclude argument count")]:
+            scores = [value(exclusions.loc[(key, tool), "roc_auc"]) for tool in ("pooled", "ghidra", "retdec")]
+            summary.append(f"| {label} | " + " | ".join(scores) + " |")
+        summary.append("")
     if sensitivity := s["review"].get("return_sensitivity"):
         strict, relaxed = (sensitivity[key]["paired"] for key in ("strict", "relaxed"))
         summary.extend([
@@ -103,7 +119,8 @@ def write(run, out):
     (out / "README.md").write_text("\n".join(summary), encoding="utf-8")
     pitch = ("# Poster pitch\n\n"
              "Decompilers can return plausible C that fails when you test it. We asked whether you can predict that from the output alone. "
-             f"We built {s['dev_records']+s['valid_records']:,} ExeBench functions and checked whether recovered C recompiled and passed ten tests. "
+             f"We used {s['dev_records']+s['valid_records']:,} ExeBench functions and checked whether recovered C could "
+             "serve as a drop-in replacement under the original interface and pass ten tests. "
              f"We compared four classifiers using static features and held entire functions out of training. On Ghidra, "
              f"ROC-AUC was {s['ghidra_dev_auc']} in grouped validation, {s['ghidra_sem_auc']} after conditioning on "
              f"compilation, and {s['ghidra_final_auc']} on the clean final set. "

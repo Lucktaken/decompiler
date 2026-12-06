@@ -40,8 +40,8 @@ def router_fold(frame, fold, model, columns):
         x, y = train_tool[columns].to_numpy(dtype=float), train_tool.raw_y.to_numpy(dtype=int)
         fit = tune(x, y, train_tool.body_hash.to_numpy(), model, inner)
         train_results.append(train_tool[PAIR].assign(p=fit.inner_p, y=y))
-        p = fit.prediction(held_tool[columns].to_numpy(dtype=float))[1]
-        test_results.append(held_tool[PAIR].assign(p=p, y=held_tool.raw_y.astype(int)))
+        raw, p, _ = fit.prediction(held_tool[columns].to_numpy(dtype=float))
+        test_results.append(held_tool[PAIR].assign(raw_p=raw, p=p, y=held_tool.raw_y.astype(int)))
     train_pairs, test = pairs(train_results), pairs(test_results)
     if train_pairs.empty or test.empty:
         return pd.DataFrame()
@@ -83,7 +83,8 @@ def router_stats(frame, nbootstrap):
     for tag in ("g", "r"):
         y, p = frame[f"y_{tag}"], frame[f"p_{tag}"]
         metrics[f"{tag}_brier"] = float(((y-p)**2).mean())
-        metrics[f"{tag}_auc"] = float(roc_auc_score(y, p)) if y.nunique() == 2 else None
+        raw = frame.get(f"raw_p_{tag}")
+        metrics[f"{tag}_auc"] = float(roc_auc_score(y, raw)) if raw is not None and y.nunique() == 2 else None
         metrics[f"{tag}_mean_probability"] = float(p.mean())
     return metrics
 

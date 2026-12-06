@@ -18,17 +18,18 @@ The full run on Voyager processed 19,068 planned rows from both ExeBench splits.
 | Repeatability | 737 rows from 666 functions were independently recompiled and rerun. One Ghidra -O0 row varied on a test case and was excluded; no harness error was recorded. |
 | Features and final hygiene | 14,731 labeled rows, 69 predictors, no missing values or development-cell absolute correlations above 0.95. The clean final evaluation excludes 1,377 records that share a development repository or body hash. |
 | Prevalence gate | Six of eight development cells qualified. RetDec -O3 had 34 passes among 408 labeled rows in each symbol setting, below 10%. Both -O3 RetDec cells remain in the audit and paired policy evaluation. |
-| Nested validation | On Ghidra outputs, random forest reached grouped ROC-AUC 0.955, compilable-only ROC-AUC 0.933, and clean final ROC-AUC 0.916 on 2,192 rows. Pooled development ROC-AUC was 0.960 and AP was 0.966. The comparison includes size-only and tool-only baselines and can be refit with `make reproduce`. |
+| Nested validation | On Ghidra outputs, random forest reached grouped ROC-AUC 0.956, compilable-only ROC-AUC 0.938, and clean final ROC-AUC 0.916 on 2,192 rows. Pooled development ROC-AUC was 0.961 and AP was 0.967 on pre-calibration scores. The comparison includes size-only and tool-only baselines and can be refit with `make reproduce`. |
+| Interface exclusions | The arity and return-presence checks account for 1,882 of 3,542 compilation-stage failures. With the original function folds, pooled ROC-AUC was 0.963 after excluding return-presence rejections and 0.960 after excluding arity rejections. [Refits and intervals](evidence/interface_exclusions.csv) |
 | Acceptance and routing | Four of six headline cells met the 70% coverage lift target. In both RetDec headline cells, even accepting all successes could lift the pass rate by at most 5.4 points. The router improved by 1.72 points (95% interval 0.80 to 2.82) over training-selected fixed tools, closing 66.7% of the oracle gap. |
 | Return-rule sensitivity | Across the same 1,624 pairs, allowing void callers to discard extra inferred results raised RetDec's pass rate from 10.5% to 25.7%. The router's gain over the fixed tool was +1.97 points under the strict rule and +2.59 points under the relaxed rule. [Matched rerun](evidence/return_sensitivity.json) |
 | Voyager timing | Full builds and reference checks took 150 s, headless decompilation 1,453 s, validation 225 s, and the label rerun 10 s. A separate 72-binary Ghidra batch succeeded 72/72 in 136 s with peak single-process RSS about 1.37 GiB. |
-| Transfer | The -O0 to -O3 ROC-AUC was 0.852 versus 0.944 with matched -O3 training. Ghidra to RetDec ROC-AUC was 0.654 versus 0.921 with matched RetDec training. The optional 300-function -Os extension yielded 454 labeled rows. Training on -O0 gave -Os ROC-AUC 0.864, and training on -O3 gave 0.903. |
+| Transfer | The -O0 to -O3 ROC-AUC was 0.858 versus 0.946 with matched -O3 training. Ghidra to RetDec ROC-AUC was 0.642 versus 0.931 with matched RetDec training. The optional 300-function -Os extension yielded 454 labeled rows. Training on -O0 gave -Os ROC-AUC 0.868, and training on -O3 gave 0.905. |
 
 The [report](output/pdf/SI670F26_Final_Report_MAN.pdf) uses single-spaced 12-point prose with the key evaluation figures alongside their results. The [48 × 36 inch poster](output/pdf/SI670F26_Poster_MAN.pdf) and [pitch](evidence/POSTER_PITCH.md) are ready for rehearsal and printing. The pipeline ran natively on Voyager. The Dockerfile pins the tool releases, and the image remains unbuilt.
 
 Human readability is future work. The blind packets and analysis script are available for that study. Physical printing, pitch rehearsal, Canvas submission, and the associated release tag remain open.
 
-### Open issues
+### Post-merge review issues
 
 Follow-ups from the review of #1 are tracked as GitHub issues with the [`post-merge`](https://github.com/Lucktaken/decompiler/issues?q=is%3Aissue+is%3Aopen+label%3Apost-merge) label. Details live in each issue; close it from the PR that fixes it (`Fixes #N`).
 

@@ -72,7 +72,8 @@ def conditional_metrics(predictions):
 
 
 def review_artifacts(result):
-    tables = ("compile_breakdown", "stripped_pairs", "instruction_subgroups", "case_context")
+    tables = ("compile_breakdown", "stripped_pairs", "instruction_subgroups", "case_context",
+              "adapter_rejections", "interface_exclusions")
     findings = ("reference_review", "return_sensitivity")
     return {**{name: pd.read_csv(result / f"{name}.csv") for name in tables if (result / f"{name}.csv").is_file()},
             **{name: read_json(result / f"{name}.json") for name in findings if (result / f"{name}.json").is_file()}}
@@ -154,6 +155,7 @@ def load(run):
                  feature_count=read_json(run / "feature_audit.json")["columns"], headline_cells=len(audit["headline_cells"]),
                  labeled_dev=sum(c["labeled"] for c in base_cells), ghidra_sem_pass=int(gh_sem.positive),
                  compile_fails=sum(c["compile_fail"] for c in base_cells), execution_fails=sum(c["semantic_fail"] for c in base_cells),
+                 retdec_compile=sum(c["compile_fail"] for c in base_cells if c["tool"] == "retdec"),
                  five_diff=sum(c["five_disagree"] for c in base_cells), shim_repairs=sum(c["shim_0_to_1"] for c in base_cells),
                  dev_auc_ci=metric_ci(dev, "roc_auc"), auc_target="met" if dev.roc_auc >= .75 else "missed",
                  repo_auc=value(repo.roc_auc), sem_auc=value(sem.roc_auc),
@@ -166,7 +168,7 @@ def load(run):
                  router_rate=pct(router["router"]), fixed_rate=pct(router["fixed"]), router_delta=f"{100*router['gain']:+.2f}",
                  router_delta_ci=ci(router["gain_ci"], 100, 2), oracle_gap=value(100*router["oracle_gap"], 2),
                  share_closed=pct(router["share_closed"]), switches=router["switches"], retdec_only=router["r_only"],
-                 ghidra_only=router["g_only"], transfer_summary=sentence, router_ghidra_auc=value(router["g_auc"]),
+                 ghidra_only=router["g_only"], transfer_summary=sentence, router_ghidra_auc=value(router.get("g_auc")),
                  review=review, cases=cases, subgroup_ap=subgroup_ap,
                  transfer_tool_auc=value(transfer_rows.at["Ghidra_to_RetDec", "roc_auc"]),
                  transfer_level_auc=value(transfer_rows.at["O0_to_O3", "roc_auc"]))
@@ -284,6 +286,7 @@ def exhibit(pdf, directory, filename, caption, top, max_height=164):
 
 
 def evaluation(pdf, s, figure_dir, page):
+    review = s["review"]
     for i, (section, paragraphs) in enumerate(analysis_pages(s), 1):
         header(pdf, page, "Evaluation and analysis")
         top = 716
@@ -293,20 +296,38 @@ def evaluation(pdf, s, figure_dir, page):
         top = paragraphs_at(pdf, paragraphs, top)
         if i == 1:
             top = exhibit(pdf, figure_dir, "01_outcomes", "Figure 1. Outcomes across all eight development "
-                          "settings. Exclusions include failed references and unsupported interfaces.", top, 132)
-            breakdown = s["review"].get("compile_breakdown")
+                          "settings. Exclusions include failed references and unsupported interfaces.", top, 185)
+        if section == "Interface rejections":
+            breakdown = review.get("compile_breakdown")
             if breakdown is not None:
-                rows = [["First blocking issue", "Ghidra", "RetDec", "Total"]]
-                rows.extend([[r["reason"], r["ghidra"], r["retdec"], r["total"]] for r in breakdown.to_dict("records")])
-                top = table_at(pdf, "Table 1. Compilation-stage failures by adapter reason or first GCC diagnostic",
-                               rows, top, [230, 82, 82, BODY-394])
-        if i == 3:
+                rows = [["Stage", "First blocking issue", "Ghidra", "RetDec", "Total"]]
+                for r in breakdown.to_dict("records"):
+                    rows.append([r.get("stage", ""), r["reason"], r["ghidra"], r["retdec"], r["total"]])
+                top = table_at(pdf, "Table 1. Compilation-stage failures by adapter or toolchain reason",
+                               rows, top, [80, 165, 74, 74, BODY-393])
+            exclusions = review.get("interface_exclusions")
+            if exclusions is not None:
+                indexed = exclusions.set_index(["cohort", "tool"])
+                rows = [["Development cohort", "Pooled", "Ghidra", "RetDec"]]
+                for key, label in [("full", "Full strict cohort"),
+                                   ("without_return_presence", "Exclude return-presence rejections"),
+                                   ("without_argument_count", "Exclude argument-count rejections")]:
+                    row = [label]
+                    for tool in ("pooled", "ghidra", "retdec"):
+                        result = indexed.loc[(key, tool)]
+                        row.append(f"{value(result.roc_auc)} (n={int(result.n):,})")
+                    rows.append(row)
+                top = table_at(pdf, "Table 2. ROC-AUC on raw scores after refitting in the development folds",
+                               rows, top, [209, 91, 91, BODY-391])
+                top = text_at(pdf, "Repository bootstrap intervals are in the companion interface_exclusions.csv.",
+                              MARGIN, top+8, BODY, 9.3, 11.2, "Helvetica", MUTED)-9
+        if section == "Calibration, acceptance, and symbol twins":
             top = exhibit(pdf, figure_dir, "03_coverage", "Figure 2. Observed pass rate by fraction of outputs accepted "
                           "in each headline setting. The vertical mark shows 70% coverage.", top, 225)
-        if i == 4:
+        if section == "Tool choice and return sensitivity":
             top = exhibit(pdf, figure_dir, "05_routing", "Figure 3. Strict paired policies and their differences "
                           "from the fixed tool. The 95% intervals resample repositories.", top, 147)
-            if sensitivity := s["review"].get("return_sensitivity"):
+            if sensitivity := review.get("return_sensitivity"):
                 rules = [sensitivity[name]["paired"] for name in ("strict", "relaxed")]
                 rows = [["Matched-pair outcome", "Strict returns", "Ignore extra inferred return"]]
                 for label, key in [("Always Ghidra", "ghidra"), ("Always RetDec", "retdec"), ("Training-selected fixed", "fixed"),
@@ -315,7 +336,8 @@ def evaluation(pdf, s, figure_dir, page):
                 rows.append(["Router gain (95% CI), pp",
                              *[f"{100*rule['gain']:+.2f} ({ci(rule['gain_ci'], 100, 2)})" for rule in rules]])
                 rows.append(["Oracle gap, pp", *[value(100*rule["oracle_gap"], 2) for rule in rules]])
-                top = table_at(pdf, f"Table 2. Sensitivity analysis on the same {rules[0]['n']:,} function/setting pairs",
+                number = 3 if "interface_exclusions" in review else 2
+                top = table_at(pdf, f"Table {number}. Sensitivity analysis on the same {rules[0]['n']:,} function/setting pairs",
                                rows, top, [184, 138, BODY-322])
         check_floor(section, top)
         pdf.showPage()
@@ -395,7 +417,7 @@ def result_tables(pdf, data, page):
         rows.append([label, r.n, r.positive, value(r.roc_auc), signed(r.delta_roc_auc),
                      value(r.pr_auc), signed(r.delta_pr_auc)])
     top = table_at(pdf, "Table A5. Effect of changing the feature set", rows, top, [140, 55, 51, 64, 64, 42, BODY-416])
-    rows = [["Train → held-out test", "Rows", "Pass", "ROC-AUC", "Average precision"]]
+    rows = [["Training to held-out test", "Rows", "Pass", "ROC-AUC", "Average precision"]]
     for r in transfer.itertuples():
         rows.append([r.analysis.replace("_to_", " to "), r.n, r.positive, value(r.roc_auc), value(r.pr_auc)])
     top = table_at(pdf, "Table A6. Transfer on shared function folds", rows, top, [155, 53, 57, 86, BODY-351])
@@ -462,12 +484,12 @@ def poster(data, figure_dir, output):
     y = section(left, top, "How we made the labels")
     y = paragraph(left, y, "Can we predict if recovered C will pass its tests as soon as the decompiler produces it?")
     y = paragraph(left, y, f"We drew {s['dev_records']+s['valid_records']:,} real C functions from ExeBench and ran Ghidra at -O0 and -O3 with and without symbols. RetDec covered {s['paired_requested']:,} paired development functions.")
-    y = paragraph(left, y, "The original source had to pass the same ten tests. A recovered implementation then had to recompile and match every output.")
+    y = paragraph(left, y, "The original must pass all ten tests. A drop-in replacement compiles through the adapter for the original interface and matches all ten outputs.")
     y = image_at(pdf, figure_dir / "01_outcomes.png", left, y, col, 455)-19
     y = paragraph(left, y, "Reference failures and unsupported interfaces were tracked as exclusions. The stripped twin retained the same machine code.")
 
     y_mid = section(center, top, "Pooled model comparison")
-    y_mid = paragraph(center, y_mid, f"The {s['feature_count']} features describe instructions, control flow, and recovered C. Folds kept each function together.")
+    y_mid = paragraph(center, y_mid, f"The {s['feature_count']} features describe instructions, control flow, and recovered C. Ranking metrics use pre-calibration scores.")
     selection = comparison[(comparison.split == "function") & (comparison.target == "raw")].sort_values("pr_auc", ascending=False)
     for r in selection.itertuples():
         label = NAMES[r.model].replace("-only logistic regression", "-only logistic")

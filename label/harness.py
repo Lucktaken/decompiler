@@ -10,11 +10,21 @@ from pathlib import Path
 
 from .compare import mismatches
 from .dataset import ARRAY
-from .parse_c import declarator_name, definitions, function_declarator
+from .parse_c import declarator_name, definitions, function_declarator, function_parameters
 
 HERE = Path(__file__).resolve().parent
 PREFIX = b"\n@SI670@"
 RETURN_PRESENCE_ERROR = "inferred return presence differs from ExeBench"
+ARGUMENT_COUNT_ERROR = "inferred parameter count differs from ExeBench"
+ADAPTER_REASONS = {
+    ARGUMENT_COUNT_ERROR: "argument_count",
+    RETURN_PRESENCE_ERROR: "return_presence",
+    "expected exactly one parseable recovered definition": "definition_parse",
+    "unnamed recovered parameter": "unnamed_parameter",
+    "unrecognised recovered parameter": "unknown_declarator",
+    "unsupported recovered parameter declaration": "unsupported_declaration",
+    "cannot value-convert floating point to pointer": "unsupported_conversion",
+}
 CTYPES = {f"{prefix}int{width}": f"{prefix}int{width}_t"
           for prefix in ("", "u") for width in (8, 16, 32, 64)}
 CTYPES.update(float32="float", float64="double", bool="_Bool", string="char *")
@@ -135,12 +145,9 @@ def adapt(record, recovered, tool, shimmed=False, *, ignore_extra_return=False):
         raise AdapterError("expected exactly one parseable recovered definition")
     node, name, _ = found[0]
     decl = function_declarator(node.child_by_field_name("declarator"))
-    params = decl.child_by_field_name("parameters")
-    raw_params = [child for child in params.named_children if child.type != "comment"]
-    if len(raw_params) == 1 and raw_params[0].text == b"void":
-        raw_params = []
+    raw_params = function_parameters(decl)
     if len(raw_params) != len(record.args) or any(p.type != "parameter_declaration" for p in raw_params):
-        raise AdapterError("inferred parameter count differs from ExeBench")
+        raise AdapterError(ARGUMENT_COUNT_ERROR)
     is_void = code[node.start_byte:name.start_byte].strip() == b"void"
     returns = record.spec["returnvarname"]
     # The sensitivity policy permits discarding a recovered result when the

@@ -36,6 +36,12 @@ def function_declarator(node):
     return node
 
 
+def function_parameters(declarator):
+    params = declarator.child_by_field_name("parameters")
+    entries = [child for child in params.named_children if child.type != "comment"]
+    return [] if len(entries) == 1 and entries[0].text == b"void" else entries
+
+
 def definitions(code):
     for node in nodes(parse(code).root_node):
         if node.type == "function_definition":

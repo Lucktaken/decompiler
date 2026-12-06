@@ -13,7 +13,7 @@ export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 
-.PHONY: labels features models figures results report poster evidence readability size-transfer reproduce
+.PHONY: labels features models figures results report poster evidence readability size-transfer reproduce test
 labels: $(RUN)/label_audit.json
 features: $(RUN)/features.parquet
 models: $(RUN)/results/.models-complete
@@ -21,6 +21,8 @@ figures: $(RUN)/results/figures/.figures-complete
 results: figures
 reproduce:
 	$(PYTHON) -m models.reproduce --evidence evidence --out $(REPLAY) --jobs $(JOBS) --bootstrap $(BOOTSTRAP)
+test:
+	$(PYTHON) -m pytest -q
 readability: $(RUN)/results/readability_design.json
 
 # A run is a frozen cohort. Use a fresh RUN to evaluate changes to labeling.
