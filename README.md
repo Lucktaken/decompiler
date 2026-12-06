@@ -10,7 +10,7 @@ We predict whether C recovered by Ghidra or RetDec works as a drop-in replacemen
 
 The evaluation compares four supervised estimators with majority, optimization-level, instruction-count, and tool-identity baselines. It uses function- and repository-held-out validation, a clean final split, calibration, routing, and an optional `-Os` transfer check.
 
-On Ghidra outputs, the random forest reached ROC-AUC 0.956 in function-grouped validation, 0.938 on compilable development outputs, and 0.916 on the clean final test. The pooled development ROC-AUC was 0.961, compared with 0.963 after excluding return-presence rejections and 0.960 after excluding arity rejections. With strict return checking, the router gained 1.72 percentage points over the fixed tool across 1,630 development pairs. On a common 1,624-pair sensitivity sample, the gain was 1.97 points under the strict rule and 2.59 points when void callers ignored extra inferred returns. [Measured results and intervals](evidence/README.md)
+On Ghidra outputs, the random forest reached ROC-AUC 0.956 in function-grouped validation, 0.938 on compilable development outputs, and 0.916 on the clean final test. The pooled development ROC-AUC was 0.961, compared with 0.963 after excluding return-presence rejections and 0.960 after excluding arity rejections. With strict return checking, the router gained 1.72 percentage points over the fixed tool across 1,630 development pairs. RetDec ran only on development, so routing has no clean held-out test. On the 1,624 pairs with a stable label under both return rules, the refitted gain was 1.97 points under the strict rule and 2.59 points when void callers ignored extra inferred returns. [Measured results and intervals](evidence/README.md)
 
 ## Refit the model comparison from this repository
 
@@ -20,7 +20,7 @@ With Python 3.12, GNU Make, and the packages in `requirements.txt` installed, ru
 make reproduce
 ```
 
-This refits all estimators and baselines using the committed Parquet files, frozen fold assignments, and headline-cell audit in [evidence/](evidence/). It writes comparison tables, paired intervals, within-tool results, and predictions under `runs/reproduced/`. Set `JOBS` to fit your machine. The command runs without the ExeBench archives, Ghidra, RetDec, or the private cache.
+This refits all estimators and baselines using the committed Parquet files, frozen fold assignments, and headline-cell audit in [evidence/](evidence/). It writes comparison tables, paired intervals, within-tool results, and predictions under `runs/reproduced/`. Set `JOBS` to fit your machine. The command runs without the ExeBench archives, Ghidra, RetDec, or the private cache. Results can differ slightly across platforms. A Windows refit with the pinned requirements matched every baseline exactly, and the random forest's raw-label ROC-AUC and AP to three decimals. The compilable-only subsets have few failures (33 in the final split), so they move more: the forest's final compilable-only ROC-AUC was 0.867 against the committed 0.886. Weaker estimators moved by up to 0.024 on raw labels and 0.067 on compilable-only subsets.
 
 ROC-AUC and average precision use pre-calibration scores. Brier score, ECE, coverage, and routing use calibrated probabilities. Run `python -m models.interface_analysis` to refit the interface exclusions from the committed data and per-row adapter reasons.
 
@@ -79,6 +79,14 @@ Choose a writable mount for the container's non-root user. On Ubuntu without Doc
 - `reporting/` generates figures, the final report, and the poster. A future human readability study can use `make readability` to create blind packets under `runs/full/blind_packets/`. After collecting independent ratings in `A.csv`, `B.csv`, and `C.csv`, run `python -m reporting.readability --ratings path/to/ratings`. The analysis computes ordinal agreement and correlations with both predicted and observed failure for each rated output.
 
 The primary target requires the original arity and return presence. The routing sensitivity run lets a void caller discard an extra inferred result while still requiring a result for value-returning targets. The `-Os` evaluation is separate. We interpret the comparison in settings where the original calling interface is known.
+
+## Known limitations
+
+- Model selection, calibration, coverage, and routing reuse the out-of-fold development predictions that are also reported, so development metrics are slightly optimistic. The clean final test is unaffected. RetDec ran only on development (`test_real`), so the router has no held-out check.
+- The body hash (`label/dataset.py`) removes only preprocessor lines and whitespace. Near-duplicates that differ in comments or identifiers can fall into different function folds. The repository-held-out ROC-AUC of 0.949 bounds the effect.
+- The -O0 to -O3 transfer (`models/experiment.py`) trains on Ghidra and RetDec -O0 rows but tests on Ghidra -O3 rows, while the -O3 control trains on Ghidra only. The gap between 0.858 and 0.946 mixes the level shift with tool mix and training size.
+- The argument-count audit compares recovered slots with the parameters the source mentions and with the matched -O0 arity. It does not test whether an omitted parameter is live. 546 of 839 arity rejections (498 of 573 for Ghidra) had room for every mentioned parameter, so strict pass rates may understate Ghidra's fidelity. Ranking is not affected: Ghidra ROC-AUC was 0.953 without these rows.
+- The `bt` opcode check in `features/extract.py` is recorded in [evidence/bt_feature_check.md](evidence/bt_feature_check.md). The frozen features contain no memory-operand `bt` instructions.
 
 ## Artifacts and licenses
 

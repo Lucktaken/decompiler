@@ -464,7 +464,7 @@ def poster(data, figure_dir, output):
 
     summaries = [(s["ghidra_dev_auc"], "Ghidra development ROC-AUC", f"{s['ghidra_dev_n']:,} held-out Ghidra rows"),
                  (s["ghidra_final_auc"], "Ghidra final-test ROC-AUC", f"{s['final_n']:,} clean Ghidra rows"),
-                 (s["router_delta"]+" pp", "Strict routing gain over fixed tool", f"{s['router_n']:,} paired rows")]
+                 (s["router_delta"]+" pp", "Strict routing gain over fixed tool", f"{s['router_n']:,} development pairs")]
     for i, (number, label, supporting) in enumerate(summaries):
         x, y = start+i*(col+gutter), h-697
         pdf.setFillColor(colors.white)
@@ -507,12 +507,13 @@ def poster(data, figure_dir, output):
     y_right = section(right, top, "Can we pick the tool?")
     y_right = paragraph(right, y_right, "The router switched to RetDec when its calibrated pass probability exceeded Ghidra's by a margin learned in training folds.")
     y_right = image_at(pdf, figure_dir / "05_routing.png", right, y_right, col, 422)-24
-    y_right = paragraph(right, y_right, f"The fixed tool passed {s['fixed_rate']}. The router passed {s['router_rate']}. An oracle had {s['oracle_gap']} additional percentage points available.")
+    y_right = paragraph(right, y_right, f"The fixed tool passed {s['fixed_rate']}. The router passed {s['router_rate']}. An oracle had {s['oracle_gap']} additional percentage points available. RetDec ran on development functions only, so these are within-development estimates.")
     if sensitivity := s["review"].get("return_sensitivity"):
         strict, relaxed = (sensitivity[key]["paired"] for key in ("strict", "relaxed"))
         y_right = paragraph(right, y_right,
                             "The strict protocol penalizes RetDec for inferring return values for void targets. "
-                            f"On {strict['n']:,} matched pairs, ignoring those returns raised RetDec from "
+                            f"We refit on the {strict['n']:,} pairs with a stable label under both rules "
+                            f"({s['router_n']-strict['n']} fewer than above). Ignoring those returns raised RetDec from "
                             f"{strict['retdec']:.1%} to {relaxed['retdec']:.1%} and the routing gain from "
                             f"{100*strict['gain']:+.2f} to {100*relaxed['gain']:+.2f} points.")
     band_top = min(y, y_mid, y_right) - 45

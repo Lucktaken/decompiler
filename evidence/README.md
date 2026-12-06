@@ -19,7 +19,7 @@ For Ghidra, the selected random forest reached ROC-AUC 0.956 (0.945 to 0.965) in
 
 Pooled grouped AUC was 0.961 (95% repository bootstrap interval 0.952 to 0.969). The clean final test had 2,192 Ghidra rows and AP 0.962. Pooled AUC among already-compilable development rows was 0.955.
 
-At 70% coverage, the pass-rate difference against the cell base rate ranged from 5.4 to 24.7 percentage points. The router passed 70.0% versus 68.3% for the fixed comparator across 1,630 pairs. The absolute gain was +1.72 points (95% interval 0.80 to 2.82). The oracle gap was 2.58 points and the share closed was 66.7%.
+At 70% coverage, the pass-rate difference against the cell base rate ranged from 5.4 to 24.7 percentage points. RetDec ran only on development, so the routing results are within-development estimates. The router passed 70.0% versus 68.3% for the fixed comparator across 1,630 pairs. The absolute gain was +1.72 points (95% interval 0.80 to 2.82). The oracle gap was 2.58 points and the share closed was 66.7%.
 
 Transfer ROC-AUC was 0.858 from -O0 to -O3 and 0.642 from Ghidra to RetDec. On the optional -Os cohort it was 0.868 after training on -O0 and 0.905 after training on -O3.
 
@@ -33,7 +33,7 @@ For interface sensitivity, we refit on the original function folds after removin
 | Exclude return presence | 0.963 | 0.963 | 0.901 |
 | Exclude argument count | 0.960 | 0.953 | 0.929 |
 
-On 1,624 matched pairs, discarding extra inferred returns for void targets raised the RetDec pass rate from 10.5% to 25.7%. The router's gain over the fixed tool was +1.97 points under strict labels (1.01 to 3.12) and +2.59 points under relaxed labels (1.41 to 3.93). [Both protocols](return_sensitivity.json) · [Rerun outcomes](return_sensitivity_rows.csv)
+The sensitivity refit drops 6 of those 1,630 pairs because they lack a stable relaxed label, which is why its strict gain differs from +1.72. On the remaining 1,624 matched pairs, discarding extra inferred returns for void targets raised the RetDec pass rate from 10.5% to 25.7%. The router's gain over the fixed tool was +1.97 points under strict labels (1.01 to 3.12) and +2.59 points under relaxed labels (1.41 to 3.93). [Both protocols](return_sensitivity.json) · [Rerun outcomes](return_sensitivity_rows.csv)
 
 [Compilation-stage breakdown](compile_breakdown.csv) · [Instruction permutation](instruction_subgroups.csv) · [Stripped twin outcomes](stripped_pairs.csv)
 
