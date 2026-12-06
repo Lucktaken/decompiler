@@ -1,0 +1,11 @@
+record,tool,level,stripped,case,instructions,c_lines
+test_real_0849,ghidra,O3,True,false_positive,3,5
+test_real_0662,ghidra,O0,True,false_positive,55,21
+test_real_1654,ghidra,O3,False,false_positive,25,24
+test_real_1238,ghidra,O0,False,false_positive,29,6
+test_real_1445,ghidra,O3,False,false_positive,27,28
+test_real_1960,retdec,O0,False,false_negative,7,4
+test_real_1972,ghidra,O0,False,false_negative,21,17
+test_real_1185,retdec,O0,True,false_negative,7,4
+test_real_0646,retdec,O0,False,false_negative,41,19
+test_real_1316,ghidra,O3,True,false_negative,8,20

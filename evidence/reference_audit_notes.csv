@@ -1,0 +1,51 @@
+key,category,observation
+valid_real_1332_O3,array_extent,The case's loop extent exceeds the supplied interleaved input arrays.
+test_real_2095_O3,string_capacity,The transform processes more characters than the writable destination contains.
+test_real_1111_O0,string_capacity,The copy is governed by source length and does not bound writes to the shorter destination.
+valid_real_0307_O3,other_undefined_behavior,The case can reach the end of a non-void function without producing its declared result.
+test_real_0846_O0,array_extent,The recorded element count extends the loop beyond the supplied buffers.
+valid_real_0120_O0,string_capacity,The copy and its terminating character require more storage than the destination holds.
+valid_real_0254_O0,string_capacity,The formatted output and terminator require more space than the supplied string storage.
+test_real_1521_O3,array_extent,The function uses one-based indices and a loop extent larger than the supplied arrays.
+valid_real_2085_O0,string_capacity,The source-driven copy exceeds the initialized destination's extent.
+test_real_1586_O0,unresolved,The token scan depends on the starting index and destination capacity. The recorded mismatch alone does not identify the failing operation.
+valid_real_0422_O3,string_capacity,The supplied index is outside the recorded input string's storage.
+test_real_0039_O3,unresolved,The output depends on a data-derived table index. The table extent contract was unclear from the record.
+test_real_0245_O0,string_capacity,The copy transfers the longer source string into smaller writable storage.
+test_real_0703_O0,array_extent,Interleaved accesses span more elements than held in the supplied arrays.
+test_real_0872_O3,string_capacity,The copy uses the source length for a shorter writable destination.
+valid_real_1962_O0,other_undefined_behavior,The recorded case supplies a shift distance outside the width of the operand.
+test_real_0105_O3,array_extent,The source uses indices beyond the allocation of both supplied arrays.
+valid_real_0336_O0,string_capacity,The string operation requires more space than allocated by the wrapper.
+valid_real_1241_O3,array_extent,The requested vector length exceeds the supplied input and output extents.
+valid_real_0126_O0,unresolved,The destination may be too short for the parsed prefix. The mismatch is insufficient to attribute a cause confidently.
+test_real_0903_O0,array_extent,The scan uses the requested length beyond the supplied array.
+test_real_0938_O3,unresolved,The function uses a caller-supplied length and has a path without a return. The active cause of the mismatch was not established.
+test_real_1804_O0,string_capacity,The string copy assumes a destination large enough for a longer source.
+test_real_1690_O0,environment,The reference returns a CPU feature query whose result can differ between hosts.
+valid_real_1578_O0,array_extent,The copy operates on groups of four and the requested length exceeds the provided buffers.
+test_real_1792_O0,unresolved,The reference crashes when exercising a same-named math builtin. The trace does not establish how it was resolved.
+test_real_1880_O0,string_capacity,The wrapper allocated a shorter destination than the source-driven copy needs.
+valid_real_0282_O3,string_capacity,The source-driven string copy requires more space than the destination supplies.
+test_real_0954_O0,array_extent,The derived matrix offset is outside the extent of the supplied flat array.
+test_real_0223_O3,string_capacity,The numeric formatter writes past the supplied string's capacity.
+valid_real_0262_O3,string_capacity,The string copy assumes space for the longer source and its terminator.
+valid_real_0195_O3,unresolved,The phase is converted to an array index. The mismatch does not establish that the computed access exceeded the allocation.
+valid_real_1004_O0,string_capacity,The caller's copy limit is larger than the small supplied destination and the input word is longer than that destination.
+valid_real_0892_O0,array_extent,The loop count extends past the fixed-size case arrays.
+valid_real_0242_O0,build_dependency,Reference compilation stopped at an unavailable OpenGL development header.
+valid_real_0282_O0,string_capacity,The source-driven string copy exceeds the allocated destination at this optimization level too.
+valid_real_1406_O3,unresolved,Decoding may require extra destination capacity. The output mismatch alone does not establish the required extent.
+valid_real_0378_O3,string_capacity,The copy requires storage for a longer string than the recorded destination.
+valid_real_1820_O0,string_capacity,The reference performs a string copy into a shorter writable buffer.
+test_real_0188_O3,unresolved,The transformed string may exceed the destination length. Its actual output extent was not established.
+valid_real_0940_O3,array_extent,The midpoint computed from the requested length is beyond the supplied array.
+valid_real_0132_O0,unresolved,State values are used as array indices. The trace does not identify the operation that produced the mismatch.
+valid_real_2071_O3,array_extent,The caller-supplied loop length exceeds the recorded array extent.
+valid_real_2003_O3,array_extent,Sparse-matrix indexing assumes input storage beyond the arrays supplied by the case.
+valid_real_0912_O3,representation,The source expects a valid directory handle and the generated call supplies a numeric array.
+test_real_0506_O3,array_extent,The array loop uses a larger extent than the supplied test data.
+test_real_0320_O3,representation,The source expects related pointers into one allocation and the wrapper creates separate arrays.
+valid_real_1288_O0,string_capacity,The source string and terminator need more space than allocated for the destination.
+valid_real_0484_O3,string_capacity,The copy depends on source length while the destination is smaller.
+test_real_1192_O0,string_capacity,The source-driven copy is longer than the supplied writable destination.

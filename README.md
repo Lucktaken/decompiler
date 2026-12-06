@@ -1,199 +1,75 @@
 # Predicting When Decompilers Fail
 
-Course project for SI 670 Applied Machine Learning (Fall 2026), Team MAN:
-Yifei Xu, Chenxi Jiang, Wentao He.
+SI 670 Applied Machine Learning, Fall 2026. Team MAN: Yifei Xu, Chenxi Jiang, and Wentao He.
 
-The project trains a function-level classifier that predicts, before any test
-is run, whether a decompiler's C output for a function will recompile and pass
-that function's tests. The calibrated probability is then used to choose
-between two decompilers, Ghidra and RetDec. The project does not train a
-decompiler.
+We predict whether C recovered by Ghidra or RetDec will recompile and pass all ten ExeBench cases for a target function. The score is computed from the binary, recovered C, and build metadata. We evaluate whether the score helps prioritize validation and choose between the two tools.
 
-Real binaries come without tests, so an analyst cannot tell which decompiled
-functions to trust. ExeBench provides real-world C functions that do have
-tests. The predictor is trained on them, using only information that is
-available right after decompilation.
+- [Final report](output/pdf/SI670F26_Final_Report_MAN.pdf) and [48 × 36 inch poster](output/pdf/SI670F26_Poster_MAN.pdf)
+- [Measured results](evidence/README.md), [run manifest](runs/manifest.json), and [poster pitch](evidence/POSTER_PITCH.md)
+- [Milestones and acceptance criteria](TODO.md), [proposal](SI670F26_project_proposal_MAN.pdf), and [feasibility pilot](feasibility/RESULTS.md)
 
-- Proposal: [SI670F26_project_proposal_MAN.pdf](SI670F26_project_proposal_MAN.pdf) (Word source next to it)
-- Plan: [TODO.md](TODO.md) (research questions, label protocol, milestones M1-M9, risks)
-- Pilot results: [feasibility/RESULTS.md](feasibility/RESULTS.md)
+The evaluation compares four supervised estimators with majority, optimization-level, instruction-count, and tool-identity baselines. It uses function- and repository-held-out validation, a clean final split, calibration, routing, and an optional `-Os` transfer check.
 
-## Status
+On Ghidra outputs, the random forest reached ROC-AUC 0.955 in function-grouped validation, 0.933 on compilable development outputs, and 0.916 on the clean final test. Its pooled development ROC-AUC across both tools' headline cells was 0.960. With strict return checking, the router gained 1.72 percentage points over the fixed tool across 1,630 pairs. On a common 1,624-pair sensitivity sample, the gain was 1.97 points under the strict rule and 2.59 points when void callers ignored extra inferred returns. [Measured results and intervals](evidence/README.md)
 
-As of 2026-12-03:
+## Refit the model comparison from this repository
 
-- The proposal is final; it was revised after peer review.
-- The feasibility pilot is complete.
-- The milestone plan in `TODO.md` is being finalised.
-- Implementation starts with milestone M1 (harness and label engine). No labels,
-  features or models exist yet, so this repository contains no accuracy numbers.
+With Python 3.12, GNU Make, and the packages in `requirements.txt` installed, run:
 
-## Method
-
-**Unit of analysis.** Each row is a `(function, compilation setting, decompiler)`
-triple. The compilation setting is the optimization level (O0 or O3) and
-whether the binary is symbol-stripped. Ghidra decompiles every function.
-RetDec decompiles a paired subset of 500 functions, which is the subset the
-router is evaluated on.
-
-**Data.** The data is ExeBench v1.01 (Armengol-Estapé et al., 2022):
-`test_real` (2,134 functions) is used for development, and `valid_real`
-(2,133) is held out for a single final test. Each function comes with its
-dependencies, a typed interface and 10 input/output pairs.
-
-**Label.** The label is computed mechanically, never by reading the code:
-
-```
-y = 1  iff  the decompiled body, put back into a fixed C harness, compiles
-           and all 10 I/O pairs produce the expected output
-           (floating-point values within a tolerance)
-y = 0  on compile failure, timeout, crash or wrong output
+```bash
+make reproduce
 ```
 
-- A `raw` label adds only the decompiler's own type definitions and a signature
-  adapter to the decompiled body. It is the primary label.
-- A `shimmed` label also applies a documented type shim.
-- A (function, level) pair is excluded rather than labelled when:
-  - its original source fails the same harness,
-  - its interface is unsupported, or
-  - the decompiler crashes.
+This refits all estimators and baselines using the committed Parquet files, frozen fold assignments, and headline-cell audit in [evidence/](evidence/). It writes comparison tables, paired intervals, within-tool results, and predictions under `runs/reproduced/`. Set `JOBS` to fit your machine. The command runs without the ExeBench archives, Ghidra, RetDec, or the private cache.
 
-The full rules are under "Label protocol" in `TODO.md`.
+## Run the full pipeline
 
-**Features.** There are roughly 55-70 features, all available without
-compiling or running anything:
+The native run used Voyager, a University of Michigan School of Information Linux server with 80 logical CPUs and 503 GiB RAM. It ran Ubuntu 24.04, GCC 13.3, and Python 3.12. Use Linux x86-64 with GNU GCC and Binutils, Ghidra 12.2, JDK 25, and RetDec 5.0. The feasibility scripts retain their original WSL setup.
 
-- instruction mix and control-flow size from the disassembly of our own binaries;
-- decompiler artifacts in the C output (`goto`, casts, `undefined`/`unaff_`
-  tokens, warnings);
-- Halstead and cyclomatic complexity;
-- setting metadata.
-
-**Models and evaluation.**
-
-- Models: L2 logistic regression, RBF SVM, random forest and histogram
-  gradient boosting.
-- Validation:
-  - 5-fold cross-validation on `test_real`, grouped by function;
-  - a repository-held-out check;
-  - one final test on `valid_real`.
-- Metrics: PR-AUC, ROC-AUC, F1, balanced accuracy, Brier score and ECE. AUC is
-  also reported on the compilable subset alone.
-- After the model comparison, the project calibrates the probabilities, plots
-  a risk-coverage curve, and compares a Ghidra/RetDec router with an oracle.
-
-## Pilot results
-
-| Check | Result |
-| --- | --- |
-| ExeBench `test_real` | 2,134 records, exactly 10 I/O pairs each, no trivial pairs, 1,146 source repositories |
-| Compilation | 48 of 50 sampled functions compile with `gcc -O0`; the 2 failures need `ncurses.h` and `sqlite3ext.h` |
-| Ghidra 12.2 (headless) | all 5 binaries that built were decompiled (the 6th sample failed in gcc), about 15 s per binary |
-| RetDec 5.0 | all 5 binaries decompiled; every whole-file output compiles |
-| Label loop | the original, Ghidra and RetDec versions of `num2str` pass the same 3 I/O cases |
-| Build risks | 609 targets are `static` or `inline` and must be rewritten to survive an O3 build; `gcc -s` does not hide exported names; 51 records fall outside the first-pass harness |
-
-No negative label has been produced yet; producing one needs the general
-harness. Details, logs and caveats are in `feasibility/RESULTS.md`.
-
-## Requirements
-
-- Windows with WSL2 Ubuntu 22.04. The Python scripts run on Windows and call
-  `wsl -d Ubuntu-22.04 -- ...` for every compiler and decompiler step.
-- Python 3.12 with the packages in `requirements.txt`.
-- Inside WSL:
-  - gcc 11.4 (`build-essential`), plus `libncurses-dev` and `libsqlite3-dev`;
-  - the decompilers listed below.
-
-| Tool | Default path in WSL | Override (Windows environment variable holding a WSL path) | Note |
-| --- | --- | --- | --- |
-| Ghidra 12.2 | `$HOME/tools/ghidra_12.2_PUBLIC` | `GHIDRA_HOME` | needs JDK 25, rejects JDK 21; `chmod +x` the native helpers under `os/linux_x86_64` after unzip |
-| JDK 25 (Temurin) | `$HOME/tools/jdk-25.0.5+8` | `JAVA_HOME` | |
-| RetDec 5.0 | `$HOME/tools/retdec5` | `RETDEC_HOME` (path to `bin/retdec-decompiler`) | extract the archive without stripping its top level, or `share/retdec` is lost |
-
-The pilot machine had 18 cores and 7 GB of RAM in the WSL VM. The RAM, not the
-core count, limits how many Ghidra workers can run at once.
-
-## Usage
-
-Run the pilot checks from the repository root. Each check writes a JSON file
-to `feasibility/`.
-
-```powershell
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-python feasibility/check_exebench.py      # dataset statistics, 50-function compile check -> results.json
-python feasibility/check_ghidra.py        # build and decompile 6 samples with Ghidra -> ghidra.json, decompiled/
-python feasibility/check_retdec.py        # same binaries with RetDec -> retdec.json, decompiled_retdec/
-python feasibility/check_label_loop.py    # original vs Ghidra vs RetDec on num2str -> label_loop.json
-python feasibility/check_build_risks.py   # linkage, stripping and interface statistics -> build_risks.json
+export GHIDRA_HOME=/path/to/ghidra_12.2_PUBLIC
+export JAVA_HOME=/path/to/jdk-25.0.1+8
+export RETDEC_HOME=/path/to/retdec
+export PATH="$JAVA_HOME/bin:$PATH"
+make results
+make size-transfer
+make report poster
 ```
 
-The first run downloads ExeBench `test_real.tar.gz` (9.2 MB) into
-`feasibility/data/`; it is not committed. `check_label_loop.py` uses a driver
-written by hand for a single function. The general harness is milestone M1.
+`make labels`, `make features`, `make models`, and `make figures` expose individual stages. `make results` can reuse the frozen local cache or download the pinned ExeBench archives and generate the run under `runs/full/`. Set `RUN` to a fresh directory for a different label protocol or experiment. Set `GHIDRA_WORKERS`, `RETDEC_WORKERS`, and `JOBS` to fit the host. Voyager used 24 Ghidra batch workers with in-JVM parallelism capped.
 
-## Repository layout
+With the frozen raw run available, regenerate the supplemental evidence used by the revised report, then rebuild the PDFs:
 
-```
-.
-├── README.md
-├── TODO.md                                     plan: research questions, label protocol, milestones, risks
-├── SI670F26_project_proposal_MAN.pdf / .docx   proposal (one page)
-├── Final Project Requirements - FA26.pdf/.docx course handout
-├── requirements.txt
-├── archive/                                    superseded proposal draft
-└── feasibility/                                pilot record
-    ├── RESULTS.md                              every check, with numbers and caveats
-    ├── check_*.py                              one script per check
-    ├── ExportDecomp.java                       Ghidra post-script that dumps decompiled C
-    ├── data/samples/*.c                        the 6 sampled ExeBench sources
-    ├── decompiled/, decompiled_retdec/         raw decompiler output and logs
-    └── *.json                                  output of each check
+```bash
+python -m models.review_diagnostics --out runs/full/results
+python -m models.return_sensitivity --out runs/full/results
+python -m label.reference_review --notes evidence/reference_audit_notes.csv --out runs/full/results/reference_review.json
+make report poster
 ```
 
-Code from M1 onward goes into new top-level folders (`label/`, `features/`,
-`models/`, `runs/`, as named in `TODO.md`). `feasibility/` stays as the record
-of the pilot.
+The Dockerfile pins and checks the three tool archives. The project verified the native Voyager run. The Docker image remains unbuilt.
 
-## Team
+```bash
+docker build --platform linux/amd64 -t si670-man .
+docker run --rm -v "$PWD:/work" si670-man make results
+```
 
-| Member | Responsibility |
-| --- | --- |
-| Yifei Xu | compilation, decompilation, labels, test harness |
-| Chenxi Jiang | feature extraction, models, cross-validation |
-| Wentao He | calibration, router, readability study, figures |
+Choose a writable mount for the container's non-root user. On Ubuntu without Docker, install `gcc`, `binutils`, `libncurses-dev`, and `libsqlite3-dev`. If development headers are extracted into a user-owned prefix, set `SI670_INCLUDE` to its include directory.
 
-All three write the report and the poster. Backups for each area are listed in
-`TODO.md`.
+## Evaluation design
 
-## Contributing
+- `label/` builds hidden-symbol shared objects, verifies the stripped twins, and generates and runs a typed harness. Ghidra is told the target entry point, including for stripped objects, and RetDec uses the same address range. Any unsupported interface, failed original, or absent target has an explicit exclusion rather than a negative label.
+- `features/` and [`features.yaml`](features.yaml) define 69 predictors across disassembly, control flow, decompiled C, Halstead measures, ratios, and build metadata. Source paths, IDs, compiler errors, label statuses, and test results are excluded from estimator inputs.
+- `models/` saves common outer folds, tunes estimators and calibrators inside those folds, and removes cross-split repository and body-hash overlap from final evaluation. The paired router learns a switching margin in training and is compared with the fixed tools and an oracle in held-out pairs.
+- `reporting/` generates figures, the final report, and the poster. A future human readability study can use `make readability` to create blind packets under `runs/full/blind_packets/`. After collecting independent ratings in `A.csv`, `B.csv`, and `C.csv`, run `python -m reporting.readability --ratings path/to/ratings`. The analysis computes ordinal agreement and correlations with both predicted and observed failure for each rated output.
 
-- The GitHub repository is the source of truth. Local clones are workspaces,
-  so pull before starting and push when a step is done.
-- Make code changes on a short-lived branch and merge them into `main` through
-  a pull request.
-- Do not commit generated binaries, decompiled output, run logs or datasets;
-  they belong on the team's shared drive. Commit the code that produces them
-  and small summary files.
-- When a measured number changes, update `TODO.md` §0 and the script that
-  produces the number in the same commit.
+The primary target is the raw harness result with strict return-presence checking. The sensitivity run lets a caller discard an extra inferred return for a void target while requiring a result for targets that return a value. The `-Os` evaluation is separate. A pass measures agreement on the supplied tests.
 
-## Data and licences
+## Artifacts and licenses
 
-- ExeBench is distributed through Hugging Face (`jordiae/exebench`) under its
-  own licence. Check it before redistributing any data or derived decompiled
-  code.
-- Ghidra (Apache 2.0) and RetDec (MIT) are used unmodified.
-- The course handout is kept here only while the repository is private. Remove
-  it before the repository is made public.
+The repository tracks source-free labels, numeric features, fold assignments, measured results, and the manifest. The full Voyager cache also holds the original index, validation traces, binaries, and decompiled bodies. Downloaded archives and the blind answer key stay in the private cache. The GitHub working branch follows [the experiment plan](TODO.md) based on `9d2bd87`.
 
-## References
-
-- Armengol-Estapé et al. ExeBench: an ML-scale dataset of executable C
-  functions. 2022.
-- Tan et al. LLM4Decompile: decompiling binary code with large language models.
-  2024.
-- Gao et al. DecompileBench. 2025.
-- Pelayo-Benedet et al. Does representation matter? 2026.
-
-Full citations will be in the report.
+ExeBench's inputs and wrapper additions are MIT licensed. The original C functions keep their [upstream repository licenses](https://github.com/jordiae/exebench#license), which also matter when redistributing recovered code. Ghidra is Apache 2.0 and RetDec is MIT. The course handout is kept in the private repository. Remove it before making the project public.

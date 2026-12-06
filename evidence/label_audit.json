@@ -1,0 +1,539 @@
+{
+  "target": "binary_pass",
+  "headline_cells": [
+    {
+      "tool": "ghidra",
+      "level": "O0",
+      "stripped": 0
+    },
+    {
+      "tool": "ghidra",
+      "level": "O0",
+      "stripped": 1
+    },
+    {
+      "tool": "ghidra",
+      "level": "O3",
+      "stripped": 0
+    },
+    {
+      "tool": "ghidra",
+      "level": "O3",
+      "stripped": 1
+    },
+    {
+      "tool": "retdec",
+      "level": "O0",
+      "stripped": 0
+    },
+    {
+      "tool": "retdec",
+      "level": "O0",
+      "stripped": 1
+    }
+  ],
+  "cells": [
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "O0",
+      "stripped": 0,
+      "attempted": 2134,
+      "labeled": 1629,
+      "pass": 1082,
+      "pass_rate": 0.6642111724984653,
+      "pass_wilson": [
+        0.640914900670136,
+        0.6867347906761379
+      ],
+      "compile_fail": 518,
+      "semantic_fail": 29,
+      "outcomes": {
+        "pass": 1082,
+        "compile_fail": 518,
+        "reference_mismatch": 372,
+        "unsupported_interface": 132,
+        "output_mismatch": 15,
+        "crash": 14,
+        "nondeterministic": 1
+      },
+      "shim_comparable": 1629,
+      "shim_agree": 1594,
+      "shim_0_to_1": 3,
+      "shim_1_to_0": 32,
+      "shim_repair_share": 0.005484460694698354,
+      "five_pass": 1083,
+      "five_disagree": 1,
+      "five_kappa": 0.9986231937341369,
+      "five_examples": [
+        "test_real_1077"
+      ]
+    },
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "O0",
+      "stripped": 1,
+      "attempted": 2134,
+      "labeled": 1630,
+      "pass": 1092,
+      "pass_rate": 0.6699386503067485,
+      "pass_wilson": [
+        0.6467343781588375,
+        0.6923438090233369
+      ],
+      "compile_fail": 510,
+      "semantic_fail": 28,
+      "outcomes": {
+        "pass": 1092,
+        "compile_fail": 510,
+        "reference_mismatch": 372,
+        "unsupported_interface": 132,
+        "output_mismatch": 15,
+        "crash": 13
+      },
+      "shim_comparable": 1630,
+      "shim_agree": 1595,
+      "shim_0_to_1": 3,
+      "shim_1_to_0": 32,
+      "shim_repair_share": 0.0055762081784386614,
+      "five_pass": 1093,
+      "five_disagree": 1,
+      "five_kappa": 0.998612102128848,
+      "five_examples": [
+        "test_real_1077"
+      ]
+    },
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "O3",
+      "stripped": 0,
+      "attempted": 2134,
+      "labeled": 1635,
+      "pass": 976,
+      "pass_rate": 0.5969418960244648,
+      "pass_wilson": [
+        0.5729654428969059,
+        0.6204638838349869
+      ],
+      "compile_fail": 612,
+      "semantic_fail": 47,
+      "outcomes": {
+        "pass": 976,
+        "compile_fail": 612,
+        "reference_mismatch": 367,
+        "unsupported_interface": 132,
+        "output_mismatch": 37,
+        "crash": 10
+      },
+      "shim_comparable": 1635,
+      "shim_agree": 1587,
+      "shim_0_to_1": 3,
+      "shim_1_to_0": 45,
+      "shim_repair_share": 0.004552352048558422,
+      "five_pass": 977,
+      "five_disagree": 1,
+      "five_kappa": 0.9987286662815082,
+      "five_examples": [
+        "test_real_0354"
+      ]
+    },
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "O3",
+      "stripped": 1,
+      "attempted": 2134,
+      "labeled": 1635,
+      "pass": 977,
+      "pass_rate": 0.5975535168195719,
+      "pass_wilson": [
+        0.573581487460736,
+        0.6210682135723046
+      ],
+      "compile_fail": 610,
+      "semantic_fail": 48,
+      "outcomes": {
+        "pass": 977,
+        "compile_fail": 610,
+        "reference_mismatch": 367,
+        "unsupported_interface": 132,
+        "output_mismatch": 38,
+        "crash": 10
+      },
+      "shim_comparable": 1635,
+      "shim_agree": 1584,
+      "shim_0_to_1": 5,
+      "shim_1_to_0": 46,
+      "shim_repair_share": 0.007598784194528876,
+      "five_pass": 979,
+      "five_disagree": 2,
+      "five_kappa": 0.9974554390573763,
+      "five_examples": [
+        "test_real_0354",
+        "test_real_0484"
+      ]
+    },
+    {
+      "split": "test_real",
+      "tool": "retdec",
+      "level": "O0",
+      "stripped": 0,
+      "attempted": 500,
+      "labeled": 407,
+      "pass": 51,
+      "pass_rate": 0.12530712530712532,
+      "pass_wilson": [
+        0.0966064310183537,
+        0.16101474266871318
+      ],
+      "compile_fail": 311,
+      "semantic_fail": 45,
+      "outcomes": {
+        "compile_fail": 311,
+        "reference_mismatch": 93,
+        "pass": 51,
+        "output_mismatch": 44,
+        "crash": 1
+      },
+      "shim_comparable": 407,
+      "shim_agree": 407,
+      "shim_0_to_1": 0,
+      "shim_1_to_0": 0,
+      "shim_repair_share": 0.0,
+      "five_pass": 52,
+      "five_disagree": 1,
+      "five_kappa": 0.9888849441516235,
+      "five_examples": [
+        "test_real_1990"
+      ]
+    },
+    {
+      "split": "test_real",
+      "tool": "retdec",
+      "level": "O0",
+      "stripped": 1,
+      "attempted": 500,
+      "labeled": 407,
+      "pass": 51,
+      "pass_rate": 0.12530712530712532,
+      "pass_wilson": [
+        0.0966064310183537,
+        0.16101474266871318
+      ],
+      "compile_fail": 311,
+      "semantic_fail": 45,
+      "outcomes": {
+        "compile_fail": 311,
+        "reference_mismatch": 93,
+        "pass": 51,
+        "output_mismatch": 44,
+        "crash": 1
+      },
+      "shim_comparable": 407,
+      "shim_agree": 407,
+      "shim_0_to_1": 0,
+      "shim_1_to_0": 0,
+      "shim_repair_share": 0.0,
+      "five_pass": 52,
+      "five_disagree": 1,
+      "five_kappa": 0.9888849441516235,
+      "five_examples": [
+        "test_real_1990"
+      ]
+    },
+    {
+      "split": "test_real",
+      "tool": "retdec",
+      "level": "O3",
+      "stripped": 0,
+      "attempted": 500,
+      "labeled": 408,
+      "pass": 34,
+      "pass_rate": 0.08333333333333333,
+      "pass_wilson": [
+        0.06024530416503962,
+        0.11419429457378474
+      ],
+      "compile_fail": 335,
+      "semantic_fail": 39,
+      "outcomes": {
+        "compile_fail": 335,
+        "reference_mismatch": 92,
+        "output_mismatch": 37,
+        "pass": 34,
+        "crash": 2
+      },
+      "shim_comparable": 408,
+      "shim_agree": 408,
+      "shim_0_to_1": 0,
+      "shim_1_to_0": 0,
+      "shim_repair_share": 0.0,
+      "five_pass": 34,
+      "five_disagree": 0,
+      "five_kappa": 1.0,
+      "five_examples": []
+    },
+    {
+      "split": "test_real",
+      "tool": "retdec",
+      "level": "O3",
+      "stripped": 1,
+      "attempted": 500,
+      "labeled": 408,
+      "pass": 34,
+      "pass_rate": 0.08333333333333333,
+      "pass_wilson": [
+        0.06024530416503962,
+        0.11419429457378474
+      ],
+      "compile_fail": 335,
+      "semantic_fail": 39,
+      "outcomes": {
+        "compile_fail": 335,
+        "reference_mismatch": 92,
+        "output_mismatch": 37,
+        "pass": 34,
+        "crash": 2
+      },
+      "shim_comparable": 408,
+      "shim_agree": 408,
+      "shim_0_to_1": 0,
+      "shim_1_to_0": 0,
+      "shim_repair_share": 0.0,
+      "five_pass": 34,
+      "five_disagree": 0,
+      "five_kappa": 1.0,
+      "five_examples": []
+    },
+    {
+      "split": "valid_real",
+      "tool": "ghidra",
+      "level": "O0",
+      "stripped": 0,
+      "attempted": 2133,
+      "labeled": 1641,
+      "pass": 1117,
+      "pass_rate": 0.6806825106642291,
+      "pass_wilson": [
+        0.6577261405617518,
+        0.7027949277879995
+      ],
+      "compile_fail": 496,
+      "semantic_fail": 28,
+      "outcomes": {
+        "pass": 1117,
+        "compile_fail": 496,
+        "reference_mismatch": 349,
+        "unsupported_interface": 143,
+        "crash": 19,
+        "output_mismatch": 9
+      },
+      "shim_comparable": 1641,
+      "shim_agree": 1613,
+      "shim_0_to_1": 0,
+      "shim_1_to_0": 28,
+      "shim_repair_share": 0.0,
+      "five_pass": 1118,
+      "five_disagree": 1,
+      "five_kappa": 0.9985974634686668,
+      "five_examples": [
+        "valid_real_1212"
+      ]
+    },
+    {
+      "split": "valid_real",
+      "tool": "ghidra",
+      "level": "O0",
+      "stripped": 1,
+      "attempted": 2133,
+      "labeled": 1641,
+      "pass": 1121,
+      "pass_rate": 0.6831200487507617,
+      "pass_wilson": [
+        0.6602038782424229,
+        0.7051808807427382
+      ],
+      "compile_fail": 491,
+      "semantic_fail": 29,
+      "outcomes": {
+        "pass": 1121,
+        "compile_fail": 491,
+        "reference_mismatch": 349,
+        "unsupported_interface": 143,
+        "crash": 19,
+        "output_mismatch": 10
+      },
+      "shim_comparable": 1641,
+      "shim_agree": 1613,
+      "shim_0_to_1": 0,
+      "shim_1_to_0": 28,
+      "shim_repair_share": 0.0,
+      "five_pass": 1123,
+      "five_disagree": 2,
+      "five_kappa": 0.9971819569686031,
+      "five_examples": [
+        "valid_real_1212",
+        "valid_real_1465"
+      ]
+    },
+    {
+      "split": "valid_real",
+      "tool": "ghidra",
+      "level": "O3",
+      "stripped": 0,
+      "attempted": 2133,
+      "labeled": 1645,
+      "pass": 1009,
+      "pass_rate": 0.6133738601823708,
+      "pass_wilson": [
+        0.5896028799876456,
+        0.6366165651898077
+      ],
+      "compile_fail": 599,
+      "semantic_fail": 37,
+      "outcomes": {
+        "pass": 1009,
+        "compile_fail": 599,
+        "reference_mismatch": 345,
+        "unsupported_interface": 143,
+        "output_mismatch": 29,
+        "crash": 8
+      },
+      "shim_comparable": 1645,
+      "shim_agree": 1591,
+      "shim_0_to_1": 0,
+      "shim_1_to_0": 54,
+      "shim_repair_share": 0.0,
+      "five_pass": 1010,
+      "five_disagree": 1,
+      "five_kappa": 0.9987179237378953,
+      "five_examples": [
+        "valid_real_1213"
+      ]
+    },
+    {
+      "split": "valid_real",
+      "tool": "ghidra",
+      "level": "O3",
+      "stripped": 1,
+      "attempted": 2133,
+      "labeled": 1645,
+      "pass": 1012,
+      "pass_rate": 0.6151975683890577,
+      "pass_wilson": [
+        0.5914429573918094,
+        0.6384154064748253
+      ],
+      "compile_fail": 596,
+      "semantic_fail": 37,
+      "outcomes": {
+        "pass": 1012,
+        "compile_fail": 596,
+        "reference_mismatch": 345,
+        "unsupported_interface": 143,
+        "output_mismatch": 29,
+        "crash": 8
+      },
+      "shim_comparable": 1645,
+      "shim_agree": 1591,
+      "shim_0_to_1": 0,
+      "shim_1_to_0": 54,
+      "shim_repair_share": 0.0,
+      "five_pass": 1013,
+      "five_disagree": 1,
+      "five_kappa": 0.9987156595068913,
+      "five_examples": [
+        "valid_real_1213"
+      ]
+    }
+  ],
+  "evidence": {
+    "reference": {
+      "eligible": 6551,
+      "reference_mismatch": 1433,
+      "unsupported_interface": 550
+    },
+    "reference_failures": {
+      "output_mismatch": 1105,
+      "crash": 255,
+      "build_or_symbol": 60,
+      "compile_fail": 8,
+      "timeout": 5
+    },
+    "reference_cases_passed": 71892,
+    "verified_twins": 7924,
+    "verified_both_levels": 3962,
+    "eligible_functions": 3290,
+    "interfaces": {
+      "test_real": {
+        "total": 2134,
+        "supported": 2002,
+        "reasons": {
+          "signature_arity": 80,
+          "globals": 29,
+          "type:pointer(TYPE_1__)": 4,
+          "type:pointer(struct icmp)": 3,
+          "type:pointer(struct termios)": 3,
+          "type:pointer(struct v4l2_mbus_framefmt)": 3,
+          "type:pointer(struct v4l2_pix_format)": 3,
+          "type:array(struct queue_elem_t#32)": 2,
+          "type:pointer(struct ip)": 2,
+          "type:array(struct servent#32)": 2,
+          "type:struct termios": 2,
+          "type:pointer(struct in_addr)": 1,
+          "type:pointer(struct sembuf)": 1,
+          "missing_typemap_entry": 1,
+          "type:array(struct Flex#32)": 1,
+          "io_shape": 1,
+          "type:pointer(struct fb_var_screeninfo)": 1,
+          "type:pointer(struct sockaddr)": 1,
+          "type:array(struct pollfd#32)": 1,
+          "type:array(struct sockaddr#32)": 1,
+          "type:pointer(struct rtc_time)": 1,
+          "type:array(struct command_stack#32)": 1,
+          "type:struct in_addr": 1,
+          "type:pointer(struct printf_info)": 1,
+          "type:pointer(struct sigaction)": 1
+        }
+      },
+      "valid_real": {
+        "total": 2133,
+        "supported": 1990,
+        "reasons": {
+          "signature_arity": 90,
+          "globals": 33,
+          "type:pointer(struct termios)": 6,
+          "type:pointer(struct ip)": 5,
+          "type:pointer(struct v4l2_pix_format_mplane)": 2,
+          "type:pointer(struct v4l2_mbus_framefmt)": 2,
+          "type:array(struct sock_filter#32)": 2,
+          "type:array(struct pollfd#32)": 2,
+          "type:array(struct printf_info#32)": 2,
+          "type:array(struct node#32)": 1,
+          "type:pointer(struct fb_var_screeninfo)": 1,
+          "type:array(struct clcd_fb#32)": 1,
+          "type:pointer(struct icmp)": 1,
+          "type:array(struct sockaddr#32)": 1,
+          "type:array(struct command_queue#32)": 1,
+          "type:array(struct ll#32)": 1,
+          "type:pointer(struct itimerval)": 1,
+          "type:pointer(struct sockaddr_nl)": 1
+        }
+      }
+    },
+    "target_extractions": {
+      "ghidra": {
+        "found": 15848,
+        "decompiled": 15848
+      },
+      "retdec": {
+        "found": 1988,
+        "decompiled": 1988
+      }
+    },
+    "both_targets_found": 1988,
+    "both_raw_compile_functions": 73
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "initial_verified_both_levels": 48,
+  "initial_sample": 50,
+  "supplemental_headers": [
+    "libglut-dev",
+    "libglu1-mesa-dev",
+    "libgl-dev",
+    "libglx-dev",
+    "libgmp-dev"
+  ],
+  "checks": [
+    {
+      "record": "test_real_1157",
+      "target": "multMat",
+      "level": "O0",
+      "text_identical": true,
+      "address": 4345,
+      "size": 927,
+      "status": "eligible",
+      "reference_status": "pass",
+      "detail": ""
+    },
+    {
+      "record": "test_real_1157",
+      "target": "multMat",
+      "level": "O3",
+      "text_identical": true,
+      "address": 4352,
+      "size": 293,
+      "status": "eligible",
+      "reference_status": "pass",
+      "detail": ""
+    },
+    {
+      "record": "test_real_2049",
+      "target": "yystpcpy",
+      "level": "O0",
+      "text_identical": true,
+      "address": 4345,
+      "size": 81,
+      "status": "reference_mismatch",
+      "reference_status": "output_mismatch",
+      "detail": ""
+    },
+    {
+      "record": "test_real_2049",
+      "target": "yystpcpy",
+      "level": "O3",
+      "text_identical": true,
+      "address": 4352,
+      "size": 37,
+      "status": "reference_mismatch",
+      "reference_status": "output_mismatch",
+      "detail": ""
+    }
+  ],
+  "added_verified_both_levels": 2,
+  "primary_matrix_unchanged": true
+}

@@ -1,0 +1,161 @@
+{
+  "policy": "Discard an extra inferred result only when ExeBench expects no return. Keep the primary strict labels.",
+  "split": "test_real",
+  "model": "forest",
+  "bootstrap": 1000,
+  "return_presence_rejections": {
+    "ghidra": 113,
+    "retdec": 930
+  },
+  "discardable_returns": {
+    "ghidra": 22,
+    "retdec": 930
+  },
+  "new_passes": {
+    "ghidra": 12,
+    "retdec": 248
+  },
+  "excluded_unstable_or_harness_rows": 6,
+  "strict": {
+    "development": {
+      "ghidra": {
+        "n": 6529,
+        "pass": 4127,
+        "pass_rate": 0.6321029254097105
+      },
+      "retdec": {
+        "n": 1624,
+        "pass": 170,
+        "pass_rate": 0.10467980295566502
+      }
+    },
+    "paired": {
+      "ghidra": 0.6828817733990148,
+      "retdec": 0.10467980295566502,
+      "fixed": 0.6828817733990148,
+      "router": 0.7025862068965517,
+      "oracle": 0.708743842364532,
+      "ghidra_ci": [
+        0.6392997933161175,
+        0.7259032952383146
+      ],
+      "retdec_ci": [
+        0.07474578550932567,
+        0.14112852577074986
+      ],
+      "fixed_ci": [
+        0.6392997933161175,
+        0.7259032952383146
+      ],
+      "router_ci": [
+        0.660112899955696,
+        0.7443819475322365
+      ],
+      "oracle_ci": [
+        0.6678536251816801,
+        0.7500038940809969
+      ],
+      "n": 1624,
+      "functions": 407,
+      "repositories": 329,
+      "gain": 0.019704433497536922,
+      "oracle_gap": 0.025862068965517238,
+      "share_closed": 0.7619047619047611,
+      "gain_ci": [
+        0.010109074482468778,
+        0.03115781836065344
+      ],
+      "oracle_gap_ci": [
+        0.0143833869074953,
+        0.03948278027535306
+      ],
+      "share_closed_ci": [
+        0.5499999999999998,
+        0.9310919540229883
+      ],
+      "share_defined_draws": 1000,
+      "switches": 58,
+      "g_only": 981,
+      "r_only": 42,
+      "g_switch_beneficial": 32,
+      "g_switch_harmful": 0,
+      "g_brier": 0.07077393448898323,
+      "g_auc": 0.9529752160172288,
+      "g_mean_probability": 0.6651074454579824,
+      "r_brier": 0.054752692684343636,
+      "r_auc": 0.9314871753378104,
+      "r_mean_probability": 0.1048631209100447
+    }
+  },
+  "relaxed": {
+    "development": {
+      "ghidra": {
+        "n": 6529,
+        "pass": 4139,
+        "pass_rate": 0.6339408791545412
+      },
+      "retdec": {
+        "n": 1624,
+        "pass": 418,
+        "pass_rate": 0.25738916256157635
+      }
+    },
+    "paired": {
+      "ghidra": 0.6853448275862069,
+      "retdec": 0.25738916256157635,
+      "fixed": 0.6853448275862069,
+      "router": 0.7112068965517241,
+      "oracle": 0.7247536945812808,
+      "ghidra_ci": [
+        0.6412611233913909,
+        0.7284604435016558
+      ],
+      "retdec_ci": [
+        0.2120977629072437,
+        0.3029949192524043
+      ],
+      "fixed_ci": [
+        0.6412611233913909,
+        0.7284604435016558
+      ],
+      "router_ci": [
+        0.670349738652367,
+        0.7524786383263395
+      ],
+      "oracle_ci": [
+        0.6822742509951812,
+        0.7667004245861413
+      ],
+      "n": 1624,
+      "functions": 407,
+      "repositories": 329,
+      "gain": 0.025862068965517238,
+      "oracle_gap": 0.039408866995073955,
+      "share_closed": 0.6562499999999989,
+      "gain_ci": [
+        0.014055276636746225,
+        0.03929931068926365
+      ],
+      "oracle_gap_ci": [
+        0.026168002044739777,
+        0.05377276116474379
+      ],
+      "share_closed_ci": [
+        0.46371237458194087,
+        0.8108795235913868
+      ],
+      "share_defined_draws": 1000,
+      "switches": 112,
+      "g_only": 759,
+      "r_only": 64,
+      "g_switch_beneficial": 44,
+      "g_switch_harmful": 2,
+      "g_brier": 0.06790329403821835,
+      "g_auc": 0.9586350952890849,
+      "g_mean_probability": 0.665900852232713,
+      "r_brier": 0.0896050286806522,
+      "r_auc": 0.9310445380751744,
+      "r_mean_probability": 0.2542202430019925
+    }
+  }
+}

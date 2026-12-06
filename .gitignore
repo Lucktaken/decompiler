@@ -16,3 +16,14 @@ feasibility/data/test_real.tar.gz
 *.o
 *.gpr
 *.rep/
+
+# Local study corpora, runner outputs, decompiled code, and the blind answer key.
+/data/
+/runs/*
+!/runs/manifest.json
+/tmp/
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/SI670F26_Final_Report_MAN.pdf
+!/output/pdf/SI670F26_Poster_MAN.pdf

@@ -1,1 +1,11 @@
-zstandard>=0.22
+matplotlib==3.10.3
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==20.0.0
+PyYAML==6.0.2
+reportlab==4.4.2
+scikit-learn==1.7.2
+scipy==1.15.3
+tree-sitter==0.25.2
+tree-sitter-c==0.24.1
+zstandard==0.23.0

@@ -1,0 +1,6 @@
+{
+  "model": "forest",
+  "criterion": "development function-grouped AP",
+  "seed": 670,
+  "bootstrap": 1000
+}

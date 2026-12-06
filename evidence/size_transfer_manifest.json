@@ -1,0 +1,162 @@
+{
+  "timestamp_utc": "2026-12-03T21:52:00.596442+00:00",
+  "seed": 670,
+  "host": "voyager",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "archive_sha256": {
+    "test_real": "39f63f236a869eb853e2704d6be7c062d35d1e47df7d9b8c777fb30c63c70632"
+  },
+  "source_program_sha256": {
+    "ExportTarget.java": "adeafcb35e81a47d120ee6195643fbe93747011410dcb6b07040a9fcd6ea64f3",
+    "__init__.py": "92c69aa2fc9691e203a35f9e6eb249a4dc12100accefcd286e4f508d1cbb1bd6",
+    "audit.py": "0135a8205e2a3ec1b604386a5ed15f12704b45fa86653d05b7da962892668e17",
+    "build.py": "9b0722460b714d3d0d8826872ed8f995b5458f041fb2ee9d252ec986d8c68bbb",
+    "compare.py": "3b6d59196397c27893dec50ff70002f0cd1a2148bbd183f7c904ef5e3713d379",
+    "dataset.py": "4779d143d25d8fd88c9c6dfe9a7faa1208100f62d7038e1e4d8df4f8f9c95339",
+    "decompile.py": "d0727b2c0b2b9e5fd291d461c25ae90c8b5c095d28403d3efe914dcf353aa249",
+    "ghidra_types.h": "def25419d8cf1cf19727a40d2b31e1bc07832d8f2e6e2b33216139e578d380d8",
+    "harness.py": "1ba7e504b431d8fc48301cf9f8d3bc2468cf32a932173ef2be3dc141965d6437",
+    "parse_c.py": "0e60e510847ea3ff210e47b6de1987290046ba49799f4375df36498f034716aa",
+    "pipeline.py": "1610a1ee701df02f1c88d0c987e2e2a60281355a1ecb599b7bc9fb5ea7a38cc5",
+    "runner.c": "d9ce75342a3016d758e39162b56733086c623cfa4fd1cdd70bddb6f2d8d5c956",
+    "runner.h": "e3b7509d57ffed71fbcacc079406198b8b5fa6dd8673fba314a6be3141884722"
+  },
+  "tools": {
+    "ghidra": "12.2",
+    "retdec": "RetDec version :  v5.0",
+    "java": "openjdk version \"25.0.1\" 2025-10-21 LTS",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "objdump": "GNU objdump (GNU Binutils for Ubuntu) 2.42",
+    "python": "3.12.3"
+  },
+  "build_flags": [
+    "-w",
+    "-std=gnu11",
+    "-fno-stack-protector",
+    "-isystem",
+    "/home/chenxiji/si670_decomp_9d2bd87/tools/headers/usr/include",
+    "-shared",
+    "-fPIC",
+    "-fvisibility=hidden"
+  ],
+  "label_gcc_level": "O0",
+  "ghidra_workers": 6,
+  "retdec_workers": 4,
+  "batch_size": 60,
+  "levels": [
+    "Os"
+  ],
+  "planned_paired_functions": 0,
+  "paired_ids": [],
+  "records": {
+    "test_real": 300
+  },
+  "matrix_rows": 600,
+  "wall_seconds": {
+    "build_and_reference": 11.75,
+    "decompilation": 246.71,
+    "validation": 9.79,
+    "rerun": 0.69
+  },
+  "rerun_rows": 23,
+  "unstable_rows": 0,
+  "clean_valid_exclude": 0,
+  "counts": [
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "Os",
+      "stripped": false,
+      "raw_status": "compile_fail",
+      "n": 74
+    },
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "Os",
+      "stripped": false,
+      "raw_status": "crash",
+      "n": 2
+    },
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "Os",
+      "stripped": false,
+      "raw_status": "output_mismatch",
+      "n": 2
+    },
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "Os",
+      "stripped": false,
+      "raw_status": "pass",
+      "n": 149
+    },
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "Os",
+      "stripped": false,
+      "raw_status": "reference_mismatch",
+      "n": 54
+    },
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "Os",
+      "stripped": false,
+      "raw_status": "unsupported_interface",
+      "n": 19
+    },
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "Os",
+      "stripped": true,
+      "raw_status": "compile_fail",
+      "n": 74
+    },
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "Os",
+      "stripped": true,
+      "raw_status": "crash",
+      "n": 1
+    },
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "Os",
+      "stripped": true,
+      "raw_status": "output_mismatch",
+      "n": 2
+    },
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "Os",
+      "stripped": true,
+      "raw_status": "pass",
+      "n": 150
+    },
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "Os",
+      "stripped": true,
+      "raw_status": "reference_mismatch",
+      "n": 54
+    },
+    {
+      "split": "test_real",
+      "tool": "ghidra",
+      "level": "Os",
+      "stripped": true,
+      "raw_status": "unsupported_interface",
+      "n": 19
+    }
+  ]
+}
