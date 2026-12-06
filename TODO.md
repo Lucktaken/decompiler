@@ -28,6 +28,17 @@ The [report](output/pdf/SI670F26_Final_Report_MAN.pdf) uses single-spaced 12-poi
 
 Human readability is future work. The blind packets and analysis script are available for that study. Physical printing, pitch rehearsal, Canvas submission, and the associated release tag remain open.
 
+### Open issues
+
+Follow-ups from the review of #1 are tracked as GitHub issues with the [`post-merge`](https://github.com/Lucktaken/decompiler/issues?q=is%3Aissue+is%3Aopen+label%3Apost-merge) label. Details live in each issue; close it from the PR that fixes it (`Fixes #N`).
+
+- [#2](https://github.com/Lucktaken/decompiler/issues/2) Report: define the target as drop-in replacement and analyse interface rejections
+- [#3](https://github.com/Lucktaken/decompiler/issues/3) Report: present the router gain as a development-only estimate
+- [#4](https://github.com/Lucktaken/decompiler/issues/4) Metrics: compute ROC-AUC and AP on raw model scores
+- [#5](https://github.com/Lucktaken/decompiler/issues/5) Report and poster: clarify the three router gains and check page length
+- [#6](https://github.com/Lucktaken/decompiler/issues/6) Known issues: record minor pipeline limitations
+- [#7](https://github.com/Lucktaken/decompiler/issues/7) Tests: add unit tests for the adapter, comparator and objdump parser
+
 ## Research questions
 
 The proposal states these in prose; the IDs below are used throughout this
