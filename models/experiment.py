@@ -69,7 +69,7 @@ def evaluate(name, target, split, fold, train, held, cols, inner=None, groups=No
     raw, p, pred = model.prediction(held[columns].to_numpy(dtype=float))
     out = held[IDENTITY].copy()
     out = out.assign(y=held.raw_y.astype(int), p=p, raw_p=raw, pred=pred,
-                     score=np.full(len(held), .5) if model.prior else p, threshold=model.cut,
+                     score=np.full(len(held), .5) if model.prior else raw, threshold=model.cut,
                      target=target, split=split, fold=fold, model=name,
                      calibration=model.calibration.method)
     selection = {"target": target, "split": split, "fold": fold, "model": name,
@@ -151,7 +151,7 @@ def explain(full, all_labeled, features, winner, fitted, workers):
     for _, fold, _, held in (x for x in splits(clean, False) if x[0] == "function"):
         fit = fitted[fold]
         x, y = held[columns].to_numpy(dtype=float), held.raw_y.to_numpy(dtype=int)
-        base = fit.prediction(x)[1]
+        base = fit.prediction(x)[0]
         auc, ap = roc_auc_score(y, base), average_precision_score(y, base)
         for block, names in blocks.items():
             selection = [columns.index(name) for name in names]
@@ -159,7 +159,7 @@ def explain(full, all_labeled, features, winner, fitted, workers):
                 rng = np.random.default_rng(SEED + 100*fold + repeat)
                 permuted = x.copy()
                 permuted[:, selection] = x[rng.permutation(len(x))][:, selection]
-                score = fit.prediction(permuted)[1]
+                score = fit.prediction(permuted)[0]
                 rows.append({"block": block, "fold": fold, "repeat": repeat, "n": len(y),
                              "roc_auc_loss": auc-roc_auc_score(y, score),
                              "pr_auc_loss": ap-average_precision_score(y, score)})
@@ -219,27 +219,36 @@ def evaluation_frames(features, folds, audit_path):
     return features, features.merge(cells, on=CELL, how="inner", validate="many_to_one"), folds
 
 
+def select_winner(predictions):
+    primary = predictions[(predictions.target == "raw") & (predictions.split == "function")
+                          & predictions.model.isin(FAMILIES)]
+    scores = [(average_precision_score(part.y, part.score), roc_auc_score(part.y, part.score), name)
+              for name, part in primary.groupby("model")]
+    return sorted(scores, key=lambda row: (-row[0], -row[1], row[2]))[0][2]
+
+
+def comparison_tables(predictions, directory, nbootstrap):
+    table, deltas = summarize(predictions, nbootstrap)
+    table.to_csv(directory / "comparison.csv", index=False)
+    deltas.to_csv(directory / "paired_differences.csv", index=False)
+    macro_repository(predictions).to_csv(directory / "repository_macro.csv", index=False)
+    within_tool(predictions, nbootstrap).to_csv(directory / "within_tool.csv", index=False)
+    return table
+
+
 def fit_comparison(headline, directory, columns, nbootstrap, workers):
     """Train the same nested comparison from either raw-cache or evidence inputs."""
     directory.mkdir(parents=True, exist_ok=True)
     with threadpool_limits(limits=1):
         results = compare(headline, columns, workers)
-        dev = pd.concat([row[0] for row in results])
-        primary = dev[(dev.target == "raw") & (dev.split == "function") & dev.model.isin(FAMILIES)]
-        scores = [(average_precision_score(part.y, part.score), roc_auc_score(part.y, part.score), name)
-                  for name, part in primary.groupby("model")]
-        winner = sorted(scores, key=lambda row: (-row[0], -row[1], row[2]))[0][2]
-        (directory / "winner.json").write_text(json.dumps({"model": winner, "criterion": "development function-grouped AP",
+        winner = select_winner(pd.concat([row[0] for row in results]))
+        (directory / "winner.json").write_text(json.dumps({"model": winner, "criterion": "development function-grouped AP on raw scores",
                                                            "seed": SEED, "bootstrap": nbootstrap}, indent=2) + "\n")
         print(f"Function-grouped AP selected {winner}; opening the clean final split", flush=True)
         results.extend(compare(headline, columns, workers, final=True))
         predictions = pd.concat([row[0] for row in results]).sort_values(["target", "split", "model", "row_id"])
         predictions.to_parquet(directory / "predictions.parquet", index=False)
-        table, deltas = summarize(predictions, nbootstrap)
-        table.to_csv(directory / "comparison.csv", index=False)
-        deltas.to_csv(directory / "paired_differences.csv", index=False)
-        macro_repository(predictions).to_csv(directory / "repository_macro.csv", index=False)
-        within_tool(predictions, nbootstrap).to_csv(directory / "within_tool.csv", index=False)
+        table = comparison_tables(predictions, directory, nbootstrap)
         selections = sorted([row[1] for row in results], key=lambda r: (r["target"], r["split"], r["model"], r["fold"]))
         (directory / "selections.json").write_text(json.dumps(selections, indent=2) + "\n")
         fitted = {row[1]["fold"]: row[2] for row in results if row[1]["model"] == winner and row[2] is not None}

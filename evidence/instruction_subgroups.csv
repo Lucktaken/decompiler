@@ -1,201 +1,201 @@
 instruction_group,fold,repeat,ap_loss
-"Arithmetic, logic, shift and divide",0,0,0.01948375905658717
-"Arithmetic, logic, shift and divide",0,1,0.018263959878074165
-"Arithmetic, logic, shift and divide",0,2,0.021490965727758993
-"Arithmetic, logic, shift and divide",0,3,0.02040950234512029
-"Arithmetic, logic, shift and divide",0,4,0.017778775482459652
-"Arithmetic, logic, shift and divide",0,5,0.017067524280877544
-"Arithmetic, logic, shift and divide",0,6,0.020036128620022575
-"Arithmetic, logic, shift and divide",0,7,0.018345763510372537
-"Arithmetic, logic, shift and divide",0,8,0.01708318072317716
-"Arithmetic, logic, shift and divide",0,9,0.01705831187292106
-"Arithmetic, logic, shift and divide",1,0,0.010102594830679879
-"Arithmetic, logic, shift and divide",1,1,0.010273478587673246
-"Arithmetic, logic, shift and divide",1,2,0.008990491481152274
-"Arithmetic, logic, shift and divide",1,3,0.010325534133099223
-"Arithmetic, logic, shift and divide",1,4,0.010579780090202107
-"Arithmetic, logic, shift and divide",1,5,0.010456436784656686
-"Arithmetic, logic, shift and divide",1,6,0.009648058327499154
-"Arithmetic, logic, shift and divide",1,7,0.010346313105013438
-"Arithmetic, logic, shift and divide",1,8,0.010760726368954643
-"Arithmetic, logic, shift and divide",1,9,0.009070632814634605
-"Arithmetic, logic, shift and divide",2,0,0.009154520826638812
-"Arithmetic, logic, shift and divide",2,1,0.005657093401128743
-"Arithmetic, logic, shift and divide",2,2,0.010551252170535763
-"Arithmetic, logic, shift and divide",2,3,0.008698472355912035
-"Arithmetic, logic, shift and divide",2,4,0.00901882408418675
-"Arithmetic, logic, shift and divide",2,5,0.008661884828920163
-"Arithmetic, logic, shift and divide",2,6,0.0071731621906699905
-"Arithmetic, logic, shift and divide",2,7,0.01071014826240535
-"Arithmetic, logic, shift and divide",2,8,0.008507916963454876
-"Arithmetic, logic, shift and divide",2,9,0.007619444998678726
-"Arithmetic, logic, shift and divide",3,0,0.018559534894992402
-"Arithmetic, logic, shift and divide",3,1,0.017398612561317583
-"Arithmetic, logic, shift and divide",3,2,0.017556566514367322
-"Arithmetic, logic, shift and divide",3,3,0.014245753769402514
-"Arithmetic, logic, shift and divide",3,4,0.019997606864180617
-"Arithmetic, logic, shift and divide",3,5,0.020797251871531808
-"Arithmetic, logic, shift and divide",3,6,0.012343612220073297
-"Arithmetic, logic, shift and divide",3,7,0.01052722948810736
-"Arithmetic, logic, shift and divide",3,8,0.015877571010538216
-"Arithmetic, logic, shift and divide",3,9,0.016389873027725432
-"Arithmetic, logic, shift and divide",4,0,0.01993410364844994
-"Arithmetic, logic, shift and divide",4,1,0.016402428454018625
-"Arithmetic, logic, shift and divide",4,2,0.013817951646424742
-"Arithmetic, logic, shift and divide",4,3,0.015368183583388317
-"Arithmetic, logic, shift and divide",4,4,0.018999820994166305
-"Arithmetic, logic, shift and divide",4,5,0.015615949367188131
-"Arithmetic, logic, shift and divide",4,6,0.016774252605842532
-"Arithmetic, logic, shift and divide",4,7,0.014407171133405838
-"Arithmetic, logic, shift and divide",4,8,0.01495602998645329
-"Arithmetic, logic, shift and divide",4,9,0.014891943720045542
-Control flow and comparison,0,0,0.003586853065607798
-Control flow and comparison,0,1,0.0031592806033906573
-Control flow and comparison,0,2,0.003340390729576148
-Control flow and comparison,0,3,0.0036214829903898904
-Control flow and comparison,0,4,0.003028661800223542
-Control flow and comparison,0,5,0.00448533620867142
-Control flow and comparison,0,6,0.003506097844685918
-Control flow and comparison,0,7,0.004110449666366756
-Control flow and comparison,0,8,0.004913271884919412
-Control flow and comparison,0,9,0.003531907740220941
-Control flow and comparison,1,0,-0.0002830866291816392
-Control flow and comparison,1,1,0.0009248501354824912
-Control flow and comparison,1,2,0.00026983842732908325
-Control flow and comparison,1,3,0.0017425678211350215
-Control flow and comparison,1,4,0.001878410739416081
-Control flow and comparison,1,5,0.0003907658139201686
-Control flow and comparison,1,6,-0.00011256011527116527
-Control flow and comparison,1,7,0.0009142693606414287
-Control flow and comparison,1,8,-0.0018119651266323977
-Control flow and comparison,1,9,-0.0004844109829874599
-Control flow and comparison,2,0,0.0025373751994338667
-Control flow and comparison,2,1,0.0023349880949755653
-Control flow and comparison,2,2,0.003321945208105137
-Control flow and comparison,2,3,0.0017240125177283572
-Control flow and comparison,2,4,0.003294771458520307
-Control flow and comparison,2,5,0.0011648255432513688
-Control flow and comparison,2,6,0.0021886798407960706
-Control flow and comparison,2,7,0.001853899204516396
-Control flow and comparison,2,8,0.0026402853774227797
-Control flow and comparison,2,9,0.0032080512059896593
-Control flow and comparison,3,0,0.0034642359194657635
-Control flow and comparison,3,1,0.0020700471917262098
-Control flow and comparison,3,2,-0.0006203571914797923
-Control flow and comparison,3,3,0.00141144901520307
-Control flow and comparison,3,4,-0.0012567113415664632
-Control flow and comparison,3,5,0.0011930562304308667
-Control flow and comparison,3,6,-0.001820630749324259
-Control flow and comparison,3,7,-0.0005243152012640584
-Control flow and comparison,3,8,0.0007400858641800623
-Control flow and comparison,3,9,0.0008623103795960541
-Control flow and comparison,4,0,0.005964473460350006
-Control flow and comparison,4,1,0.005219467567740721
-Control flow and comparison,4,2,0.005345959148306045
-Control flow and comparison,4,3,0.0081840096447231
-Control flow and comparison,4,4,0.006397999341747673
-Control flow and comparison,4,5,0.007571551942212373
-Control flow and comparison,4,6,0.008149784652692005
-Control flow and comparison,4,7,0.005041000232353543
-Control flow and comparison,4,8,0.006326493024363833
-Control flow and comparison,4,9,0.006730494281148691
-Floating point and SIMD,0,0,0.13824562495463844
-Floating point and SIMD,0,1,0.14667897876423308
-Floating point and SIMD,0,2,0.13886488198387026
-Floating point and SIMD,0,3,0.14037636686610955
-Floating point and SIMD,0,4,0.14914287315960884
-Floating point and SIMD,0,5,0.14278448980666125
-Floating point and SIMD,0,6,0.14628471181591596
-Floating point and SIMD,0,7,0.14206962978424975
-Floating point and SIMD,0,8,0.1535010235669949
-Floating point and SIMD,0,9,0.14615548938568823
-Floating point and SIMD,1,0,0.15064352877489262
-Floating point and SIMD,1,1,0.1489230927903369
-Floating point and SIMD,1,2,0.16550111308127025
-Floating point and SIMD,1,3,0.16983620815935818
-Floating point and SIMD,1,4,0.15553184804900133
-Floating point and SIMD,1,5,0.16122875332841458
-Floating point and SIMD,1,6,0.1543382483397806
-Floating point and SIMD,1,7,0.16022303397184579
-Floating point and SIMD,1,8,0.14819440851205823
-Floating point and SIMD,1,9,0.15448612753032864
-Floating point and SIMD,2,0,0.11986263814617881
-Floating point and SIMD,2,1,0.11572074260628706
-Floating point and SIMD,2,2,0.11705125812123884
-Floating point and SIMD,2,3,0.12577822183234566
-Floating point and SIMD,2,4,0.11794527808647703
-Floating point and SIMD,2,5,0.11906249321021989
-Floating point and SIMD,2,6,0.12426265341988507
-Floating point and SIMD,2,7,0.11753831141035265
-Floating point and SIMD,2,8,0.12263150853319338
-Floating point and SIMD,2,9,0.11698048621732038
-Floating point and SIMD,3,0,0.13792166496528668
-Floating point and SIMD,3,1,0.1472698579689724
-Floating point and SIMD,3,2,0.15342938679249618
-Floating point and SIMD,3,3,0.1253551848258052
-Floating point and SIMD,3,4,0.14071858424165806
-Floating point and SIMD,3,5,0.14248138425057444
-Floating point and SIMD,3,6,0.1365171410184005
-Floating point and SIMD,3,7,0.14831466389736658
-Floating point and SIMD,3,8,0.1336313493037945
-Floating point and SIMD,3,9,0.14097234636856104
-Floating point and SIMD,4,0,0.12881303406996758
-Floating point and SIMD,4,1,0.12616024312283103
-Floating point and SIMD,4,2,0.1211736419311158
-Floating point and SIMD,4,3,0.1194181759071854
-Floating point and SIMD,4,4,0.1245770115762923
-Floating point and SIMD,4,5,0.12398404047189959
-Floating point and SIMD,4,6,0.1284916610676149
-Floating point and SIMD,4,7,0.1318547838192311
-Floating point and SIMD,4,8,0.10961105824328976
-Floating point and SIMD,4,9,0.12363942026270092
-Moves and memory,0,0,0.02938187147460436
-Moves and memory,0,1,0.030169670133672555
-Moves and memory,0,2,0.03117218200066607
-Moves and memory,0,3,0.035576120627761276
-Moves and memory,0,4,0.034685619193646544
-Moves and memory,0,5,0.03291200922729476
-Moves and memory,0,6,0.031895106567942255
-Moves and memory,0,7,0.03098261969434457
-Moves and memory,0,8,0.03408849805848757
-Moves and memory,0,9,0.03228230997292669
-Moves and memory,1,0,0.02046580080710092
-Moves and memory,1,1,0.014298291616087422
-Moves and memory,1,2,0.017394690017772385
-Moves and memory,1,3,0.017279658658047925
-Moves and memory,1,4,0.015232944671966564
-Moves and memory,1,5,0.017900026542392644
-Moves and memory,1,6,0.01719433003881765
-Moves and memory,1,7,0.01646849462079636
-Moves and memory,1,8,0.016953279593719173
-Moves and memory,1,9,0.014794172934481487
-Moves and memory,2,0,0.013767500787589815
-Moves and memory,2,1,0.012407784879731376
-Moves and memory,2,2,0.01761443101394633
-Moves and memory,2,3,0.016696190170548575
-Moves and memory,2,4,0.015863058441101696
-Moves and memory,2,5,0.014949557809682656
-Moves and memory,2,6,0.01523785434191871
-Moves and memory,2,7,0.015057643912566254
-Moves and memory,2,8,0.011260276349451037
-Moves and memory,2,9,0.015563650084437386
-Moves and memory,3,0,0.036290518263773164
-Moves and memory,3,1,0.03269649827707677
-Moves and memory,3,2,0.02737913165161654
-Moves and memory,3,3,0.028470027119763763
-Moves and memory,3,4,0.026043286448362957
-Moves and memory,3,5,0.025412515052508855
-Moves and memory,3,6,0.0237114263541629
-Moves and memory,3,7,0.026623415225750513
-Moves and memory,3,8,0.028433728211704867
-Moves and memory,3,9,0.029697706522419987
-Moves and memory,4,0,0.016363184111041096
-Moves and memory,4,1,0.01935382871728819
-Moves and memory,4,2,0.027664254445409542
-Moves and memory,4,3,0.021382160181043885
-Moves and memory,4,4,0.020906189679777976
-Moves and memory,4,5,0.023444590774559404
-Moves and memory,4,6,0.02741797263767165
-Moves and memory,4,7,0.02258299456163604
-Moves and memory,4,8,0.0268858447498993
-Moves and memory,4,9,0.02876921940346011
+"Arithmetic, logic, shift and divide",0,0,0.01787300870439834
+"Arithmetic, logic, shift and divide",0,1,0.017758958783898104
+"Arithmetic, logic, shift and divide",0,2,0.018110117233863576
+"Arithmetic, logic, shift and divide",0,3,0.01796119072063762
+"Arithmetic, logic, shift and divide",0,4,0.016901104762060304
+"Arithmetic, logic, shift and divide",0,5,0.014110194551034572
+"Arithmetic, logic, shift and divide",0,6,0.01812647748060403
+"Arithmetic, logic, shift and divide",0,7,0.01609510236188738
+"Arithmetic, logic, shift and divide",0,8,0.015664914726624124
+"Arithmetic, logic, shift and divide",0,9,0.01671717072130452
+"Arithmetic, logic, shift and divide",1,0,0.008477907609238056
+"Arithmetic, logic, shift and divide",1,1,0.008938570374502297
+"Arithmetic, logic, shift and divide",1,2,0.011287968490809708
+"Arithmetic, logic, shift and divide",1,3,0.008745042507136147
+"Arithmetic, logic, shift and divide",1,4,0.009142033984403275
+"Arithmetic, logic, shift and divide",1,5,0.010440145070593543
+"Arithmetic, logic, shift and divide",1,6,0.0120965725975537
+"Arithmetic, logic, shift and divide",1,7,0.009196127094289741
+"Arithmetic, logic, shift and divide",1,8,0.011935768693667859
+"Arithmetic, logic, shift and divide",1,9,0.00888719050483866
+"Arithmetic, logic, shift and divide",2,0,0.008135444878166309
+"Arithmetic, logic, shift and divide",2,1,0.005033209763875779
+"Arithmetic, logic, shift and divide",2,2,0.00898903050077382
+"Arithmetic, logic, shift and divide",2,3,0.0075147320885443625
+"Arithmetic, logic, shift and divide",2,4,0.00873685687251391
+"Arithmetic, logic, shift and divide",2,5,0.007339835926956306
+"Arithmetic, logic, shift and divide",2,6,0.006342690867817136
+"Arithmetic, logic, shift and divide",2,7,0.00937439359922132
+"Arithmetic, logic, shift and divide",2,8,0.007097747822699785
+"Arithmetic, logic, shift and divide",2,9,0.006466168477447298
+"Arithmetic, logic, shift and divide",3,0,0.016606915524743138
+"Arithmetic, logic, shift and divide",3,1,0.016194407584566695
+"Arithmetic, logic, shift and divide",3,2,0.016095268604516044
+"Arithmetic, logic, shift and divide",3,3,0.012718246623746876
+"Arithmetic, logic, shift and divide",3,4,0.01801445162829285
+"Arithmetic, logic, shift and divide",3,5,0.01862448649218107
+"Arithmetic, logic, shift and divide",3,6,0.011354586897773689
+"Arithmetic, logic, shift and divide",3,7,0.010501624376478613
+"Arithmetic, logic, shift and divide",3,8,0.013698459040889843
+"Arithmetic, logic, shift and divide",3,9,0.014718565024038677
+"Arithmetic, logic, shift and divide",4,0,0.01626029418942343
+"Arithmetic, logic, shift and divide",4,1,0.014136782140028226
+"Arithmetic, logic, shift and divide",4,2,0.013415690423138837
+"Arithmetic, logic, shift and divide",4,3,0.013402642276296284
+"Arithmetic, logic, shift and divide",4,4,0.01759038152037118
+"Arithmetic, logic, shift and divide",4,5,0.014903095621588758
+"Arithmetic, logic, shift and divide",4,6,0.014035266092282339
+"Arithmetic, logic, shift and divide",4,7,0.013392046721160122
+"Arithmetic, logic, shift and divide",4,8,0.012603606289761649
+"Arithmetic, logic, shift and divide",4,9,0.01429766559105583
+Control flow and comparison,0,0,0.0029842506738411156
+Control flow and comparison,0,1,0.0020076751147733995
+Control flow and comparison,0,2,0.0028806020068495863
+Control flow and comparison,0,3,0.003475372551146716
+Control flow and comparison,0,4,0.00245622086125441
+Control flow and comparison,0,5,0.004193045297281817
+Control flow and comparison,0,6,0.0033352305334204413
+Control flow and comparison,0,7,0.0034856833131671205
+Control flow and comparison,0,8,0.004011856507339151
+Control flow and comparison,0,9,0.0033516376782537494
+Control flow and comparison,1,0,-0.001433748706795579
+Control flow and comparison,1,1,-1.9233404198404358e-05
+Control flow and comparison,1,2,0.0007009806141011765
+Control flow and comparison,1,3,-0.001629425014634478
+Control flow and comparison,1,4,-0.00034075623463603044
+Control flow and comparison,1,5,-0.0019408932991272776
+Control flow and comparison,1,6,-0.0019351046782463133
+Control flow and comparison,1,7,-0.001619347106190161
+Control flow and comparison,1,8,-0.0028991113524344803
+Control flow and comparison,1,9,-0.0015307769756213174
+Control flow and comparison,2,0,0.001947477074604631
+Control flow and comparison,2,1,0.000913399716943597
+Control flow and comparison,2,2,0.0026672086500705294
+Control flow and comparison,2,3,0.0006623173582680497
+Control flow and comparison,2,4,0.002451616285540026
+Control flow and comparison,2,5,0.0006270245552113529
+Control flow and comparison,2,6,0.0008012881770156355
+Control flow and comparison,2,7,0.001501714562366252
+Control flow and comparison,2,8,0.001551013178021532
+Control flow and comparison,2,9,0.0017689620408776197
+Control flow and comparison,3,0,0.0027440124133655264
+Control flow and comparison,3,1,0.0009704766843582346
+Control flow and comparison,3,2,-0.0020105252585463917
+Control flow and comparison,3,3,2.6687390479618323e-05
+Control flow and comparison,3,4,-0.0024849778615907425
+Control flow and comparison,3,5,-0.0005133633439183827
+Control flow and comparison,3,6,-0.0021451332099982068
+Control flow and comparison,3,7,-0.001986553884996356
+Control flow and comparison,3,8,-0.001076738509694919
+Control flow and comparison,3,9,-0.0009328533566504982
+Control flow and comparison,4,0,0.0055007630105083916
+Control flow and comparison,4,1,0.003269689425253519
+Control flow and comparison,4,2,0.003681067760579637
+Control flow and comparison,4,3,0.006032455276605453
+Control flow and comparison,4,4,0.004185145375353083
+Control flow and comparison,4,5,0.006059246811152108
+Control flow and comparison,4,6,0.0066002700617762144
+Control flow and comparison,4,7,0.003843094008264325
+Control flow and comparison,4,8,0.004369589723284495
+Control flow and comparison,4,9,0.005363403184293958
+Floating point and SIMD,0,0,0.1294039793052677
+Floating point and SIMD,0,1,0.1394756412085112
+Floating point and SIMD,0,2,0.13105056798824866
+Floating point and SIMD,0,3,0.13375868566852023
+Floating point and SIMD,0,4,0.14128712325533332
+Floating point and SIMD,0,5,0.13483112884461468
+Floating point and SIMD,0,6,0.13899813217013668
+Floating point and SIMD,0,7,0.13429995448016419
+Floating point and SIMD,0,8,0.1446457961381814
+Floating point and SIMD,0,9,0.1395201763490559
+Floating point and SIMD,1,0,0.14098306750027212
+Floating point and SIMD,1,1,0.14350402824429254
+Floating point and SIMD,1,2,0.15553278323626696
+Floating point and SIMD,1,3,0.15791969055752353
+Floating point and SIMD,1,4,0.14466792081699398
+Floating point and SIMD,1,5,0.14891434464524544
+Floating point and SIMD,1,6,0.1427652409276312
+Floating point and SIMD,1,7,0.1510498132126562
+Floating point and SIMD,1,8,0.13856424958112878
+Floating point and SIMD,1,9,0.14472816160935964
+Floating point and SIMD,2,0,0.11318688965525414
+Floating point and SIMD,2,1,0.1105283872629752
+Floating point and SIMD,2,2,0.11140241536262208
+Floating point and SIMD,2,3,0.11892160098550741
+Floating point and SIMD,2,4,0.11239308811243431
+Floating point and SIMD,2,5,0.1132353475476835
+Floating point and SIMD,2,6,0.11967519996505271
+Floating point and SIMD,2,7,0.11287426495591668
+Floating point and SIMD,2,8,0.11707574065896864
+Floating point and SIMD,2,9,0.1106633675867198
+Floating point and SIMD,3,0,0.13100581100772024
+Floating point and SIMD,3,1,0.14045032727631446
+Floating point and SIMD,3,2,0.14629466693588267
+Floating point and SIMD,3,3,0.11841666382286731
+Floating point and SIMD,3,4,0.1341959136707357
+Floating point and SIMD,3,5,0.13454902879622366
+Floating point and SIMD,3,6,0.12980570425215843
+Floating point and SIMD,3,7,0.14144923324677017
+Floating point and SIMD,3,8,0.12567297111988862
+Floating point and SIMD,3,9,0.13299414313659097
+Floating point and SIMD,4,0,0.12126487227811111
+Floating point and SIMD,4,1,0.11703867321112127
+Floating point and SIMD,4,2,0.11237857793932038
+Floating point and SIMD,4,3,0.11042711897006441
+Floating point and SIMD,4,4,0.11549354255472044
+Floating point and SIMD,4,5,0.11447070153308814
+Floating point and SIMD,4,6,0.11940471111470696
+Floating point and SIMD,4,7,0.12357877756190083
+Floating point and SIMD,4,8,0.10067054040565793
+Floating point and SIMD,4,9,0.11485692257925995
+Moves and memory,0,0,0.02638281332343384
+Moves and memory,0,1,0.028244577084852507
+Moves and memory,0,2,0.02673570847293949
+Moves and memory,0,3,0.03191269450668999
+Moves and memory,0,4,0.029139387183637844
+Moves and memory,0,5,0.027355198669208436
+Moves and memory,0,6,0.027458316333252686
+Moves and memory,0,7,0.02768080367185788
+Moves and memory,0,8,0.03035779965527463
+Moves and memory,0,9,0.028214978598468
+Moves and memory,1,0,0.014855607634915224
+Moves and memory,1,1,0.012821481171735094
+Moves and memory,1,2,0.018747808444628533
+Moves and memory,1,3,0.011981182685416258
+Moves and memory,1,4,0.010744745082170049
+Moves and memory,1,5,0.014983069630600698
+Moves and memory,1,6,0.016550056582457895
+Moves and memory,1,7,0.01314785960753917
+Moves and memory,1,8,0.0140063751931917
+Moves and memory,1,9,0.012929072735772484
+Moves and memory,2,0,0.012806353362559086
+Moves and memory,2,1,0.01186150494704541
+Moves and memory,2,2,0.01659573950216231
+Moves and memory,2,3,0.015013804112627427
+Moves and memory,2,4,0.015150809274597776
+Moves and memory,2,5,0.013095296323182848
+Moves and memory,2,6,0.012977167064009532
+Moves and memory,2,7,0.0149533350657296
+Moves and memory,2,8,0.009095262525793402
+Moves and memory,2,9,0.012739716710843951
+Moves and memory,3,0,0.03559601166567938
+Moves and memory,3,1,0.033373641845789725
+Moves and memory,3,2,0.026451091014118022
+Moves and memory,3,3,0.028234887577520462
+Moves and memory,3,4,0.02436123070058449
+Moves and memory,3,5,0.023509303329386166
+Moves and memory,3,6,0.020599312087851818
+Moves and memory,3,7,0.023025661099682737
+Moves and memory,3,8,0.02758223258695225
+Moves and memory,3,9,0.028126360272174522
+Moves and memory,4,0,0.01458163095165188
+Moves and memory,4,1,0.016956450390865352
+Moves and memory,4,2,0.02715863145534092
+Moves and memory,4,3,0.018158012373257204
+Moves and memory,4,4,0.017917501331270014
+Moves and memory,4,5,0.02044291218037486
+Moves and memory,4,6,0.025968633432779553
+Moves and memory,4,7,0.019924913472259553
+Moves and memory,4,8,0.02630728167390939
+Moves and memory,4,9,0.0277132833602296

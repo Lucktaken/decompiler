@@ -26,7 +26,7 @@ def pages(s):
     return [
         ("Introduction", [
             "Decompilers reconstruct C-like source from machine code. Their output can preserve enough structure to guide program comprehension while losing a declaration, changing signedness, or misrepresenting a return value. For tasks such as revisiting legacy software, a long list of plausible-looking functions leaves a reviewer with little basis for deciding which ones warrant a second tool or an execution check. A useful estimate of reliability would direct limited validation effort toward the places where the evidence is weakest.",
-            "We study whether static observations made immediately after decompilation can predict a specific outcome. A positive candidate must recompile under a fixed protocol and pass all ten input/output examples supplied by ExeBench. Each observation combines one target function, one optimization and symbol setting, and one decompiler. The same original function can contribute several observations. We use the supplied tests during label construction and evaluation. At prediction time the model sees only the built binary's target range, the recovered C, and the known build setting.",
+            "We predict whether recovered C works as a drop-in replacement under ExeBench's known original interface. A positive candidate must compile through the fixed adapter and pass all ten input/output examples. Each observation combines one target function, one optimization and symbol setting, and one decompiler. The same original function can contribute several observations. We use the tests to construct and evaluate labels. At prediction time the model sees the binary's target range, the recovered C, and the known build setting.",
             f"The study covers {s['dev_records']:,} development and {s['valid_records']:,} final-source records before exclusions. We build both -O0 and -O3 variants and make a symbol-stripped twin of each usable binary. Ghidra covers the main matrix. RetDec covers a stratified development subset of {s['paired_requested']:,} original functions so routing can be evaluated on outcomes from both tools for the same function and setting. The fixed build inputs and shared reference checks let us compare probabilities against a defined test protocol.",
             "The first question is whether features available before validation rank passing outputs ahead of failing ones on unseen functions. The second asks which feature families carry that signal and how it changes under a new optimization level or decompiler. The third asks whether a calibrated score supports selecting the safest fraction of outputs. The fourth asks whether choosing a decompiler by its predicted success beats choosing a fixed tool.",
             f"We compare a linear model, a kernel method, and two tree ensembles on identical function groups. For Ghidra, the selected {s['model_lower']} reached ROC-AUC {s['ghidra_dev_auc']} on held-out development functions, {s['ghidra_sem_auc']} among compilable development outputs, and {s['ghidra_final_auc']} on the clean final split. The pooled development ROC-AUC was {s['dev_auc']}. The paired experiment tests whether the score improves tool choice for the same function and build setting.",
@@ -44,7 +44,7 @@ def pages(s):
             f"We used the ExeBench v1.01 real-function splits. The archive named test_real was fixed as development and valid_real was reserved for the final comparison. File paths supply repository groups. We normalize whitespace in each function definition and hash it to group exact duplicate records. We removed {s['overlap']:,} final records with a repository or body hash also found in development. The final metrics apply to the remaining compatible and labeled settings. Table A1 gives the record counts, the interface counts, and the sizes that enter each stage.",
             "The interface audit reads the declared signature, typed input/output fields, and all ten case shapes. The harness supports fixed-width signed and unsigned integers, booleans, 32-bit and 64-bit floats, strings, and fixed-size arrays. Pointer parameters that represent a scalar receive the address of a typed value. Arrays use the declared length. Each string is duplicated in writable storage at its original length, as specified by the plan. We exclude globals and unsupported types, including struct and pointer-to-struct interfaces. Generated case values come from JSON, are embedded as typed C literals, and are selected by case number at runtime. This compiles the harness once per variant and still executes each case in its own process.",
             "The build code removes static and inline specifiers from the target definition, keeps the dependency block, and uses GCC on x86-64 Linux. It builds a hidden-symbol shared object with position-independent code and disables the stack protector for the experiment. We read the target's address and size from the unstripped binary, copy the binary, and strip the copy. We verify identical .text bytes and verify that neither symbol table names the target in the stripped twin. Ghidra and RetDec use the same target entry address. The stripped condition therefore measures decompilation at a supplied function boundary.",
-            "The reference executable calls the original source at its matrix optimization level. The decompiled validation executable always compiles at -O0. An adapter uses the inferred recovered signature to convert argument values. A difference in argument count or in the presence of a return is classified as a compilation failure under the protocol. The raw variant includes only the adapter and the tool's fixed type definitions. A secondary variant attempts local typemap-driven substitutions for Ghidra's unknown-width parameters. Neither variant consults expected case outputs while adapting the code.",
+            "The target is drop-in replacement under the original ExeBench interface, with agreement on all ten tests. The reference uses the original source at its matrix optimization level. The recovered validation executable always compiles at -O0. The adapter converts argument values to the recovered signature and rejects a mismatch in arity or return presence before GCC runs. The strict raw variant includes the adapter and fixed tool type definitions. A secondary shim substitutes known types for some Ghidra unknown-width parameters. Both variants adapt the signature without consulting expected outputs.",
             "A runner imposes a five-second wall-clock limit per case, gives each case a new process, and records exit and output status. The comparator checks integers, strings, and booleans exactly, and compares arrays element by element. It uses relative tolerances of 1e-5 for float32 and 1e-9 for float64, with an absolute tolerance of 1e-12 for float64. A successful original reference on all ten cases is a condition of labeling. Missing decompiler output and failed references stay outside the target. After this gate, an unsuccessful compilation or one unsuccessful execution makes the raw target zero.",
             f"The experiment planned {s['matrix']:,} tool and build rows including exclusions, and verified {s['twins']:,} compiled twin pairs. The label audit records {s['reference_bad']:,} reference exclusions across both source splits. Section 5 compares those attempts with the passing population. The repository implements this pipeline in four stages. The label/ module builds binaries, invokes both decompilers, and runs the validation harness. The features/ module extracts predictors. The models/ module handles fitting, evaluation, calibration, and routing. The reporting/ module turns the saved results into the figures, report, and poster.",
         ]),
@@ -52,11 +52,11 @@ def pages(s):
             f"The {s['feature_count']} input variables come from GNU objdump, the recovered C parse, and the build settings. Instruction features include counts and fractions for branches, calls, arithmetic, loads and stores, SIMD instructions, and other categories. Size and control-flow variables include basic blocks, edges, function bytes, backward jumps, and estimated stack size. The C parser measures structural tokens, casts, dereferences, warnings, parser errors, and Ghidra placeholders. Halstead quantities summarize operator and operand vocabulary and frequency. We combine some counts into ratios so that a long artifact and an artifact dense with unusual constructs can receive different scores. None of these inputs uses a compiler or an execution result at inference time.",
             "We compared L2 logistic regression, an RBF support vector classifier, a random forest, and histogram gradient boosting in scikit-learn [7]. The linear model offers a regularized additive reference. The kernel model can capture nonlinear boundaries among feature families. A random forest averages many independently varied trees. Histogram boosting fits a sequence of shallow trees to reduce remaining prediction error. Within each training fold we median-impute the features. We standardize for logistic regression and the SVM, and use the original scales for trees. Inner three-fold selection compares regularization, kernel width, tree depth, number of trees, and learning rate for their respective models. We use no class weights.",
             "Development uses one shared five-fold assignment by normalized body hash. Every optimization, symbol, and tool variant of a function travels with it. A secondary evaluation holds out whole repositories with at least five records, training on the remaining development repositories and removing any overlapping body hashes. We report a pooled score and the mean of within-repository scores for repositories with both labels. After selecting the model by grouped development average precision, we fit on development and evaluate the clean final split with frozen feature and split rules. The strongest final-test score plays no role in model choice.",
-            "The majority baseline uses the training prevalence. The other baselines use one input apiece in logistic regression: optimization level, instruction count, or decompiler identity. Model tables give average precision, the precision-recall step area, and ROC-AUC. We also report F1 and balanced accuracy at the inner-fold F1 cutoff, Brier score for squared probability error, and expected calibration error with ten equal-width bins. The confidence intervals use 1,000 bootstrap resamples of source repositories. Comparisons to baselines reuse the same sample of repositories for the two scores. We repeat training and evaluation on compilable outputs to measure discrimination when failures occur during execution.",
+            "The majority baseline uses training prevalence for probabilities and a tied rank. One-feature logistic baselines use optimization level, instruction count, or tool identity. ROC-AUC and average precision use each estimator's pre-calibration scores. Development average precision selects the winner. Calibrated probabilities drive the classification cutoff, Brier score, and expected calibration error with ten equal-width bins. Intervals use 1,000 repository bootstrap resamples held in common for paired comparisons. We repeat training on compilable outputs to measure discrimination among outputs that reach execution.",
             "Isotonic maps use inner held-out scores. We use a sigmoid calibration when the score or class support is too small for a stable isotonic map. The acceptance policy orders outputs by calibrated pass probability within each decompiler and build setting. It measures the observed pass rate after selecting 50%, 70%, and 90% of those outputs. The routing policy fits separate models for Ghidra and RetDec with aligned function folds. It chooses RetDec when its predicted advantage clears a margin selected on inner pairs. We compare always using either tool, a fixed tool chosen from the training pairs, and an oracle that succeeds when at least one tool passes.",
         ]),
         ("Discussion and conclusion", [
-            "The comparisons support prioritizing validation for Ghidra on this dataset. Its grouped and clean-final scores both show discrimination within one tool, and some signal survives after conditioning on successful compilation. Compiler and adapter failures account for most errors. Our estimates describe GCC-built x86-64 shared objects at supplied entry addresses. A different compiler, instruction set, or whole-program context could change the predictor distributions and the frequency of each failure type.",
+            "The comparisons support prioritizing validation where the original calling interface is known. Ghidra shows discrimination on held-out functions and in the clean final set, including after conditioning on successful compilation. RetDec's low strict pass rate largely reflects the interface rules, especially inferred returns for void targets. Relaxing that check recovered some outputs, and the ranking experiment tested robustness to excluding interface rejections altogether. The study uses GCC-built x86-64 shared objects at supplied entry addresses. When the interface must itself be recovered, the validity of these estimates remains open.",
             "Selecting outputs by their scores can increase pass rate at a fixed review capacity. Routing needs output from both tools before making a choice. The paired sensitivity experiment shows how a change in the evaluation interface can alter that choice's available upside. Execution on ten examples gives finite evidence. Additional tests, independent source-project holdouts, and new tool versions would show how the policy behaves under different conditions.",
             "A future human study could test whether readers' judgments of naming, type clarity, control flow, and trust are associated with predicted failure and with observed test failure. Readers could be blinded to both, and time to complete a comprehension task could supplement their ratings. A separate panel would reduce the influence of familiarity with the project.",
         ]),
@@ -132,6 +132,50 @@ def case_notes(s):
             + "The candidate compiled and agreed with the original on all ten inputs. RetDec's low population pass "
             "rate can hide individual successes. This example confirms an error at the chosen cutoff and leaves "
             "behavior on untested inputs open."
+        )
+    return lines
+
+
+def interface_notes(s):
+    rejections = s["review"].get("adapter_rejections")
+    if rejections is None:
+        return []
+    dev = rejections[rejections.split.eq("test_real")]
+    signature = dev[dev.adapter_reason.isin(["argument_count", "return_presence"])]
+    retdec = signature[signature.tool.eq("retdec")]
+    arity = signature[signature.adapter_reason.eq("argument_count")]
+    counts = arity.detail.value_counts()
+    compatible = "compatible_with_unreferenced_arguments"
+    fewer = "fewer_slots_than_source_references"
+    paired = arity[arity.level.eq("O3") & arity.o0_matching_arity.eq(True)].detail.value_counts()
+    lines = [
+        f"Arity and return-presence checks rejected {len(signature):,} of {s['compile_fails']:,} development "
+        f"compilation-stage failures ({len(signature)/s['compile_fails']:.1%}) before GCC ran. "
+        f"Those checks account for {len(retdec):,} of RetDec's {s['retdec_compile']:,} compilation-stage "
+        f"failures ({len(retdec)/s['retdec_compile']:.1%}). The adapter rejected another "
+        f"{len(dev)-len(signature):,} outputs for parsing or declaration and conversion issues. "
+        "Table 1 separates the adapter from the compiler and linker.",
+        f"Of {len(arity):,} arity rejections, {counts.get(compatible, 0):,} recovered signatures had room for all "
+        f"parameters mentioned in the original body, {counts.get(fewer, 0):,} had fewer slots than the number "
+        f"mentioned, and {counts.get('extra_arguments', 0):,} had extra slots. The first two are syntactic "
+        "comparisons. An unreferenced declaration can be omitted, and an optimizer can remove code that mentions "
+        "a parameter. Identifying the omitted parameter and whether it was live would require a separate analysis "
+        "of the compiled code.",
+        f"For the same function, tool and symbol setting, {paired.get(compatible, 0):,} -O3 rejections compatible "
+        f"with dropping unreferenced parameters had a matching -O0 arity. Another {paired.get(fewer, 0):,} "
+        "-O3 outputs had fewer slots than original references despite matching -O0 arity. These pairs flag "
+        "optimization-sensitive cases for inspection.",
+    ]
+    if "interface_exclusions" in s["review"]:
+        comparison = s["review"]["interface_exclusions"].set_index(["cohort", "tool"])
+        full = comparison.loc[("full", "retdec")]
+        trimmed = comparison.loc[("without_return_presence", "retdec")]
+        lines.append(
+            f"Table 2 refits the {s['model_lower']} in the original function folds. Each variant removes one rejection "
+            "category from both training and held-out rows and keeps the headline settings. Pooled ROC-AUC is "
+            f"similar across the three cohorts. For RetDec, excluding return-presence rejections changes the sample "
+            f"from {int(full.n):,} to {int(trimmed.n):,} outputs. The resulting AUC has a wider interval, "
+            f"{trimmed.roc_auc_lo:.3f} to {trimmed.roc_auc_hi:.3f}."
         )
     return lines
 
@@ -235,7 +279,11 @@ def analysis_pages(s):
             f"RetDec alone passed {relaxed['r_only']} pairs under the relaxed rule versus {strict['r_only']} under "
             f"the strict rule. The available oracle gap rose from {strict['oracle_gap']*100:.2f} to "
             f"{relaxed['oracle_gap']*100:.2f} points and the refitted router improved on the fixed tool. "
-            "Table 2 shows both rule variants. The main comparison retains the strict labels."
+            f"Table {3 if 'interface_exclusions' in s['review'] else 2} shows both rule variants. "
+            "The main comparison retains the strict labels."
         )
-    return [("Label audit", outcomes), ("Discrimination and failure examples", by_tool + case_notes(s)),
-            ("Calibration, acceptance, and symbol twins", acceptance), ("Tool choice and return sensitivity", routing)]
+    sections = [("Label audit", outcomes)]
+    if "compile_breakdown" in s["review"] or "interface_exclusions" in s["review"]:
+        sections.append(("Interface rejections", interface_notes(s)))
+    return sections + [("Discrimination and failure examples", by_tool + case_notes(s)),
+                       ("Calibration, acceptance, and symbol twins", acceptance), ("Tool choice and return sensitivity", routing)]

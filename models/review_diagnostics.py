@@ -11,6 +11,7 @@ from sklearn.metrics import average_precision_score
 from threadpoolctl import threadpool_limits
 
 from features.extract import schema
+from label.harness import ADAPTER_REASONS
 from .experiment import evaluate, jobs, load, splits
 from .fit import SEED
 
@@ -23,12 +24,6 @@ INSTRUCTION_GROUPS = {
 
 
 def compile_reason(detail):
-    if "parameter count differs" in detail:
-        return "Argument count"
-    if "return presence differs" in detail:
-        return "Return presence"
-    if "parseable recovered definition" in detail:
-        return "Syntax / parse"
     first = re.search(r"\berror:\s*([^\n]+)", detail, re.I)
     message = first[1] if first else detail
     if re.search(r"undefined reference|collect2:|linker|multiple definition|cannot find -l", message, re.I):
@@ -50,11 +45,15 @@ def failure_tables(run, out):
     kinds = []
     for row in compile_rows.itertuples():
         raw = json.loads((run / row.result).read_text(encoding="utf-8"))["variants"]["raw"]
-        kinds.append((row.tool, compile_reason(raw.get("detail", ""))))
-    by_kind = pd.DataFrame(kinds, columns=["tool", "reason"]).value_counts(sort=False)
-    counts = by_kind.unstack(fill_value=0).T.reset_index()
-    counts["total"] = counts.drop(columns="reason").sum(axis=1)
-    counts.sort_values(["total", "reason"], ascending=[False, True]).to_csv(out / "compile_breakdown.csv", index=False)
+        detail = raw.get("detail", "")
+        adapter = ADAPTER_REASONS.get(detail)
+        stage, reason = ("Adapter", adapter.replace("_", " ").capitalize()) if adapter else ("Toolchain", compile_reason(detail))
+        kinds.append((stage, reason, row.tool))
+    by_kind = pd.DataFrame(kinds, columns=["stage", "reason", "tool"]).value_counts(sort=False)
+    counts = by_kind.unstack("tool", fill_value=0).reindex(columns=["ghidra", "retdec"], fill_value=0)
+    counts["total"] = counts.sum(axis=1)
+    counts.reset_index().sort_values(["stage", "total", "reason"], ascending=[True, False, True]).to_csv(
+        out / "compile_breakdown.csv", index=False)
     mix = failed.groupby(["tool", "raw_status"], sort=True).size().rename("n").reset_index()
     mix.to_csv(out / "failure_mix.csv", index=False)
 
@@ -83,7 +82,7 @@ def instruction_importance(run, out, workers):
         _, _, fit = evaluate(winner, "raw", split, fold, train, held, columns, fixed=params[fold])
         x = held[columns].to_numpy(dtype=float)
         y = held.raw_y.to_numpy(dtype=int)
-        reference = average_precision_score(y, fit.prediction(x)[1])
+        reference = average_precision_score(y, fit.prediction(x)[0])
         cells = list(held.groupby(["tool", "level", "stripped"], sort=False).indices.values())
         records = []
         for name, indices in group_columns.items():
@@ -92,7 +91,7 @@ def instruction_importance(run, out, workers):
                 permuted = x.copy()
                 for cell in cells:
                     permuted[np.ix_(cell, indices)] = x[np.ix_(rng.permutation(cell), indices)]
-                ap = average_precision_score(y, fit.prediction(permuted)[1])
+                ap = average_precision_score(y, fit.prediction(permuted)[0])
                 records.append({"instruction_group": name, "fold": fold, "repeat": repeat,
                                 "ap_loss": reference - ap})
         return records

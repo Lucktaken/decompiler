@@ -90,7 +90,7 @@ def asm_features(text, size):
             vector and bool(re.search(r"(?:ss|sd|ps|pd|ph)$", op)))
         if not op.startswith(("lea", "nop")) and any(MEM.search(field) for field in fields):
             memory_first = bool(MEM.search(fields[0]))
-            readonly = branch or jump or call or op.startswith(("cmp", "test", "push", "bt "))
+            readonly = branch or jump or call or op == "bt" or op.startswith(("cmp", "test", "push"))
             counts["store"] += int(memory_first and not readonly)
             counts["load"] += int(not memory_first or readonly or not op.startswith(("mov", "vmov", "set", "pop")))
         frame = re.match(r"rsp,\s*(0x[0-9a-f]+|\d+)$", operands)

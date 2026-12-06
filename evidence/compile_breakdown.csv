@@ -1,6 +1,8 @@
-reason,ghidra,retdec,total
-Return presence,113,930,1043
-Type / declaration,868,80,948
-Argument count,573,266,839
-Other,692,16,708
-Syntax / parse,4,0,4
+stage,reason,ghidra,retdec,total
+Adapter,Return presence,113,930,1043
+Adapter,Argument count,573,266,839
+Adapter,Unsupported conversion,326,0,326
+Adapter,Unknown declarator,64,0,64
+Adapter,Definition parse,4,0,4
+Toolchain,Type / declaration,868,80,948
+Toolchain,Other,302,16,318

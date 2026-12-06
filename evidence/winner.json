@@ -1,6 +1,6 @@
 {
   "model": "forest",
-  "criterion": "development function-grouped AP",
+  "criterion": "development function-grouped AP on raw scores",
   "seed": 670,
   "bootstrap": 1000
 }
