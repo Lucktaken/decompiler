@@ -20,6 +20,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 from models.experiment import within_tool
 from models.metrics import all_metrics
 from .figures import BLOCK_NAMES, cell_label
+from .poster import render as render_poster
 from .report_content import NAMES, REFERENCES, analysis_pages, pages
 
 TITLE = "Predicting When Decompilers Fail"
@@ -445,99 +446,7 @@ def report(data, figure_dir, output):
 
 
 def poster(data, figure_dir, output):
-    s, _, _, comparison, _, _, _, _ = data
-    w, h = 48*72, 36*72
-    pdf = Canvas(str(output), pagesize=(w, h), pageCompression=1, invariant=1)
-    pdf.setTitle(TITLE + " | SI 670 poster")
-    pdf.setAuthor(AUTHORS)
-    pdf.setFillColor(PAPER)
-    pdf.rect(0, 0, w, h, fill=True, stroke=False)
-    pdf.setFillColor(INK)
-    pdf.rect(0, h-395, w, 395, fill=True, stroke=False)
-    start, gutter = 128, 61
-    body_w = w-2*start
-    col = (body_w-gutter*2)/3
-    text_at(pdf, "SI 670 APPLIED MACHINE LEARNING  /  UNIVERSITY OF MICHIGAN", start, h-64, body_w,
-            34, 40, "Helvetica-Bold", colors.HexColor("#B7DFDC"))
-    text_at(pdf, TITLE, start, h-140, body_w, 112, 120, "Helvetica-Bold", colors.white)
-    text_at(pdf, AUTHORS + "   |   TEAM MAN   |   FALL 2026", start, h-290, body_w, 36, 42, "Helvetica", colors.white)
-
-    summaries = [(s["ghidra_dev_auc"], "Ghidra development ROC-AUC", f"{s['ghidra_dev_n']:,} held-out Ghidra rows"),
-                 (s["ghidra_final_auc"], "Ghidra final-test ROC-AUC", f"{s['final_n']:,} clean Ghidra rows"),
-                 (s["router_delta"]+" pp", "Strict routing gain over fixed tool", f"{s['router_n']:,} development pairs")]
-    for i, (number, label, supporting) in enumerate(summaries):
-        x, y = start+i*(col+gutter), h-697
-        pdf.setFillColor(colors.white)
-        pdf.roundRect(x, y, col, 240, 19, fill=True, stroke=False)
-        text_at(pdf, escape(number), x+38, y+212, col-76, 82, 88, "Helvetica-Bold", TEAL)
-        text_at(pdf, escape(label), x+38, y+119, col-76, 37, 43, "Helvetica-Bold")
-        text_at(pdf, escape(supporting), x+38, y+58, col-76, 29, 35, "Helvetica", MUTED)
-
-    def paragraph(x, top, body):
-        return text_at(pdf, escape(body), x, top, col, 33, 41, "Helvetica")-29
-
-    def section(x, top, label):
-        return text_at(pdf, escape(label), x, top, col, 52, 61, "Helvetica-Bold")-19
-
-    left, center, right = (start+i*(col+gutter) for i in range(3))
-    top = h-777
-    y = section(left, top, "How we made the labels")
-    y = paragraph(left, y, "Can we predict if recovered C will pass its tests as soon as the decompiler produces it?")
-    y = paragraph(left, y, f"We drew {s['dev_records']+s['valid_records']:,} real C functions from ExeBench and ran Ghidra at -O0 and -O3 with and without symbols. RetDec covered {s['paired_requested']:,} paired development functions.")
-    y = paragraph(left, y, "The original must pass all ten tests. A drop-in replacement compiles through the adapter for the original interface and matches all ten outputs.")
-    y = image_at(pdf, figure_dir / "01_outcomes.png", left, y, col, 455)-19
-    y = paragraph(left, y, "Reference failures and unsupported interfaces were tracked as exclusions. The stripped twin retained the same machine code.")
-
-    y_mid = section(center, top, "Pooled model comparison")
-    y_mid = paragraph(center, y_mid, f"The {s['feature_count']} features describe instructions, control flow, and recovered C. Ranking metrics use pre-calibration scores.")
-    selection = comparison[(comparison.split == "function") & (comparison.target == "raw")].sort_values("pr_auc", ascending=False)
-    for r in selection.itertuples():
-        label = NAMES[r.model].replace("-only logistic regression", "-only logistic")
-        pdf.setFillColor(colors.white)
-        pdf.rect(center, y_mid-52, col, 49, stroke=False, fill=True)
-        pdf.setFont("Helvetica", 28)
-        pdf.setFillColor(INK)
-        pdf.drawString(center+19, y_mid-34, label)
-        pdf.drawRightString(center+col-19, y_mid-34, f"AP {value(r.pr_auc)}   ROC {value(r.roc_auc)}")
-        y_mid -= 58
-    y_mid -= 37
-    y_mid = image_at(pdf, figure_dir / "03_coverage.png", center, y_mid, col, 449)-20
-    y_mid = paragraph(center, y_mid, f"At 70% coverage, pass rate improved by {s['coverage_min']} to {s['coverage_max']} points over each setting's base rate. Ghidra's compilable-only ROC-AUC was {s['ghidra_sem_auc']}.")
-
-    y_right = section(right, top, "Can we pick the tool?")
-    y_right = paragraph(right, y_right, "The router switched to RetDec when its calibrated pass probability exceeded Ghidra's by a margin learned in training folds.")
-    y_right = image_at(pdf, figure_dir / "05_routing.png", right, y_right, col, 422)-24
-    y_right = paragraph(right, y_right, f"The fixed tool passed {s['fixed_rate']}. The router passed {s['router_rate']}. An oracle had {s['oracle_gap']} additional percentage points available. RetDec ran on development functions only, so these are within-development estimates.")
-    if sensitivity := s["review"].get("return_sensitivity"):
-        strict, relaxed = (sensitivity[key]["paired"] for key in ("strict", "relaxed"))
-        y_right = paragraph(right, y_right,
-                            "The strict protocol penalizes RetDec for inferring return values for void targets. "
-                            f"We refit on the {strict['n']:,} pairs with a stable label under both rules "
-                            f"({s['router_n']-strict['n']} fewer than above). Ignoring those returns raised RetDec from "
-                            f"{strict['retdec']:.1%} to {relaxed['retdec']:.1%} and the routing gain from "
-                            f"{100*strict['gain']:+.2f} to {100*relaxed['gain']:+.2f} points.")
-    band_top = min(y, y_mid, y_right) - 45
-    band_base = 205
-    if band_top-band_base < 270:
-        raise ValueError(f"poster columns overflow: {y:.1f}, {y_mid:.1f}, {y_right:.1f}")
-    pdf.setFillColor(colors.HexColor("#E1EEEF"))
-    pdf.roundRect(start, band_base, body_w, band_top-band_base, 18, fill=True, stroke=False)
-    findings = [
-        ("Where the signal came from", f"Permuting {s['best_block']} produced the largest loss in average precision. Refitting without that block changed ROC-AUC by {s['best_ablation']}."),
-        ("How well it transferred", f"Training on -O0 and testing on -O3 gave ROC-AUC {s['transfer_level_auc']}. Training on Ghidra and testing on RetDec gave {s['transfer_tool_auc']}."),
-        ("What a probability adds", f"Calibration changed Brier score from {s['brier_before']} to {s['brier_after']}. Reading reliability with coverage reveals the cost of accepting more outputs."),
-    ]
-    for x, (name, detail) in zip((left, center, right), findings):
-        under = text_at(pdf, escape(name), x+37, band_top-45, col-65, 37, 45, "Helvetica-Bold")-15
-        under = text_at(pdf, escape(detail), x+37, under, col-65, 33, 42, "Helvetica")
-        if under < band_base+32:
-            raise ValueError("poster finding overflow")
-    pdf.setFillColor(INK)
-    pdf.rect(0, 0, w, 142, fill=True, stroke=False)
-    text_at(pdf, "ExeBench v1.01   •   Ghidra 12.2   •   RetDec 5.0   •   github.com/Lucktaken/decompiler",
-            start, 99, body_w, 30, 39, "Helvetica", colors.white)
-    pdf.showPage()
-    pdf.save()
+    render_poster(data, output, TITLE, AUTHORS)
 
 
 def main():
