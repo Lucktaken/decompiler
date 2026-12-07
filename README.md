@@ -4,7 +4,7 @@ SI 670 Applied Machine Learning, Fall 2026. Team MAN: Yifei Xu, Chenxi Jiang, an
 
 We predict whether C recovered by Ghidra or RetDec works as a drop-in replacement under the known original ExeBench interface. The recovered function must compile through the adapter and pass all ten tests. We use the binary, recovered C, and build metadata to score outputs before validation.
 
-- [Final report](output/pdf/SI670F26_Final_Report_MAN.pdf) and [48 × 36 inch poster](output/pdf/SI670F26_Poster_MAN.pdf)
+- [Final report](output/pdf/SI670F26_Final_Report_MAN.pdf) and [48 × 36 inch poster](output/pdf/SI670F26_Poster_MAN.pdf) ([editable PowerPoint](output/pdf/SI670F26_Poster_MAN.pptx))
 - [Measured results](evidence/README.md), [run manifest](runs/manifest.json), and [poster pitch](evidence/POSTER_PITCH.md)
 - [Milestones and acceptance criteria](TODO.md), [proposal](SI670F26_project_proposal_MAN.pdf), and [feasibility pilot](feasibility/RESULTS.md)
 

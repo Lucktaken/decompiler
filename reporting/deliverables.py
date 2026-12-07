@@ -446,7 +446,10 @@ def report(data, figure_dir, output):
 
 
 def poster(data, figure_dir, output):
-    render_poster(data, output, TITLE, AUTHORS)
+    permutation = pd.read_csv(figure_dir.parent / "permutation.csv")
+    pitch = Path("evidence/POSTER_PITCH.md")
+    notes = pitch.read_text(encoding="utf-8").split("\n", 1)[-1].strip() if pitch.is_file() else None
+    render_poster(data, permutation, output, TITLE, AUTHORS, output.with_suffix(".pptx"), notes)
 
 
 def main():
