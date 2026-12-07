@@ -27,3 +27,4 @@ feasibility/data/test_real.tar.gz
 /output/pdf/*
 !/output/pdf/SI670F26_Final_Report_MAN.pdf
 !/output/pdf/SI670F26_Poster_MAN.pdf
+!/output/pdf/SI670F26_Poster_MAN.pptx
