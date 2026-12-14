@@ -1,8 +1,8 @@
-# Feasibility checks — results
+# Feasibility pilot results
 
-All numbers below were produced by the scripts in this folder on 2026-10-31
-(WSL2 Ubuntu 22.04, gcc 11.4, 18 CPU cores, no GPU; Ghidra 12.2 headless with
-Temurin JDK 25.0.5; RetDec v5.0; scikit-learn 1.9.1). Reproduce with:
+We ran the pilot on 2026-10-31 in WSL2 with Ubuntu 22.04, GCC 11.4, 18 CPU
+cores, and no GPU. We used Ghidra 12.2 headless with Temurin JDK 25.0.5,
+RetDec 5.0, and scikit-learn 1.9.1. Run the same checks from the repository root.
 
 ```
 python feasibility/check_exebench.py      # -> results.json
@@ -12,7 +12,7 @@ python feasibility/check_label_loop.py    # -> label_loop.json
 python feasibility/check_build_risks.py   # -> build_risks.json
 ```
 
-## Check 1 — dataset (ExeBench v1.01, `test_real`)
+## ExeBench v1.01 development data (`test_real`)
 
 `results.json` → `dataset_check`
 
@@ -27,13 +27,12 @@ python feasibility/check_build_risks.py   # -> build_risks.json
 
 Each record exposes `func_def`, `real_deps`, `signature`, `real_io_pairs`,
 `real_iospec`, `asm` (prebuilt assembly text per optimization level) and
-`real_exe_wrapper`. Correction (2026-12-03): an earlier version of this file
-said the wrapper was empty for the first record; that read a key that does not
-exist. `real_exe_wrapper` is present for all 2,134 records, but it is C++ that
-needs `clib/synthesizer.h`, nlohmann/json and an absolute `/tmp/...c` include,
-so the harness still has to be generated from the typed I/O pairs.
+`real_exe_wrapper`. On 2026-12-03 we corrected the wrapper count after
+checking the actual field name. All 2,134 records provide a C++ wrapper that
+requires `clib/synthesizer.h`, nlohmann/json, and an absolute `/tmp/...c`
+include. Our harness uses the typed I/O pairs to build its own driver.
 
-## Check 2 — compilation of the label pipeline
+## Compiling the original functions
 
 `results.json` → `compile_check`
 
@@ -42,18 +41,18 @@ so the harness still has to be generated from the typed I/O pairs.
   `memCheckReservedLock` needs `sqlite3ext.h`. Installing `libncurses-dev` and
   `libsqlite3-dev` removes both; exclusions are otherwise reported.
 
-## Check 3 — Ghidra headless decompilation
+## Ghidra headless decompilation
 
 `ghidra.json`, outputs in `decompiled/`
 
-- 6 sampled functions → 5 compiled to `-O0` shared objects (index 2 is the
-  `ncurses.h` failure above) → all 5 decompiled successfully.
-- Each export contains 6 functions (the target plus GCC runtime/PLT stubs),
-  1,014–1,289 bytes; runtime ≈ 15 s per binary.
-- `ExportDecomp.java` is the post-script; `decompiled/f*_ghidra.log` keeps the
-  headless log for each run.
+- We compiled five of the six sampled functions to `-O0` shared objects. The
+  remaining function needed `ncurses.h`. Ghidra decompiled all five binaries that built.
+- Each export contains the target and five GCC runtime or PLT stubs. Files
+  ran from 1,014 to 1,289 bytes, and each binary took about 15 seconds.
+- `ExportDecomp.java` writes the functions. The headless logs are in
+  `decompiled/f*_ghidra.log`.
 
-## Check 4 — label loop closes end to end
+## Round-trip test on one function
 
 `label_loop.json` — function `num2str` (record 0, source
 `chris-se/dietlibc-packaging/libugly/asctime_r.c`)
@@ -72,14 +71,11 @@ so the harness still has to be generated from the typed I/O pairs.
 | `("vejghmlev", 62)` | `62jghmlev` | ✓ | ✓ | ✓ |
 | `("ofhhhubowiivwgrlspjtqbxyofo", 28)` | `28hhhubowiivwgrlspjtqbxyofo` | ✓ | ✓ | ✓ |
 
-So `y = 1` (compiles and all I/O cases pass) is computable for a decompiled
-function without manual work, for both decompilers — the label construction of
-the proposal is verified, not assumed, and the two-decompiler unit
-(function, level, compiler, decompiler) exists in practice. A *negative* label
-(a decompilation that fails) is not demonstrated yet; that needs the loop run
-over enough functions to hit a failure.
+Both tools passed all three tests with the hand-written driver. The pilot
+established that this driver could generate a passing label automatically
+for one function. The full dataset was needed to measure failures.
 
-## Check 5 — RetDec v5.0
+## RetDec 5.0 decompilation
 
 `retdec.json`, outputs in `decompiled_retdec/`
 
@@ -93,7 +89,7 @@ over enough functions to hit a failure.
   prototypes, whereas Ghidra emits per-function bodies wrapped in `/*FUNC`
   markers. Both shapes are handled by the label loop.
 
-## Check 6 — build and interface risks (added 2026-12-03)
+## Build and interface checks (2026-12-03)
 
 `check_build_risks.py` → `build_risks.json`
 
@@ -135,12 +131,8 @@ Ghidra JVMs can run at once.
 | `decompiled_retdec/*.c`, `decompiled_retdec/*.log` | raw RetDec output and logs |
 | `data/test_real.tar.gz`, `data/samples/*.c` | cached dataset and the 6 sampled sources |
 
-## Still not verified
+## What this pilot covered
 
-- The loop is closed for one function at `-O0` only; `O3`/`Os`, stripped
-  variants and a larger sample (including negative labels) have not been run.
-- The label-loop driver in `check_label_loop.py` is hand-written for
-  `num2str` (including RetDec's signature); the general harness is M1 in
-  `TODO.md`.
-- Feature extraction (the ~55 pre-validation features) is specified but not
-  implemented; no model has been trained, so no accuracy number exists yet.
+The pilot used a driver written for `num2str` at `-O0`. It preceded the
+general harness, stripped and optimized runs, and model training. The
+[full experiment results](../evidence/README.md) cover those later stages.
