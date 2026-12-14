@@ -1,10 +1,10 @@
 name: CI
 
 # Checks code logic only. It never rebuilds the report or poster.
+# Pull request checks already test the merged result, so merging does not rerun them.
+# Use "Run workflow" by hand after a direct push to main.
 on:
   pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
