@@ -75,3 +75,24 @@ def test_evaluation_ranks_raw_scores_and_calibrates_probability_metrics(monkeypa
     assert result["roc_auc"] == result["pr_auc"] == 1.
     assert result["brier"] == pytest.approx(.26)
     assert result["ece"] == pytest.approx(.1)
+
+
+def test_permutation_keeps_grouped_features_within_each_stratum():
+    x = np.column_stack([np.arange(8), np.arange(8)*10, np.arange(8)+100])
+    seen = []
+
+    def predict(values):
+        seen.append(values)
+        return values[:, 0], np.zeros(len(values)), np.zeros(len(values))
+
+    strata = [np.arange(4), np.arange(4, 8)]
+    fit = SimpleNamespace(prediction=predict)
+    scores = list(experiment.permuted_scores(fit, x, {"pair": [0, 1]}, fold=1, strata=strata))
+    assert [repeat for name, repeat, _ in scores if name == "pair"] == list(range(10))
+    assert any(not np.array_equal(values, x) for values in seen)
+    for (_, _, raw), values in zip(scores, seen):
+        np.testing.assert_array_equal(raw, values[:, 0])
+        np.testing.assert_array_equal(values[:, 1], 10*values[:, 0])
+        np.testing.assert_array_equal(values[:, 2], x[:, 2])
+        for rows in strata:
+            np.testing.assert_array_equal(np.sort(values[rows, 0]), x[rows, 0])

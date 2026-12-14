@@ -142,27 +142,35 @@ def within_tool(predictions, nbootstrap):
     )
 
 
+def permuted_scores(fit, x, groups, fold, strata=None):
+    """Shuffle each group's features together, optionally within each setting."""
+    rows_by_stratum = [np.arange(len(x))] if strata is None else strata
+    for group, columns in groups.items():
+        for repeat in range(10):
+            rng = np.random.default_rng(SEED + 100*fold + repeat)
+            shuffled = x.copy()
+            for rows in rows_by_stratum:
+                shuffled[np.ix_(rows, columns)] = x[np.ix_(rng.permutation(rows), columns)]
+            yield group, repeat, fit.prediction(shuffled)[0]
+
+
 def explain(full, all_labeled, features, winner, fitted, workers):
     columns = list(features)
     blocks = {block: [name for name, spec in features.items() if spec["block"] == block]
               for block in ("asm", "cfg", "c", "halstead", "ratio", "meta")}
     clean = full[full.split == "test_real"]
+    folds = [task for task in splits(clean, False) if task[0] == "function"]
+    block_columns = {block: [columns.index(name) for name in names] for block, names in blocks.items()}
     rows = []
-    for _, fold, _, held in (x for x in splits(clean, False) if x[0] == "function"):
+    for _, fold, _, held in folds:
         fit = fitted[fold]
         x, y = held[columns].to_numpy(dtype=float), held.raw_y.to_numpy(dtype=int)
         base = fit.prediction(x)[0]
         auc, ap = roc_auc_score(y, base), average_precision_score(y, base)
-        for block, names in blocks.items():
-            selection = [columns.index(name) for name in names]
-            for repeat in range(10):
-                rng = np.random.default_rng(SEED + 100*fold + repeat)
-                permuted = x.copy()
-                permuted[:, selection] = x[rng.permutation(len(x))][:, selection]
-                score = fit.prediction(permuted)[0]
-                rows.append({"block": block, "fold": fold, "repeat": repeat, "n": len(y),
-                             "roc_auc_loss": auc-roc_auc_score(y, score),
-                             "pr_auc_loss": ap-average_precision_score(y, score)})
+        for block, repeat, score in permuted_scores(fit, x, block_columns, fold):
+            rows.append({"block": block, "fold": fold, "repeat": repeat, "n": len(y),
+                         "roc_auc_loss": auc-roc_auc_score(y, score),
+                         "pr_auc_loss": ap-average_precision_score(y, score)})
     importance = pd.DataFrame(rows)
 
     dependent = {"asm": {"ratio_branch_instruction"}, "cfg": {"ratio_indirect_call", "ratio_cyclomatic_instruction"},
@@ -173,7 +181,7 @@ def explain(full, all_labeled, features, winner, fitted, workers):
     # Use the full model's outer-training-selected settings in its matched
     # ablation. Refit preprocessing, coefficients/trees, and calibration.
     tasks = [(name, winner, "raw", "function", fold, train, held, cols, None, None, fitted[fold].params)
-             for name, cols in ablated.items() for split, fold, train, held in splits(clean, False) if split == "function"]
+             for name, cols in ablated.items() for _, fold, train, held in folds]
     results = jobs(tasks, lambda t: (t[0], evaluate(*t[1:])[0]), workers, "feature ablations")
     ablation = [point(pd.concat([p for key, p in results if key == name]), name) for name in ablated]
 
