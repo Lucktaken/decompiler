@@ -64,8 +64,8 @@ def pages(s):
             "Suppose a function adds two unsigned 16-bit values and returns an unsigned 16-bit sum. If the decompiler infers 32-bit int for both arguments and the result, the code looks plausible, compiles, and agrees on small inputs. Yet 65,535 + 1 yields 65,536 instead of 0. We devised this example. Dramko et al. document similar type and expression errors in real programs [18]. Such errors are easy to miss by eye, which motivates both our execution tests and a score to flag risky outputs.",
             (SUB, "2.3 Why people decompile, and how decompilers are misused"),
             "Decompilation has many legitimate uses. Security analysts decompile malware to understand and detect it. Auditors check third-party or closed-source binaries for vulnerabilities before deployment. Engineers maintain systems whose source is lost, and developers study formats and protocols to make programs work together. Observational studies found that reverse engineers scan many functions before examining a few closely [8, 9]. A ranking could help them choose.",
-            "The same capability is easily misused, which places decompilation in a legally and ethically contested area. Attackers can use decompilers to bypass license checks or copy protection, copy proprietary algorithms, build cheats for online games, or find vulnerabilities to exploit rather than fix. Some take apart popular mobile apps, insert advertising or malicious code, and republish them. Zhou et al. built a detector for such repackaged apps in third-party Android marketplaces [10]. Legal exceptions for reverse engineering are narrow. Under specified conditions, 17 U.S.C. §1201(f) allows circumvention “for the sole purpose of identifying and analyzing those elements of the program that are necessary to achieve interoperability” of an independently created program with others [11]. The EU Software Directive allows decompilation without permission only when indispensable for interoperability and bars using the results to build a substantially similar program [12]. Samuelson and Scotchmer discuss how courts and statutes balance these interests [13]. Vendors also use obfuscation and tamper-proofing to make recovered code harder to use [14].",
-            "We kept these risks in mind when scoping the study. We studied only open-source functions that ExeBench distributes with license information [15, 16] and decompiled no proprietary program. Both tools received each function's entry address, and our model only ranks outputs a decompiler has already produced, so it bypasses no protection. We expect analysts and maintainers who review large volumes of recovered code to benefit most. A better triage score would also save attackers time, however, so the score is dual-use, like the decompilers it serves.",
+            "The same capability is easily misused, which places decompilation in a legally and ethically contested area. Attackers use decompilers to bypass license checks, copy proprietary algorithms, build game cheats, or find vulnerabilities to exploit. Others repackage popular mobile apps with advertising or malicious code, and Zhou et al. built a detector for such apps [10]. Legal exceptions are narrow. In the United States, 17 U.S.C. §1201(f) permits circumvention only to identify and analyze the program elements needed for interoperability [11], and the EU Software Directive allows decompilation without permission only when it is indispensable for interoperability [12]. Samuelson and Scotchmer discuss how courts balance these interests [13], and vendors respond with obfuscation and tamper-proofing [14].",
+            "We used only open-source functions that ExeBench distributes with license information [15, 16] and decompiled no proprietary program. The model only ranks outputs a decompiler has already produced, so it bypasses no protection. Analysts and maintainers should benefit most, but a better triage score would also save attackers time, so the score is dual-use, like the decompilers it serves.",
         ]),
         ("Related work", [
             "Researchers have long sought to recover readable C while preserving behavior. Many tools follow Cifuentes and Gough's design, with a machine-specific front end, machine-independent analysis, and a C back end [3]. Schwartz et al. structured control flow to preserve semantics and tested whether Phoenix's recompiled output still passed tests [4]. Yakdan et al. improved readability by eliminating goto statements [5]. We ask how much a reviewer can trust each output from an existing tool.",
@@ -78,7 +78,7 @@ def pages(s):
             "We compiled each function, decompiled the binary, and recompiled and tested the recovered C. The model predicts the outcome before testing (Figure 1).",
             (FIGURE, "pipeline"),
             (SUB, "4.1 Data"),
-            f"ExeBench v1.01 supplies open-source functions and their build dependencies on GitHub [15, 16]. We used test_real for development and valid_real for final evaluation. We identified repositories by file path and duplicates by hashing normalized bodies, then removed {s['overlap']:,} final records sharing a repository or hash with development. Table A1 gives record and supported interface counts by split.",
+            f"ExeBench v1.01 supplies open-source functions and their build dependencies on GitHub [15, 16]. We used test_real for development and valid_real for final evaluation. We identified repositories by file path and duplicates by hashing normalized bodies, then removed {s['overlap']:,} final records sharing a repository or hash with development. Of the {s['valid_records']-s['overlap']:,} final functions left, {s['final_functions']:,} passed the interface and reference checks. They gave {s['final_n']:,} labeled Ghidra rows across the four build settings, {s['final_pass']:,} of them passes. Table A1 gives record and supported interface counts by split. Table A2 counts final rows before the overlap removal ({s['final_labeled_all']:,} labeled).",
             "We built position-independent shared objects with GCC on x86-64 Linux, preserving dependencies and disabling the stack protector. Removing static and inline kept the target in the binary. We recorded its address and size, stripped a copy, then verified identical .text bytes and the target's absence from both stripped symbol tables. Both tools received the same entry address. The twins shared assembly features, but we extracted C features separately because stripping can change the recovered code.",
             (SUB, "4.2 Labels"),
             "The harness reads the signature, typed inputs and outputs, and shapes of all ten cases. It supports fixed-width integers, booleans, 32- and 64-bit floats, strings, and fixed-size arrays. For scalar pointers it passes the address of a typed value, preserves array lengths, and allocates writable space for each string and terminator. We excluded functions that use globals or unsupported types such as structs. Each case runs in its own process.",
@@ -87,7 +87,8 @@ def pages(s):
             f"We planned {s['matrix']:,} tool and build combinations and verified {s['twins']:,} binary pairs. Section 5.1 covers the {s['reference_bad']:,} reference exclusions.",
             (SUB, "4.3 Features and models"),
             f"We extracted {s['feature_count']} predictors before testing. GNU objdump supplied the disassembly for control-flow graph size and shape and counts of jumps, calls, arithmetic operations, and memory moves. A tree-sitter parse [24] let us count C tokens, casts, dereferences, warnings, and placeholders. We also measured operator and operand variety and frequency (Halstead measures), relative frequencies within functions, and build settings.",
-            "We compared four supervised models in scikit-learn [25]. L2 logistic regression gave us an interpretable linear baseline for judging the value of interactions. An RBF support vector classifier fits smooth nonlinear boundaries. Random forests average trees and capture interactions such as frequent casts at -O3. Histogram gradient boosting fits successive trees to correct errors and often works well on tabular data. We imputed training medians to limit the influence of skewed counts. We standardized only for logistic regression and the SVM because scale affects the penalty and kernel, respectively. Tree thresholds need no rescaling. We used equal class weights and tuned each model in three inner folds.",
+            "We compared four supervised models in scikit-learn [25]. L2 logistic regression gave us an interpretable linear baseline for judging the value of interactions. An RBF support vector classifier fits smooth nonlinear boundaries. Random forests average trees and capture interactions such as frequent casts at -O3. Histogram gradient boosting fits successive trees to correct errors and often works well on tabular data. We imputed training medians to limit the influence of skewed counts. We standardized only for logistic regression and the SVM because scale affects the penalty and kernel, respectively. Tree thresholds need no rescaling.",
+            f"We used equal class weights. Within each training fold, a grid search over three inner folds kept the setting with the highest average precision. The grids were small. Logistic regression tried C of 0.1, 1, or 10. The SVM tried C of 0.3, 3, or 15 with gamma set to scale or 0.012. The forest tried a maximum depth of 8 or unlimited with 96 or 192 trees and at least three samples per leaf. Gradient boosting ran 140 iterations and tried a maximum depth of 3 or 7 with a learning rate of 0.05 or 0.12. {selected_text(s)}",
             "We assigned rows to five shared development folds by body hash, keeping each function's variants together across tools, optimization levels, and symbol settings. We also held out whole repositories with at least five records and removed duplicate bodies from training. We report pooled results and the mean across repositories with both outcomes. A separate fit on compilable outputs isolates execution failures. We chose the model by development average precision, refit on development, and scored the clean final set once. The majority baseline ties all outputs. Three logistic baselines use optimization level, instruction count, or tool alone. All model and policy intervals use 1,000 repository bootstrap resamples. Paired comparisons share the same draws.",
             "ROC-AUC measures how often a random pass outranks a random failure, counting ties as half. Average precision (AP) measures how closely passes cluster at the top. Both use raw scores. We calibrated inner-fold predictions with isotonic regression, a non-decreasing step function, or a sigmoid when scores or class counts were sparse. Calibrated probabilities determine the cutoff, Brier score (mean squared probability error), and expected calibration error (ECE). ECE compares mean probabilities with pass rates in ten bins weighted by size.",
             "We evaluated the top 50%, 70%, and 90% by calibrated pass probability within each setting, measuring gains in percentage points (pp). The router fits one model per tool on aligned function folds and switches to RetDec when its predicted advantage exceeds a margin learned in training. We compared it with each fixed tool, the training winner, and an oracle that picks a passing output whenever possible, bounding the gain.",
@@ -108,6 +109,45 @@ def pages(s):
             "Getting Ghidra to run at scale took some tuning of batch sizes and Java worker limits. One probe processed all 72 binaries successfully in 136 seconds, with peak resident memory of about 1.37 GiB for a single process. We capped the number of workers for the full run. Repeating the labeling gave the same result for nearly all sampled outputs. Next time we would profile a full batch sooner and record peak memory across workers so another team could size the run for its own machine.",
         ]),
     ]
+
+
+def selected_text(s):
+    """The winning family's hyperparameters on the final refit, in words."""
+    p = {key.split("__")[-1]: value for key, value in s.get("selected_params", {}).items()}
+    if not p:
+        return ""
+    if s.get("model_key") == "forest":
+        depth = "unlimited depth" if p.get("max_depth") is None else f"a maximum depth of {p['max_depth']}"
+        chosen = f"{depth} and {p['n_estimators']} trees"
+    elif s.get("model_key") == "hist":
+        chosen = f"a maximum depth of {p['max_depth']} and a learning rate of {p['learning_rate']}"
+    elif s.get("model_key") == "svm":
+        chosen = f"C of {p['C']} and gamma set to {p['gamma']}"
+    else:
+        chosen = f"C of {p['C']}"
+    return f"Refit on all development data, the {s['model_lower']} chose {chosen}."
+
+
+def family_text(s):
+    """Direct comparison of the four supervised families for Section 5.3."""
+    scores = s["family_scores"]
+    names = [NAMES[row["name"]] for row in scores]
+    def inline(name):
+        first = name.split()[0]
+        return f"the {name}" if first.isupper() and not any(ch.isdigit() for ch in first) else (
+            name if any(ch.isdigit() for ch in first) else name[0].lower() + name[1:])
+    rest = ", ".join(f"{inline(name)} ({row['dev_ap']})" for name, row in zip(names[1:-1], scores[1:-1]))
+    last = inline(names[-1])
+    text = (f"All four supervised families beat the single-feature baselines described below. "
+            f"{names[0]} reached the highest development AP ({scores[0]['dev_ap']}), followed by {rest}, "
+            f"and {last} ({scores[-1]['dev_ap']}).")
+    final = [row["final_auc"] for row in scores]
+    order = "The same order held" if final == sorted(final, reverse=True) else "The order changed"
+    text += (f" {order} on the clean final set, where ROC-AUC was "
+             + ", ".join(f"{row['final_auc']:.3f}" for row in scores[:-1]) + f", and {final[-1]:.3f}. "
+             f"The two tree ensembles were close ({final[0]:.3f} and {final[1]:.3f}). "
+             "The appendix model-comparison tables give intervals, F1, balanced accuracy, Brier score, and ECE.")
+    return text
 
 
 def limitations(s):
@@ -347,7 +387,7 @@ def analysis(s):
         interface = interface_notes(s)
         sections.append(("Interface rejections", [interface[0], *interface[3:]]))
         notes.append(("B.2 Argument-count rejections", interface[1:3]))
-    sections += [("Discrimination and failure examples", by_tool[:4] + case_notes(s)),
+    sections += [("Discrimination and failure examples", [family_text(s), *by_tool[:4], *case_notes(s)]),
                  ("Calibration and acceptance", acceptance[:2]), ("Tool choice and return sensitivity", routing)]
     notes += [("B.3 Instruction-group permutation", by_tool[4:]),
               ("B.4 Label sensitivity and symbol twins", acceptance[2:])]
