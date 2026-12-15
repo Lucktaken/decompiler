@@ -153,6 +153,13 @@ def load(run):
     cases = [next((row for row in cases if row["case"] == kind), None) for kind in ("false_positive", "false_negative")]
     readings = [f"{NAMES[name].lower()} {value(model_row('function', name).roc_auc)}"
                 for name in ("level", "size", "tool") if name in comparison.model.unique()]
+    families = [name for name in ("forest", "hist", "svm", "logistic") if name in comparison.model.unique()]
+    families.sort(key=lambda name: -model_row("function", name).pr_auc)
+    family_scores = [dict(name=name, dev_ap=value(model_row("function", name).pr_auc),
+                          final_auc=model_row("final", name).roc_auc) for name in families]
+    selections = result / "selections.json"
+    selected = next((row["parameters"] for row in read_json(selections) if row["target"] == "raw"
+                     and row["split"] == "final" and row["model"] == model), {}) if selections.exists() else {}
     clip = review.get("instruction_subgroups")
     subgroup_ap = {} if clip is None else clip.groupby("instruction_group").ap_loss.mean().to_dict()
     stats = dict(dev_records=manifest["records"]["test_real"], valid_records=manifest["records"]["valid_real"],
@@ -165,6 +172,9 @@ def load(run):
                  marshal=read_json(run / "acceptance.json")["marshal_unfiltered"] if (run / "acceptance.json").exists() else None,
                  dev_ap=value(dev.pr_auc), dev_auc=value(dev.roc_auc), dev_n=int(dev.n),
                  final_ap=value(final.pr_auc), final_n=int(final.n), overlap=manifest["clean_valid_exclude"],
+                 final_functions=int(final.functions), final_pass=int(final.positive),
+                 final_labeled_all=sum(c["labeled"] for c in audit["cells"] if c["split"] == "valid_real"),
+                 family_scores=family_scores, model_key=model, selected_params=selected,
                  matrix=manifest["matrix_rows"], twins=audit["evidence"]["verified_twins"],
                  reference_bad=audit["evidence"]["reference"].get("reference_mismatch", 0),
                  feature_count=read_json(run / "feature_audit.json")["columns"], headline_cells=len(audit["headline_cells"]),
@@ -510,7 +520,8 @@ def result_tables(pdf, data, page):
         name = ("Dev " if c["split"] == "test_real" else "Final ")+cell_label(c["tool"], c["level"], c["stripped"])
         bounds = " to ".join(pct(v, 0) for v in c["pass_wilson"])
         labels.append([name, c["attempted"], c["labeled"], c["pass"], f"{pct(c['pass_rate'])} ({bounds})", c["compile_fail"], c["semantic_fail"]])
-    top = table_at(pdf, "Table A2. Pass rates and causes of failure under the raw labeling rule", labels, top,
+    top = table_at(pdf, "Table A2. Pass rates and causes of failure under the raw labeling rule. Final rows are counted "
+                   "before removing records that overlap with development (Section 4.1).", labels, top,
                    [143, 36, 42, 34, 121, 53, BODY-429], 7.8)
     selected = [["Headline setting", "Accepted at 70%", "Base", "Pass rate", "Gain (pp)", "95% CI (pp)"]]
     for r in coverage.itertuples():
