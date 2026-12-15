@@ -1,4 +1,12 @@
-"""Draw the same 48 by 36 inch layout in PDF and editable PowerPoint."""
+"""Render the 48 by 36 inch poster as a PDF and as an editable PowerPoint file.
+
+The poster is written for visitors who may not know what a compiler is. It opens with an
+everyday analogy next to real code, then shows how we built the test bed, how well the model
+predicts success, and what a score is good for. Every number comes from the measured results
+passed in by reporting.deliverables.
+
+Both outputs are drawn from one list of shapes, so the PDF and the .pptx share a layout.
+"""
 
 import html
 import re
@@ -11,8 +19,6 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
-
-from models.fit import BASELINES
 
 W, H = 48*72, 36*72
 EDGE, GAP, PAD = 100, 36, 40
@@ -40,6 +46,7 @@ MODEL_LABELS = {"forest": "Random forest", "hist": "Gradient boosting", "svm": "
                 "logistic": "Logistic regression", "tool": "Baseline: decompiler name",
                 "size": "Baseline: function size", "level": "Baseline: optimization level",
                 "prior": "Baseline: always guess “pass”"}
+BASELINES = {"tool", "size", "level", "prior"}
 CLUES = {"asm": "Instruction mix", "c": "Shape of the decompiled C", "halstead": "Code complexity",
          "meta": "Build settings", "cfg": "Control flow and size", "ratio": "Ratios of the above"}
 
@@ -224,22 +231,22 @@ def draw_pptx(scene, output, title, authors, notes=None):
         builder.add_line_segments([(Pt(x), Pt(H-y)) for x, y in points[1:]], close=closed)
         return builder.convert_to_shape()
 
-    def frame(box, wrap=True):
+    def frame(box, x, top, w, h):
         tf = box.text_frame
-        tf.word_wrap = wrap
+        tf.word_wrap = True
         tf.auto_size = MSO_AUTO_SIZE.NONE
         tf.vertical_anchor = MSO_ANCHOR.TOP
         tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
         return tf
 
-    def add_run(paragraph, text, font, size, color, bold=False, italic=False):
+    def add_run(paragraph, text, font, size, color, bold=None, italic=None):
         family, font_bold, font_italic = font_parts(font)
         run = paragraph.add_run()
         run.text = text
         run.font.name = family
         run.font.size = Pt(size)
-        run.font.bold = bold or font_bold
-        run.font.italic = italic or font_italic
+        run.font.bold = font_bold if bold is None else (bold or font_bold)
+        run.font.italic = font_italic if italic is None else (italic or font_italic)
         run.font.color.rgb = rgb(color)
 
     for kind, a in scene.items:
@@ -267,8 +274,9 @@ def draw_pptx(scene, output, title, authors, notes=None):
             shape = plain(builder.convert_to_shape(), a["fill"], None, 0)
             shape.name = "QR code"
         elif kind == "text":
-            box = shapes.add_textbox(Pt(a["x"]), Pt(H-a["top"]), Pt(a["w"]+4), Pt(a["h"]+8))
-            tf = frame(box)
+            box = shapes.add_textbox(Pt(a["x"]), Pt(a["top"]), Pt(a["w"]+4), Pt(a["h"]+8))
+            box.top = Pt(H-a["top"])
+            tf = frame(box, a["x"], a["top"], a["w"], a["h"])
             for i, paragraph_runs in enumerate(runs(a["markup"])):
                 paragraph = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
                 paragraph.alignment = align[a["align"]]
@@ -287,7 +295,8 @@ def draw_pptx(scene, output, title, authors, notes=None):
         elif kind == "line":
             size = a["size"]
             box = shapes.add_textbox(Pt(a["x"]), Pt(H-a["baseline"]-size*.92), Pt(a["width"]+size), Pt(size*1.3))
-            tf = frame(box, wrap=False)
+            tf = frame(box, 0, 0, 0, 0)
+            tf.word_wrap = False
             paragraph = tf.paragraphs[0]
             paragraph.line_spacing = 1.0
             for text, font, color in a["segments"]:
@@ -321,19 +330,20 @@ def pill(scene, x, top, w, ok, label, h=58):
 def header(scene, s):
     top, height = H, 360
     scene.rect(0, H-height, W, height, fill=INK)
-    scene.label("SI 670 APPLIED MACHINE LEARNING, UNIVERSITY OF MICHIGAN, FALL 2026", EDGE, H-58, 26,
+    scene.label("SI 670 APPLIED MACHINE LEARNING  •  UNIVERSITY OF MICHIGAN  •  FALL 2026", EDGE, H-58, 26,
                 "Helvetica-Bold", LIGHT)
     y = scene.text("Predicting When Decompilers Fail", EDGE, H-80, 1900, 100, 108, "Helvetica-Bold", WHITE)
-    y = scene.text("Team MAN (Yifei Xu, Chenxi Jiang, and Wentao He)", EDGE, y-18, 1900, 34, 40,
+    y = scene.text("Yifei Xu, Chenxi Jiang, and Wentao He  •  Team MAN", EDGE, y-18, 1900, 34, 40,
                    color=WHITE)
-    scene.text("Can we spot decompiler failures before running the tests?", EDGE, y-14, 1900, 40, 46,
+    scene.text("Can we tell, before testing, which decompiled code to trust?", EDGE, y-14, 1900, 40, 46,
                "Helvetica-Bold", HERO)
 
     box_x, box_w, box_top, box_h = 2040, 1000, top-36, 288
     scene.rect(box_x, box_top-box_h, box_w, box_h, fill=NAVY, r=22)
     share = f"{round(100*float(s['ghidra_final_auc']))}%"
     number_w = scene.label(share, box_x+40, box_top-box_h/2-52, 150, "Helvetica-Bold", HERO)
-    words = "Chance the model ranks a pass above a failure on the final Ghidra test, counting ties as half."
+    words = ("Shown one decompiled function that passes its tests and one that fails, our model picks the passing "
+             "one this often, on functions it never saw.")
     text_x = box_x+40+number_w+40
     probe = Paragraph(words, style(30, 38, "Helvetica-Bold", WHITE))
     _, text_h = probe.wrap(box_x+box_w-40-text_x, 10000)
@@ -347,7 +357,7 @@ def header(scene, s):
     modules = [(qr_x+(r.x-x0)*scale, box_top-box_h+64+(r.y-y0)*scale, r.width*scale, r.height*scale)
                for r in widget.draw().contents if isinstance(r, Rect) and r.fillColor not in (None, colors.white)]
     scene.boxes(modules, INK)
-    scene.label("Code and report", qr_x+qr_size/2, box_top-box_h+16, 24, color=LIGHT, anchor="center")
+    scene.label("Scan for code and report", qr_x+qr_size/2, box_top-box_h+16, 24, color=LIGHT, anchor="center")
     return H-height
 
 
@@ -355,9 +365,9 @@ def explainer(scene, x, top, w, h):
     card(scene, x, top, w, h, name="Explainer")
     inner, left = w-2*PAD, x+PAD
     y = heading(scene, 1, "What are compilers and decompilers?", left, top-PAD, inner)
-    y = scene.text("A <b>compiler</b> turns source code into instructions a processor can run. A <b>decompiler</b> "
-                   "tries to turn those instructions back into source code. It often has to infer names and "
-                   "structure the compiled program no longer records.",
+    y = scene.text("A <b>compiler</b> translates code that people write into <b>machine code</b>, the numbers a "
+                   "processor runs. A <b>decompiler</b> tries to translate machine code back. Names, notes and "
+                   "structure are thrown away on the way there, so the decompiler has to guess them.",
                    left, y, inner, BODY, 38)-26
     columns = [("tag", 150), ("written", 500), ("compile", 120), ("machine", 420), ("decompile", 150),
                ("rebuilt", 500), ("test", 120), ("check", 380)]
@@ -378,7 +388,7 @@ def explainer(scene, x, top, w, h):
 
     def row(tag, height, cards, verdicts):
         nonlocal y
-        tx, _ = xs["tag"]
+        tx, tw = xs["tag"]
         tag_lines = tag.split("\n")
         for i, part in enumerate(tag_lines):
             scene.label(part, tx, y-height/2+16-i*34+(len(tag_lines)-1)*17, SMALL, "Helvetica-Bold", MUTED)
@@ -470,35 +480,41 @@ def motivation(scene, x, top, w, h):
     card(scene, x, top, w, h, name="Why decompilers")
     inner, left = w-2*PAD, x+PAD
     y = heading(scene, 2, "Why study decompilers?", left, top-PAD, inner)-6
-    uses = [("bug", "<b>Malware analysis.</b> Understand what a suspicious program does."),
-            ("search", "<b>Security audits.</b> Review software that ships without source code."),
-            ("file", "<b>Software maintenance.</b> Keep old programs running when their source is gone."),
-            ("game", "<b>Program comprehension.</b> Study how a favorite program works, within its license.")]
+    uses = [("bug", "<b>Malware analysis.</b> See what a suspicious program really does."),
+            ("search", "<b>Security audits.</b> Find flaws in programs shipped without source code."),
+            ("file", "<b>Lost source code.</b> Keep old software running after its source is gone."),
+            ("game", "<b>Curiosity.</b> Learn how software you love works, like the physics of a classic "
+                     "game, within the limits of its license.")]
     for kind, words in uses:
         bottom = scene.text(words, left+100, y, inner-100, 28, 35)
         icon(scene, kind, left+38, y-(y-bottom)/2)
         y = min(bottom, y-76)-40
-    y = scene.text("Recovered code can look plausible even when it returns the wrong result.",
-                   left, y-4, inner, 28, 35, color=TEAL)
+    y = scene.text("In every case, a decompilation that <b>looks right but behaves differently</b> quietly misleads "
+                   "the reader.", left, y-4, inner, 28, 35, color=TEAL)
     return y
 
 
 def test_bed(scene, x, top, w, h, s):
     card(scene, x, top, w, h, name="Test bed")
     inner, left = w-2*PAD, x+PAD
-    y = heading(scene, 3, "How we tested the output", left, top-PAD, inner)-4
+    y = heading(scene, 3, "How we built the test bed", left, top-PAD, inner)-4
+    review = s["review"]["reference_review"]["population"]
+    excluded = review["reference_mismatch"]["attempts"]
+    share = excluded/(excluded+review["eligible"]["attempts"])
     steps = [
         ("Collect", f"{s['dev_records']+s['valid_records']:,} real C functions from ExeBench [3], each with 10 "
                     "input/output tests."),
-        ("Compile", "Build with GCC at -O0 and -O3. Make a copy without symbols."),
-        ("Decompile", f"Use Ghidra for the main run and RetDec on a sample of {s['paired_requested']:,} development functions."),
-        ("Check", "Keep originals that pass all ten tests. Recovered C must compile through the original "
-                  "interface and match the ten expected outputs."),
-        ("Learn", f"Fit four model families using {s['feature_count']} features from the code and build settings."),
-        ("Score", f"Use {s['dev_n']:,} development outputs in grouped folds and {s['final_n']:,} Ghidra outputs "
-                  "in a separate final test."),
+        ("Compile", "GCC, plain (-O0) and optimized (-O3), each with and without symbol names."),
+        ("Decompile", f"Ghidra on every binary. RetDec on {s['paired_requested']:,} functions for a head-to-head."),
+        ("Check", f"The original must pass its own tests ({100*share:.0f}% did not and were set aside). Decompiled "
+                  "C passes only if it compiles and matches all 10."),
+        ("Learn", f"{s['feature_count']} clues read without running anything feed 4 classifier families. Whole "
+                  "functions are held out for testing."),
+        ("Score", f"{s['dev_n']:,} development outputs, plus {s['final_n']:,} final-test outputs from functions "
+                  "never used before."),
     ]
     rail = left+22
+    first = y
     nodes = []
     for name, words in steps:
         bottom = scene.text(f"<b>{name}.</b> {words}", left+64, y, inner-64, 28, 35)
@@ -514,8 +530,8 @@ def test_bed(scene, x, top, w, h, s):
 def prediction(scene, x, top, w, h, comparison, permutation):
     card(scene, x, top, w, h, name="Prediction")
     inner, left = w-2*PAD, x+PAD
-    y = heading(scene, 4, "How well the models rank outputs", left, top-PAD, inner)
-    y = scene.text("<b>Held-out development outputs from both tools</b>", left, y, inner, BODY)-14
+    y = heading(scene, 4, "Can we predict success?", left, top-PAD, inner)
+    y = scene.text("<b>How well each model ranks outputs</b>", left, y, inner, BODY)-14
     rows = comparison[(comparison.split == "function") & (comparison.target == "raw")]
     rows = rows.sort_values("roc_auc", ascending=False)
     label_w, row_h, bar_h = 420, 36, 24
@@ -535,10 +551,11 @@ def prediction(scene, x, top, w, h, comparison, permutation):
             scene.rect(x0, yy, width, bar_h, fill=BASE if base else TEAL, r=4)
         scene.label(f"{r.roc_auc:.2f}", x0+max(width, 0)+10, yy+3, 24, "Helvetica" if base else "Helvetica-Bold")
     y = bottom-42
-    y = scene.text("ROC-AUC measures how often a pass ranks above a failure. A random ranking scores 0.5.", left, y, inner, 24, 30,
+    y = scene.text("ROC-AUC: chance a pass is ranked above a fail. 0.5 is a coin flip.", left, y, inner, 24, 30,
                    color=MUTED)-24
-    y = scene.text("<b>What the model relied on</b> (drop in average precision when shuffled)", left, y, inner, BODY)-12
+    y = scene.text("<b>Which clues matter most</b> (loss when one family is shuffled)", left, y, inner, BODY)-12
     loss = permutation.groupby("block").pr_auc_loss.mean().sort_values(ascending=False).head(4)
+    x0, x1 = left+label_w, left+inner-90
     top_loss = loss.max()
     for i, (block, value) in enumerate(loss.items()):
         yy = y-i*row_h-(row_h+bar_h)/2
@@ -552,7 +569,7 @@ def prediction(scene, x, top, w, h, comparison, permutation):
 def triage(scene, x, top, w, h, coverage, router):
     card(scene, x, top, w, h, name="What a score buys")
     inner, left = w-2*PAD, x+PAD
-    y = heading(scene, 5, "How to use the score", left, top-PAD, inner)
+    y = heading(scene, 5, "What does a score buy you?", left, top-PAD, inner)
     left_w, gap = 610, 60
     right = left+left_w+gap
     right_w = left+inner-right
@@ -609,55 +626,56 @@ def triage(scene, x, top, w, h, coverage, router):
     y = base_y-74
     n = router["n"]
     failures = n-round(router["ghidra"]*n)
-    y = scene.text(f"Both charts show pass rates. The right axis starts at 66%. On {n:,} development pairs, "
-                   f"RetDec passed {router['r_only']} of the {failures} pairs where Ghidra failed.", left, y, inner, 22, 28,
+    y = scene.text(f"Pass rate, %. Right: {n:,} development function settings; note the zoomed axis. RetDec rescues "
+                   f"only {router['r_only']} of the {failures} functions Ghidra fails.", left, y, inner, 22, 28,
                    color=MUTED)
     return y
 
 
-def closing(scene, x, top, w, h, s, coverage, router):
+def closing(scene, x, top, w, h, s, coverage, router, comparison, signature_share):
     card(scene, x, top, w, h, fill=INK, stroke=None, name="Conclusions")
     inner, left = w-2*PAD-20, x+PAD+10
     y = scene.text("Conclusions", left, top-PAD, inner, 44, 50, "Helvetica-Bold", WHITE)-16
     ghidra = coverage[coverage.tool == "ghidra"]
     rest = (ghidra.base_rate*ghidra.n-ghidra.pass_rate*ghidra.accepted)/(ghidra.n-ghidra.accepted)
+    raw = comparison[(comparison.split == "function") & (comparison.target == "raw")]
+    best_baseline = raw[raw.model.isin(BASELINES)].roc_auc.max()
     points = [
-        f"<b>Final Ghidra test.</b> The random forest reached ROC-AUC {s['ghidra_final_auc']}.",
-        f"<b>Ghidra validation.</b> Across development settings, the top 70% by score passed "
-        f"{100*ghidra.pass_rate.min():.0f}–{100*ghidra.pass_rate.max():.0f}% of the time. The rest passed "
+        f"<b>Decompiler success is predictable before testing.</b> From static clues alone, the random forest reached "
+        f"ROC-AUC {s['ghidra_final_auc']} on a clean final test of Ghidra outputs. No single-clue baseline passed "
+        f"{best_baseline:.2f}.",
+        f"<b>Scores focus human effort.</b> The 70% of Ghidra outputs the model trusts most pass "
+        f"{100*ghidra.pass_rate.min():.0f}–{100*ghidra.pass_rate.max():.0f}% of the time; the rest pass only "
         f"{100*rest.min():.0f}–{100*rest.max():.0f}%.",
-        f"<b>Switching tools.</b> The model gained {100*router['gain']:.1f} points over the fixed tool in development. "
-        f"Perfect choices could have gained {100*router['oracle_gap']:.1f} points on those pairs.",
+        f"<b>Switching decompilers adds little.</b> RetDec rarely succeeds where Ghidra fails, so choosing per "
+        f"function can add at most {100*router['oracle_gap']:.1f} points.",
     ]
     for point in points:
         y = scene.text(point, left, y, inner, 32, 40, color=WHITE, bullet=True)-16
     return y
 
 
-def challenges(scene, x, top, w, h, s):
+def challenges(scene, x, top, w, h, s, signature_share):
     card(scene, x, top, w, h, stroke=TEAL, name="Key challenges")
     inner, left = w-2*PAD, x+PAD
     y = scene.text("Key challenges", left, top-PAD, inner, 40, 46, "Helvetica-Bold")-14
-    review = s["review"]
-    points = []
-    if ref := review.get("reference_review"):
-        population = ref["population"]
-        excluded = population["reference_mismatch"]["attempts"]
-        share = excluded/(excluded+population["eligible"]["attempts"])
-        points.append(f"<b>Check the original.</b> The reference check excluded {share:.0%} of supported build attempts.")
-    if (rejections := review.get("adapter_rejections")) is not None and s["retdec_compile"]:
-        dev = rejections[rejections.split.eq("test_real") & rejections.tool.eq("retdec")]
-        mismatch = dev.adapter_reason.isin(["argument_count", "return_presence"]).sum()
-        points.append(f"<b>Match the calling interface.</b> Signature mismatches accounted for "
-                      f"{mismatch/s['retdec_compile']:.0%} of RetDec's compilation-stage failures.")
-    points.append(f"<b>Batch the work.</b> We planned {s['matrix']:,} rows and ran Ghidra in batches.")
+    review = s["review"]["reference_review"]["population"]
+    excluded = review["reference_mismatch"]["attempts"]
+    share = excluded/(excluded+review["eligible"]["attempts"])
+    points = [
+        f"<b>Originals that fail.</b> {100*share:.0f}% of original functions failed their own tests in our "
+        "harness, so we set them aside.",
+        f"<b>Interface, not logic.</b> {100*signature_share:.0f}% of RetDec's compile failures were mismatched "
+        "function signatures.",
+        f"<b>Scale.</b> {s['matrix']:,} jobs needed batched, memory-capped Ghidra runs.",
+    ]
     for point in points:
         y = scene.text(point, left, y, inner, 27, 34, bullet=True)-12
-    return y+12
+    return y
 
 
 def build(data, permutation):
-    s, comparison, coverage, router = data.summary, data.comparison, data.coverage, data.router
+    s, _, _, comparison, _, _, coverage, router = data
     scene = Scene()
     scene.rect(0, 0, W, H, fill=PAPER, name="Background")
     y = header(scene, s)-GAP
@@ -680,15 +698,19 @@ def build(data, permutation):
         floor[key] = y-row_b+PAD-10
     y -= row_b+GAP
 
+    rejections = s["review"]["adapter_rejections"]
+    dev = rejections[rejections.split.eq("test_real")]
+    signature = dev[dev.adapter_reason.isin(["argument_count", "return_presence"]) & dev.tool.eq("retdec")]
+    signature_share = len(signature)/s["retdec_compile"]
     row_c = y-170
     left_w = widths[0]+widths[1]+GAP
-    ends["conclusions"] = closing(scene, EDGE, y, left_w, row_c, s, coverage, router)
-    ends["challenges"] = challenges(scene, xs[2], y, widths[2], row_c, s)
+    ends["conclusions"] = closing(scene, EDGE, y, left_w, row_c, s, coverage, router, comparison, signature_share)
+    ends["challenges"] = challenges(scene, xs[2], y, widths[2], row_c, s, signature_share)
     floor["conclusions"] = floor["challenges"] = y-row_c+PAD-20
 
     scene.rect(0, 0, W, 130, fill=INK)
     scene.text("[1] Liu and Wang, ISSTA 2020.   [2] Dramko et al., USENIX Security 2024.   [3] Armengol-Esté et "
-               "al., ExeBench, MAPS 2022.   We used Ghidra 12.2, RetDec 5.0, and scikit-learn.   "
+               "al., ExeBench, MAPS 2022.   Ghidra 12.2  •  RetDec 5.0  •  scikit-learn  •  "
                "github.com/Lucktaken/decompiler", EDGE, 84, full, 24, 30, color=WHITE)
     overflow = {key: round(floor[key]-end) for key, end in ends.items() if end < floor[key]}
     if overflow:
