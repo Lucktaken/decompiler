@@ -5,15 +5,13 @@ import json
 import re
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score
 from threadpoolctl import threadpool_limits
 
 from features.extract import schema
 from label.harness import ADAPTER_REASONS
-from .experiment import evaluate, jobs, load, splits
-from .fit import SEED
+from .experiment import evaluate, jobs, load, permuted_scores, splits
 
 INSTRUCTION_GROUPS = {
     "Floating point and SIMD": ("float", "simd"),
@@ -84,17 +82,11 @@ def instruction_importance(run, out, workers):
         y = held.raw_y.to_numpy(dtype=int)
         reference = average_precision_score(y, fit.prediction(x)[0])
         cells = list(held.groupby(["tool", "level", "stripped"], sort=False).indices.values())
-        records = []
-        for name, indices in group_columns.items():
-            for repeat in range(10):
-                rng = np.random.default_rng(SEED + 100*fold + repeat)
-                permuted = x.copy()
-                for cell in cells:
-                    permuted[np.ix_(cell, indices)] = x[np.ix_(rng.permutation(cell), indices)]
-                ap = average_precision_score(y, fit.prediction(permuted)[0])
-                records.append({"instruction_group": name, "fold": fold, "repeat": repeat,
-                                "ap_loss": reference - ap})
-        return records
+        return [
+            {"instruction_group": name, "fold": fold, "repeat": repeat,
+             "ap_loss": reference-average_precision_score(y, score)}
+            for name, repeat, score in permuted_scores(fit, x, group_columns, fold, strata=cells)
+        ]
 
     folds = [row for row in splits(headline, False) if row[0] == "function"]
     with threadpool_limits(limits=1):

@@ -1,13 +1,11 @@
-# TODO — from proposal to final deliverable
+# Project checklist
 
-Baseline: `SI670F26_project_proposal_MAN.pdf` (one page, Team MAN).
-Everything below is sequenced so that each milestone produces an artifact the
-next one consumes. Checkboxes are the unit of progress; "done when" is the
-acceptance test, not a suggestion.
+This checklist follows the [Team MAN proposal](SI670F26_project_proposal_MAN.pdf).
+Each milestone lists the result it needs and how we check it.
 
-## Execution against `9d2bd87`
+## Full run on Voyager
 
-The full run on Voyager processed 19,068 planned rows from both ExeBench splits. The source-free tables, acceptance checks and exact run settings are in [evidence/](evidence/) and [runs/manifest.json](runs/manifest.json). The pilot facts in §0 below refer to the earlier feasibility environment.
+The experiment planned 19,068 tool and build combinations across the two ExeBench splits. See the [results and acceptance checks](evidence/) and [run settings](runs/manifest.json). The pilot below used an earlier WSL setup.
 
 | Check | Evidence from the full experiment |
 | --- | --- |
@@ -15,9 +13,9 @@ The full run on Voyager processed 19,068 planned rows from both ExeBench splits.
 | Binary twins | The original 50-function check verified both levels for 48 functions. Two supplemental builds with OpenGL and GMP headers verified both levels for the other two. This header check did not change the frozen modeling cohort. |
 | Reference harness | The unfiltered audit matched 188 of 200 original cases (94%). The 200/200 rerun across 197 reference-eligible variants checks repeatability after selection. Across both source splits, 1,433 of 7,984 supported function/level attempts (17.95%) failed the reference gate. See the [50-attempt audit](evidence/reference_review.json) and [review notes](evidence/reference_audit_notes.csv). |
 | Adapter and extraction | 73 paired functions had both raw outputs compile in at least one common setting. The seeded address audit recovered 100 of 100 samples per tool. |
-| Repeatability | 737 rows from 666 functions were independently recompiled and rerun. One Ghidra -O0 row varied on a test case and was excluded; no harness error was recorded. |
-| Features and final hygiene | 14,731 labeled rows, 69 predictors, no missing values or development-cell absolute correlations above 0.95. The clean final evaluation excludes 1,377 records that share a development repository or body hash. |
-| Prevalence gate | Six of eight development cells qualified. RetDec -O3 had 34 passes among 408 labeled rows in each symbol setting, below 10%. Both -O3 RetDec cells remain in the audit and paired policy evaluation. |
+| Repeatability | We recompiled and retested 737 rows from 666 functions. One Ghidra -O0 result changed on rerun, so we excluded it. We recorded zero harness errors. |
+| Features and final split | The 14,731 labeled rows have 69 predictors and no missing values. No feature had an absolute correlation above 0.95 within a development setting. We removed 1,377 final records that shared a development repository or body hash. |
+| Settings used for modeling | Six of eight met the 10%-90% pass-rate rule. Each RetDec -O3 setting had 34 passes among 408 rows. Both still appear in the audit and routing comparison. |
 | Nested validation | On Ghidra outputs, random forest reached grouped ROC-AUC 0.956, compilable-only ROC-AUC 0.938, and clean final ROC-AUC 0.916 on 2,192 rows. Pooled development ROC-AUC was 0.961 and AP was 0.967 on pre-calibration scores. The comparison includes size-only and tool-only baselines and can be refit with `make reproduce`. |
 | Interface exclusions | The arity and return-presence checks account for 1,882 of 3,542 compilation-stage failures. With the original function folds, pooled ROC-AUC was 0.963 after excluding return-presence rejections and 0.960 after excluding arity rejections. [Refits and intervals](evidence/interface_exclusions.csv) |
 | Acceptance and routing | Four of six headline cells met the 70% coverage lift target. In both RetDec headline cells, even accepting all successes could lift the pass rate by at most 5.4 points. The router improved by 1.72 points (95% interval 0.80 to 2.82) over training-selected fixed tools, closing 66.7% of the oracle gap. |
@@ -25,13 +23,13 @@ The full run on Voyager processed 19,068 planned rows from both ExeBench splits.
 | Voyager timing | Full builds and reference checks took 150 s, headless decompilation 1,453 s, validation 225 s, and the label rerun 10 s. A separate 72-binary Ghidra batch succeeded 72/72 in 136 s with peak single-process RSS about 1.37 GiB. |
 | Transfer | The -O0 to -O3 ROC-AUC was 0.858 versus 0.946 with matched -O3 training. Ghidra to RetDec ROC-AUC was 0.642 versus 0.931 with matched RetDec training. The optional 300-function -Os extension yielded 454 labeled rows. Training on -O0 gave -Os ROC-AUC 0.868, and training on -O3 gave 0.905. |
 
-The [report](output/pdf/SI670F26_Final_Report_MAN.pdf) uses single-spaced 12-point prose with the key evaluation figures alongside their results. The [48 × 36 inch poster](output/pdf/SI670F26_Poster_MAN.pdf) and [pitch](evidence/POSTER_PITCH.md) are ready for rehearsal and printing. The pipeline ran natively on Voyager. The Dockerfile pins the tool releases, and the image remains unbuilt.
+The [report](output/pdf/SI670F26_Final_Report_MAN.pdf) uses 12-point prose and places the main figures next to the results. See the [48 × 36 inch poster](output/pdf/SI670F26_Poster_MAN.pdf) and [pitch](evidence/POSTER_PITCH.md). The project verified the native Voyager run. The Docker image remains unbuilt.
 
 Human readability is future work. The blind packets and analysis script are available for that study. Physical printing, pitch rehearsal, Canvas submission, and the associated release tag remain open.
 
 ### Post-merge review issues
 
-Follow-ups from the review of #1 are tracked as GitHub issues with the [`post-merge`](https://github.com/Lucktaken/decompiler/issues?q=is%3Aissue+is%3Aopen+label%3Apost-merge) label. Details live in each issue; close it from the PR that fixes it (`Fixes #N`).
+The [post-merge issues](https://github.com/Lucktaken/decompiler/issues?q=is%3Aissue+label%3Apost-merge) contain the review notes and completion status. Link a fix with `Fixes #N` in its pull request.
 
 - [#2](https://github.com/Lucktaken/decompiler/issues/2) Report: define the target as drop-in replacement and analyse interface rejections
 - [#3](https://github.com/Lucktaken/decompiler/issues/3) Report: present the router gain as a development-only estimate
@@ -42,8 +40,7 @@ Follow-ups from the review of #1 are tracked as GitHub issues with the [`post-me
 
 ## Research questions
 
-The proposal states these in prose; the IDs below are used throughout this
-file and in the report.
+The IDs connect each research question to the milestone that answers it.
 
 | ID | Question | Answered in |
 | --- | --- | --- |
@@ -52,19 +49,19 @@ file and in the report.
 | RQ3 | Are the probabilities calibrated enough to accept the safest functions first? | M6.1-M6.2 |
 | RQ4 | Does a probability-based router beat the best fixed decompiler? | M6.3-M6.5 |
 
-Success targets (from the proposal): ROC-AUC >= 0.75 on function-grouped CV;
-at 70% coverage, a pass rate at least 10 points above the base rate of that
-cell; >= 40% of the oracle routing gap closed, reported next to the absolute
-gap.
+The proposal calls for ROC-AUC of at least 0.75 on function-grouped folds. At
+70% coverage, the pass rate should beat each setting's base rate by ten
+points. For routing, report both the size of the oracle gap and the share the
+router closes, with a target of at least 40%.
 
-## 0. Ground truth already measured
+## 0. Feasibility pilot
 
-Do not re-derive these; they come from `feasibility/*.json` and the scripts in
-that folder.
+These measurements come from the scripts and JSON snapshots in
+[`feasibility/`](feasibility/RESULTS.md).
 
 | Fact | Value | Source |
 | --- | --- | --- |
-| test_real functions | 2,134 (valid_real: 2,133, not downloaded yet) | `results.json` |
+| test_real functions | 2,134. The later full run also used 2,133 from valid_real. | `results.json` |
 | I/O pairs per function | exactly 10 (min = median = max) | measured |
 | functions with trivial I/O | 0 | `results.json` |
 | distinct repositories (owner/repo) | 1,146; 773 singletons | measured |
@@ -378,7 +375,7 @@ start while M1 is in progress.
       public.
 - [ ] M9.7 Tag `v1.0` and archive the exact PDF submitted to Canvas.
 
-## 2. Risks and kill criteria
+## 2. Checks to run before scaling up
 
 | Risk | Trigger | Response |
 | --- | --- | --- |
@@ -392,7 +389,7 @@ start while M1 is in progress.
 | Memory | Ghidra workers killed (OOM) on 7 GB | fewer workers, batch imports, or raise WSL memory |
 | Annotation bias | alpha < 0.6 | adjudication round, narrower rubric, exploratory framing |
 
-## 3. Definition of done (course)
+## 3. Course submission checklist
 
 - [x] Three supervised families compared on the same splits, with a table.
 - [x] At least one visualization in the report.
@@ -412,11 +409,11 @@ start while M1 is in progress.
 | Calibration, router, future readability study, figures | Wentao He | Yifei Xu |
 | Report and poster | all three | — |
 
-## 5. Ordered backlog (start here)
+## 5. Original build order
 
-1. M1.0 build script and M1.1 interface audit (one script, one table each).
-2. M1.2 + M1.4 harness and extraction on 200 cases, with the reference check.
-3. M2.1 + M2.2 on 200 functions: measure wall clock and memory per stage,
+1. Start with the build script and interface audit (M1.0 and M1.1).
+2. Check the harness and extraction on 200 cases (M1.2 and M1.4).
+3. Measure wall time and memory by stage on 200 functions (M2.1 and M2.2),
    including batched Ghidra imports.
 4. M3.1 + M3.2 base rate and failure split on that pilot.
 5. Only then download valid_real, scale M2, and run M4 on the full matrix.
@@ -424,9 +421,9 @@ start while M1 is in progress.
 In parallel with 1-4: M4.1/M4.2 extractors on the pilot binaries, and the M5
 training code against pilot labels.
 
-## 6. Pitfalls already paid for (do not rediscover)
+## 6. Toolchain notes from the pilot
 
-- WSL paths: `/mnt/c/...`, lowercase drive letter; `C:` produces "No such file".
+- In WSL, use a mounted path such as `/mnt/c/...` with a lowercase drive letter. A Windows `C:` path gives "No such file".
 - Passing a multi-line bash script from Windows Python to `wsl ... bash -c`
   mangles quotes; send it on stdin as bytes (`bash -s`, `input=script.encode()`)
   — text mode turns `\n` into `\r\n`.

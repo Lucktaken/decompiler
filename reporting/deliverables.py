@@ -5,6 +5,7 @@ import ast
 import json
 import math
 from pathlib import Path
+from typing import NamedTuple
 from xml.sax.saxutils import escape
 
 import numpy as np
@@ -21,7 +22,7 @@ from models.experiment import within_tool
 from models.metrics import all_metrics
 from .figures import BLOCK_NAMES, cell_label
 from .poster import render as render_poster
-from .report_content import NAMES, REFERENCES, analysis_pages, pages
+from .report_content import NAMES, POSTER_PITCH, REFERENCES, analysis_pages, pages
 
 TITLE = "Predicting When Decompilers Fail"
 AUTHORS = "Yifei Xu, Chenxi Jiang, and Wentao He"
@@ -33,6 +34,17 @@ PAPER = colors.HexColor("#F2F7FA")
 WIDTH, HEIGHT = letter
 MARGIN = 64
 BODY = WIDTH - 2*MARGIN
+
+
+class ReportData(NamedTuple):
+    summary: dict
+    audit: dict
+    manifest: dict
+    comparison: pd.DataFrame
+    ablation: pd.DataFrame
+    transfer: pd.DataFrame
+    coverage: pd.DataFrame
+    router: dict
 
 
 def read_json(path):
@@ -173,7 +185,7 @@ def load(run):
                  review=review, cases=cases, subgroup_ap=subgroup_ap,
                  transfer_tool_auc=value(transfer_rows.at["Ghidra_to_RetDec", "roc_auc"]),
                  transfer_level_auc=value(transfer_rows.at["O0_to_O3", "roc_auc"]))
-    return stats, audit, manifest, comparison, ablation, transfer, cov, router
+    return ReportData(stats, audit, manifest, comparison, ablation, transfer, cov, router)
 
 
 def text_at(pdf, text, x, top, width, size=12, leading=13.5, font="Times-Roman", color=INK):
@@ -362,7 +374,8 @@ def exhibits(pdf, figure_dir, page, subgroups):
 
 
 def result_tables(pdf, data, page):
-    s, audit, manifest, comparison, ablation, transfer, coverage, router = data
+    s, audit, manifest = data.summary, data.audit, data.manifest
+    comparison, coverage, router = data.comparison, data.coverage, data.router
     header(pdf, page, "Appendix tables")
     top = title_at(pdf, "Dataset, labels, and acceptance")
     dataset = [["Source split", "Functions", "Interfaces supported", "Final overlap", "I/O cases"]]
@@ -412,14 +425,14 @@ def result_tables(pdf, data, page):
     header(pdf, page+1, "Appendix tables")
     top = title_at(pdf, "Ablations, transfer, and paired policy")
     rows = [["Features", "n", "Pass", "ROC-AUC", "ROC change", "AP", "AP change"]]
-    for r in ablation.itertuples():
+    for r in data.ablation.itertuples():
         name = r.analysis.removeprefix("without_")
         label = f"Without {BLOCK_NAMES[name].lower()}" if name in BLOCK_NAMES else r.analysis.replace("_", " ").capitalize()
         rows.append([label, r.n, r.positive, value(r.roc_auc), signed(r.delta_roc_auc),
                      value(r.pr_auc), signed(r.delta_pr_auc)])
     top = table_at(pdf, "Table A5. Effect of changing the feature set", rows, top, [140, 55, 51, 64, 64, 42, BODY-416])
     rows = [["Training to held-out test", "Rows", "Pass", "ROC-AUC", "Average precision"]]
-    for r in transfer.itertuples():
+    for r in data.transfer.itertuples():
         rows.append([r.analysis.replace("_to_", " to "), r.n, r.positive, value(r.roc_auc), value(r.pr_auc)])
     top = table_at(pdf, "Table A6. Transfer on shared function folds", rows, top, [155, 53, 57, 86, BODY-351])
     rows = [["Policy", "Pass rate", "95% interval"]]
@@ -438,17 +451,16 @@ def report(data, figure_dir, output):
     pdf.setTitle(TITLE)
     pdf.setAuthor(AUTHORS)
     pdf.setSubject("SI 670 Team MAN final report")
-    page = prose(pdf, data[0], figure_dir)
+    page = prose(pdf, data.summary, figure_dir)
     reference_page(pdf, page)
-    exhibits(pdf, figure_dir, page+1, bool(data[0]["subgroup_ap"]))
+    exhibits(pdf, figure_dir, page+1, bool(data.summary["subgroup_ap"]))
     result_tables(pdf, data, page+2)
     pdf.save()
 
 
 def poster(data, figure_dir, output):
     permutation = pd.read_csv(figure_dir.parent / "permutation.csv")
-    pitch = Path("evidence/POSTER_PITCH.md")
-    notes = pitch.read_text(encoding="utf-8").split("\n", 1)[-1].strip() if pitch.is_file() else None
+    notes = POSTER_PITCH.read_text(encoding="utf-8").split("\n", 1)[-1].strip() if POSTER_PITCH.is_file() else None
     render_poster(data, permutation, output, TITLE, AUTHORS, output.with_suffix(".pptx"), notes)
 
 

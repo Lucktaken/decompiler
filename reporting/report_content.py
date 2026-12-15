@@ -1,6 +1,10 @@
 """Report prose and references. Numerical findings are loaded from the run."""
 
+from pathlib import Path
+
 from .figures import cell_label
+
+POSTER_PITCH = Path(__file__).resolve().parents[1] / "evidence" / "POSTER_PITCH.md"
 
 NAMES = {"hist": "Histogram gradient boosting", "forest": "Random forest", "svm": "RBF SVM",
          "logistic": "L2 logistic regression", "level": "Level-only logistic regression", "prior": "Majority baseline",
@@ -25,64 +29,66 @@ REFERENCES = [
 def pages(s):
     return [
         ("Introduction", [
-            "Decompilers reconstruct C-like source from machine code. Their output can preserve enough structure to guide program comprehension while losing a declaration, changing signedness, or misrepresenting a return value. For tasks such as revisiting legacy software, a long list of plausible-looking functions leaves a reviewer with little basis for deciding which ones warrant a second tool or an execution check. A useful estimate of reliability would direct limited validation effort toward the places where the evidence is weakest.",
-            "We predict whether recovered C works as a drop-in replacement under ExeBench's known original interface. A positive candidate must compile through the fixed adapter and pass all ten input/output examples. Each observation combines one target function, one optimization and symbol setting, and one decompiler. The same original function can contribute several observations. We use the tests to construct and evaluate labels. At prediction time the model sees the binary's target range, the recovered C, and the known build setting.",
-            f"The study covers {s['dev_records']:,} development and {s['valid_records']:,} final-source records before exclusions. We build both -O0 and -O3 variants and make a symbol-stripped twin of each usable binary. Ghidra covers the main matrix. RetDec covers a stratified development subset of {s['paired_requested']:,} original functions so routing can be evaluated on outcomes from both tools for the same function and setting.",
-            "The first question is whether features available before validation rank passing outputs ahead of failing ones on unseen functions. The second asks which feature families carry that signal and how it changes under a new optimization level or decompiler. The third asks whether a calibrated score supports selecting the safest fraction of outputs. The fourth asks whether choosing a decompiler by its predicted success beats choosing a fixed tool.",
-            f"We compare a linear model, a kernel method, and two tree ensembles on identical function groups. For Ghidra, the selected {s['model_lower']} reached ROC-AUC {s['ghidra_dev_auc']} on held-out development functions, {s['ghidra_sem_auc']} among compilable development outputs, and {s['ghidra_final_auc']} on the clean final split. The pooled development ROC-AUC was {s['dev_auc']}. The paired experiment tests whether the score improves tool choice for the same function and build setting.",
-            "Passing all supplied examples does not guarantee correct behavior on untested inputs, and an output can fail the harness because its inferred interface differs from the original. We therefore track reference failures, missing targets, compilation failures, and execution failures separately, and ask how much discrimination survives after conditioning on successful recompilation.",
+            "A decompiler gives someone a starting point when the source code is missing. It reconstructs C from machine instructions, but its output can change an argument type, lose a return value, or preserve just enough structure to look convincing. A person maintaining old software still has to decide which recovered functions to test first and when it is worth trying a second decompiler. We ask whether a model can help make that decision before the tests run.",
+            "We count recovered C as a pass when it works as a drop-in replacement for the known original interface and matches all ten ExeBench input and output examples. Each row describes one function, one build setting, and one decompiler. The tests supply the labels. The model sees the target's machine instructions, the recovered C, and the build settings. A pass tells us what happened on the supplied cases. Other inputs can still give different results.",
+            "Consider a maintainer working with a library whose callers still document the expected arguments and return values. The maintainer may have hundreds of recovered functions to check. A score can suggest an order for that work, and a low score can justify trying the other decompiler or checking the signature by hand. The question is how often the model puts a passing candidate ahead of a failing one when the maintainer has yet to run either.",
+            f"We started with {s['dev_records']:,} development and {s['valid_records']:,} final-set functions. We built at -O0 and -O3 and made a copy without symbols for each usable binary. Ghidra covers the main experiment. RetDec ran on a stratified sample of {s['paired_requested']:,} development functions, which lets us compare the tools on the same inputs and build settings.",
+            "We ask four questions. Can features available before testing rank passing outputs on unseen functions? Which features help, and does the result transfer to another optimization level or tool? Can we set aside the least promising outputs for further checks? Does a score help choose between decompilers for the same function?",
+            f"For Ghidra, the {s['model_lower']} reached ROC-AUC {s['ghidra_dev_auc']} on held-out development functions, {s['ghidra_sem_auc']} on the development outputs that compiled, and {s['ghidra_final_auc']} on the clean final set. Pooled development ROC-AUC was {s['dev_auc']}. We separate missing outputs, failures of the original, compilation failures, and execution failures so we can see where this ranking signal comes from.",
         ]),
         ("Related work", [
-            "ExeBench supplies executable C functions, dependency context, and observed input/output behavior at a scale useful for machine learning [1]. Making repository functions executable is the hard part, since a bare function rarely carries its build context. The benchmark gives us a uniform interface and a starting set of tests. We verify the original function under our own compiler and harness because that surrounding context can still alter a reference result.",
-            "Liu and Wang evaluated the correctness of C decompilers through compilation, decompilation, recompilation, and differential execution [2]. Their work motivates testing beyond whether a C compiler accepts the output. Dramko et al. used qualitative coding to study a wider range of fidelity defects in four decompilers [3]. An output can contain a conspicuous stylistic artifact and still execute correctly, while a plausible-looking output can omit a meaningful operation. These observations motivate reporting both compilability and execution behavior, with readability treated as its own target.",
-            "Neural decompilation research has used re-executability as a comparison criterion. Tan et al. trained LLM4Decompile to generate C-like code from disassembly and to refine output from an existing decompiler [4]. DecompileBench uses function extraction, runtime-aware validation, and human-centric assessment to compare industrial and LLM-based tools [5]. Both projects sharpen the question for our setting: after a conventional decompiler has already produced one output, can an inexpensive score tell a reviewer how much confidence to place in that particular output?",
-            "Pelayo-Benedet, Borgolte, and Rodríguez evaluated representation levels for five commercial language models [6]. They reported that Halstead-style complexity measures helped explain difficulty and that improved compilability did not always accompany improved execution correctness. Their evidence motivates our Halstead and control-flow blocks. Their study concerned how models respond to representations of machine code. Our comparison asks how much complexity measures add to prediction on outputs from two fixed conventional decompilers, using groups that control for repeated functions.",
-            "Our contribution is a conditional, per-output estimate and a decision evaluation around it. The study trains classifiers on features of the recovered artifact, tests on functions or repositories outside the training fold, and measures the practical value of the resulting probabilities at a fixed coverage or against a tool-selection baseline. It also measures the available improvement before interpreting the router. A benchmark-wide mean can tell us which tool more often succeeds. The paired oracle estimates how much a function-specific decision could improve on that mean within this sample.",
-            "This framing connects model evaluation to calibration. Niculescu-Mizil and Caruana show that supervised learners with similar discrimination can yield differently scaled probabilities and discuss fitting a calibration map on held-out scores [8]. Calibration matters when a cutoff or a difference between two estimates triggers an action. Our calibration uses inner-fold predictions so that a reported outer-fold probability does not depend on that example's outcome. We report ranking, probability error, and decision utility as different measurements.",
+            "ExeBench provides C functions, the dependencies needed to build them, and observed input and output pairs [1]. The dependencies matter because a single function copied from a repository often cannot build on its own. ExeBench gives us a common way to call each function. We run the original ourselves because differences in compiler, dependencies, or how we pass arguments can change the reference output.",
+            "Liu and Wang tested C decompilers by compiling originals, decompiling them, and comparing the outputs after recompilation [2]. Dramko et al. examined the range of defects that recovered C can contain [3]. Their work helps explain why we separate compilation, tested behavior, and readability. A cluttered output can still pass, and a clean-looking output can silently change an operation.",
+            "Recent machine learning work also uses execution to judge decompilation. Tan et al. trained LLM4Decompile to generate C from disassembly and to refine conventional decompiler output [4]. DecompileBench evaluates conventional and learned tools using recovered functions, execution checks, and human judgments [5]. We study a later decision in the same workflow. Given an output from a conventional decompiler, how should a reviewer prioritize it?",
+            "Pelayo-Benedet, Borgolte, and Rodríguez compared program representations for five commercial language models [6]. They found that features related to Halstead complexity helped explain difficulty, and that higher compilation rates could come without better execution results. That work motivated our measures of operator and operand use. We ask how much those measures add when the code already comes from Ghidra or RetDec.",
+            "An overall comparison between tools leaves out a decision a reviewer makes one function at a time. A tool can win most cases while losing the same few cases consistently. We compare two outputs for the same function and build setting, then ask how much a perfect selector could improve on the better fixed choice. That comparison tells us the most a router can gain on these pairs, even if its probabilities improve.",
+            "Niculescu-Mizil and Caruana show that supervised models with similar ranking performance can assign quite different probabilities [8]. That distinction matters here. Ranking helps us decide what to check first. Comparing scores across tools calls for probabilities on a comparable scale. We fit calibration using predictions from inner training folds and measure both ranking and decisions on outer held-out rows.",
         ]),
         ("Data and label construction", [
-            f"We used the ExeBench v1.01 real-function splits. The archive named test_real was fixed as development and valid_real was reserved for the final comparison. File paths supply repository groups. We normalize whitespace in each function definition and hash it to group exact duplicate records. We removed {s['overlap']:,} final records with a repository or body hash also found in development. The final metrics apply to the remaining compatible and labeled settings. Table A1 gives the record counts, the interface counts, and the sizes that enter each stage.",
-            "The interface audit reads the declared signature, typed input/output fields, and all ten case shapes. The harness supports fixed-width signed and unsigned integers, booleans, 32-bit and 64-bit floats, strings, and fixed-size arrays. Pointer parameters that represent a scalar receive the address of a typed value. Arrays use the declared length. Each string is duplicated in writable storage at its original length, as specified by the plan. We exclude globals and unsupported types, including struct and pointer-to-struct interfaces. Case values are embedded as typed C literals and selected by case number, so the harness compiles once per variant while each case runs in its own process.",
-            "The build code removes static and inline specifiers from the target definition, keeps the dependency block, and uses GCC on x86-64 Linux. It builds a hidden-symbol shared object with position-independent code and disables the stack protector for the experiment. We read the target's address and size from the unstripped binary, copy the binary, and strip the copy. We verify identical .text bytes and verify that neither symbol table names the target in the stripped twin. Ghidra and RetDec use the same target entry address. The stripped condition therefore measures decompilation at a supplied function boundary.",
-            "The target is drop-in replacement under the original ExeBench interface, with agreement on all ten tests. The reference uses the original source at its matrix optimization level. The recovered validation executable always compiles at -O0. The adapter converts argument values to the recovered signature and rejects a mismatch in arity or return presence before GCC runs. The strict raw variant includes the adapter and fixed tool type definitions. A secondary shim substitutes known types for some Ghidra unknown-width parameters. Both variants adapt the signature without consulting expected outputs.",
-            "A runner imposes a five-second wall-clock limit per case, gives each case a new process, and records exit and output status. The comparator checks integers, strings, and booleans exactly, and compares arrays element by element. It uses relative tolerances of 1e-5 for float32 and 1e-9 for float64, with an absolute tolerance of 1e-12 for float64. A successful original reference on all ten cases is a condition of labeling. Missing decompiler output and failed references stay outside the target. After this gate, an unsuccessful compilation or one unsuccessful execution makes the raw target zero.",
-            f"The experiment planned {s['matrix']:,} tool and build rows including exclusions, and verified {s['twins']:,} compiled twin pairs. The label audit records {s['reference_bad']:,} reference exclusions across both source splits. Section 5 compares those attempts with the passing population. The label/, features/, models/, and reporting/ modules implement labeling, feature extraction, modeling, and the deliverables.",
+            f"We used ExeBench v1.01. The archive named test_real supplies development data, and valid_real supplies the final set. File paths identify source repositories. We normalize function bodies and hash them to group exact duplicates. We removed {s['overlap']:,} final records that shared a repository or body hash with development. Table A1 shows how many records and supported interfaces came from each split.",
+            "The harness reads the declared signature, typed input and output fields, and the shapes of all ten cases. It handles fixed-width integers, booleans, 32- and 64-bit floats, strings, and fixed-size arrays. For scalar pointers it passes the address of a typed value. Arrays keep their declared length, and strings get writable storage the size of the input string plus its terminator. We set aside functions with globals or unsupported types such as structs. We compile typed case values into the driver and select each case by number in a separate process.",
+            "We build position-independent shared objects with GCC on x86-64 Linux. We remove static and inline from the target definition so the compiler retains it, preserve its dependency block, and disable the stack protector for the study. We read the target's address and size, then strip a copy of the binary. We check that .text matches byte for byte and that neither symbol table names the target in the copy. Both tools get the same entry address. The stripped setting therefore tests decompilation at a known boundary.",
+            "The two copies help isolate what the symbol information contributes. We take assembly features from the target address range of the unstripped binary and use those values for both copies because the instructions are identical. Each decompiler can still produce different C for the two copies, so we extract the C features separately. This design lets the model see any difference in the recovered code while holding the machine instructions fixed.",
+            "The reference calls the original at its build's optimization level. We compile every recovered validation program at -O0. The adapter converts arguments to the types in the recovered signature and rejects a difference in argument count or return presence before GCC runs. The raw variant uses the adapter and the tool's fixed type definitions. The shimmed variant can also substitute known widths for some Ghidra types. Declared signatures determine those conversions.",
+            "Each test has a five-second wall-clock limit. We compare integers, strings, and booleans exactly and check arrays element by element. Float32 uses a relative tolerance of 1e-5. Float64 uses a relative tolerance of 1e-9 and an absolute tolerance of 1e-12. We assign a label only after the original passes all ten cases and the tool produces a candidate. Then a failed adapter, compilation, or test gives the candidate a raw label of zero.",
+            "Exclusions and negative labels answer different operational questions. If a reference disagrees with ExeBench, we lack a stable reference for judging either tool. If we have a reference and a candidate but the candidate's signature cannot be adapted, the strict label records a failure under the tested interface. We retain the reason for both decisions so the report can show how many cases reach GCC and how many reach execution.",
+            f"We planned {s['matrix']:,} tool and build combinations and verified {s['twins']:,} binary pairs. Section 5 examines the {s['reference_bad']:,} reference exclusions. In the repository, label/ builds binaries and runs the harness, features/ extracts predictors, models/ fits and evaluates models, and reporting/ turns the saved results into the figures and deliverables.",
         ]),
         ("Models and evaluation", [
-            f"The {s['feature_count']} input variables come from GNU objdump, the recovered C parse, and the build settings. Instruction features include counts and fractions for branches, calls, arithmetic, loads and stores, SIMD instructions, and other categories. Size and control-flow variables include basic blocks, edges, function bytes, backward jumps, and estimated stack size. The C parser measures structural tokens, casts, dereferences, warnings, parser errors, and Ghidra placeholders. Halstead quantities summarize operator and operand vocabulary and frequency. We combine some counts into ratios so that a long artifact and an artifact dense with unusual constructs can receive different scores. None of these inputs uses a compiler or an execution result at inference time.",
-            "We compared L2 logistic regression, an RBF support vector classifier, a random forest, and histogram gradient boosting in scikit-learn [7]. These span a regularized additive model, a kernel boundary, bagged trees, and boosted shallow trees. Within each training fold we median-impute the features. We standardize for logistic regression and the SVM, and use the original scales for trees. Inner three-fold selection compares regularization, kernel width, tree depth, number of trees, and learning rate for their respective models. We use no class weights.",
-            "Development uses one shared five-fold assignment by normalized body hash. Every optimization, symbol, and tool variant of a function travels with it. A secondary evaluation holds out whole repositories with at least five records, training on the remaining development repositories and removing any overlapping body hashes. We report a pooled score and the mean of within-repository scores for repositories with both labels. After selecting the model by grouped development average precision, we fit on development and evaluate the clean final split with frozen feature and split rules. The strongest final-test score plays no role in model choice.",
-            "The majority baseline uses training prevalence for probabilities and a tied rank. One-feature logistic baselines use optimization level, instruction count, or tool identity. ROC-AUC and average precision use each estimator's pre-calibration scores. Development average precision selects the winner. Calibrated probabilities drive the classification cutoff, Brier score, and expected calibration error with ten equal-width bins. Intervals use 1,000 repository bootstrap resamples held in common for paired comparisons. We repeat training on compilable outputs to measure discrimination among outputs that reach execution.",
-            "Isotonic maps use inner held-out scores. We use a sigmoid calibration when the score or class support is too small for a stable isotonic map. The acceptance policy orders outputs by calibrated pass probability within each decompiler and build setting. It measures the observed pass rate after selecting 50%, 70%, and 90% of those outputs. The routing policy fits separate models for Ghidra and RetDec with aligned function folds. It chooses RetDec when its predicted advantage clears a margin selected on inner pairs. We compare always using either tool, a fixed tool chosen from the training pairs, and an oracle that succeeds when at least one tool passes.",
+            f"We extract {s['feature_count']} predictors from GNU objdump, a parse of the recovered C, and the build settings. We count instructions such as jumps, calls, arithmetic, and memory moves and measure the size and shape of the control-flow graph. The C parser counts tokens, casts, dereferences, warnings, and placeholders left by tools. Halstead measures summarize the range and frequency of operators and operands. Ratios capture how common a pattern is within a function. At prediction time we can compute all of these without running the recovered code.",
+            "We compared L2 logistic regression, an RBF support vector classifier, random forest, and histogram gradient boosting in scikit-learn [7]. This gives us a linear baseline and three ways to model interactions among features. We fill missing values with the training median and standardize for the two models that depend on feature scale. Three inner folds select hyperparameters for each estimator. The fits use equal class weights.",
+            "Five shared development folds group rows by body hash. Every tool, optimization level, and symbol setting for a given body stays in one fold. A second evaluation holds out whole repositories with at least five records and removes duplicate bodies from training. We report pooled performance and the mean within repositories containing both outcomes. We select the model by development average precision, then fit it on development and score the clean final split once.",
+            "The majority baseline assigns a tied rank and uses the training pass rate for its probabilities. Three logistic baselines each use a single feature: optimization level, instruction count, or tool identity. ROC-AUC and average precision (AP) use raw scores. The classification cutoff, Brier score, and ten-bin expected calibration error use calibrated probabilities. We use 1,000 repository bootstrap resamples and share the draws for paired comparisons. We also refit on the subset that compiled to measure discrimination among execution outcomes.",
+            "Average precision summarizes how concentrated the passes are near the top of the ranking. ROC-AUC compares a randomly drawn pass with a randomly drawn failure, counting a tie as half. The metrics answer questions that a single classification cutoff can hide. The Brier score measures squared errors in the probabilities. Expected calibration error compares the average predicted probability with the observed pass rate in each bin, weighted by how many predictions fall there.",
+            "We fit isotonic calibration to inner-fold predictions and use a sigmoid when the scores or class counts give too little support for isotonic. The coverage experiment ranks outputs by the calibrated chance of passing and checks the top 50%, 70%, and 90% within each setting. The router fits a model per tool in aligned function folds. It switches to RetDec when that tool's predicted advantage exceeds a margin learned in training. We compare it with each fixed tool, the tool with the higher training pass rate, and an oracle that succeeds whenever either tool does.",
         ]),
         ("Discussion and conclusion", [
-            "The comparisons support prioritizing validation where the original calling interface is known. Ghidra shows discrimination on held-out functions and in the clean final set, including after conditioning on successful compilation. RetDec's low strict pass rate largely reflects the interface rules, especially inferred returns for void targets. Excluding interface rejections left the ranking intact. The study uses GCC-built x86-64 shared objects at supplied entry addresses. When the interface must itself be recovered, the validity of these estimates remains open.",
+            "The results support using the score to prioritize checks when the original calling interface is known. The model still ranks Ghidra outputs well after they compile. RetDec's low strict pass rate reflects frequent signature rejections, especially when it infers a return for a void function. Dropping these rejects leaves the pooled ranking broadly similar. These estimates come from GCC-built x86-64 shared objects with known entry addresses. Recovering the entry address or interface would add another source of error.",
             limitations(s),
-            "Selecting outputs by their scores can increase pass rate at a fixed review capacity. Routing needs output from both tools before making a choice. Execution on ten examples gives finite evidence. Additional tests, source-project holdouts, and new tool versions would test the policy under other conditions. A future human study could test whether blinded readers' judgments of naming, type clarity, control flow, and trust track predicted and observed failure.",
+            "A reviewer with limited time can use the scores to choose what to test first. The result on routing is smaller and requires both decompiler outputs. A broader study could run more tests on each function, reserve whole programs for a final comparison, and try other tool versions. In a separate study, blinded readers could rate naming, types, control flow, and trust. We could compare their ratings with test outcomes and model scores.",
         ]),
         ("Reflection", [
-            "The biggest difficulty was establishing which tests the original could reproduce. The original-first gate let us trace failures before attributing an outcome to a decompiler. The unfiltered round trip showed that our wrapper and the supplied cases were an imperfect match. The hand audit found examples involving array extents, short string buffers, and pointer relationships the wrapper could not represent. It also left several causes unresolved. We would start with small, independently reviewed fixtures for buffer capacities and pointer aliasing, then sample originals across return types before scaling up. That would expose problems in the case representation as well as build dependencies.",
-            "The inferred-return rule was a second challenge. The strict protocol made signature fidelity visible, but a caller can ignore an inferred value for a void interface. Relaxing just that check recovered many RetDec outputs and increased the oracle's advantage over a fixed tool. We would specify both endpoints before the full run and preserve the same evaluation pairs for both. The shared function folds worked well because we reused them even when the validation rule changed.",
-            "Scaling Ghidra required batching binaries and limiting JVM parallelism. A 72-binary probe succeeded on all 72 inputs in 136 seconds and reached about 1.37 GiB of resident memory for one process. We used capped headless workers and verified that repeated labeling remained stable for almost all sampled outputs. We would run the batch and memory probe earlier and log peak memory across all workers in a representative full batch. That would make the concurrency settings easier to reuse on smaller machines.",
+            "Checking the original was the most difficult part. The unfiltered round trip showed how easily a driver can disagree with the supplied examples. Looking through a sample revealed strings with too little writable storage, differences in array sizes, and pointer relationships the driver could not express. Some causes remain unclear. If we did it again, we would test the driver on small, independently reviewed examples covering buffer sizes and shared pointers, then sample original functions across return types before trying the full set.",
+            "The return rule taught us to decide early which interface differences matter. The strict rule made signature errors visible. Ignoring a value that a void caller would discard recovered many RetDec passes and gave the router more room to improve. We would define both checks up front and plan to compare them on the same pairs. Keeping the function folds fixed helped us do that here.",
+            "Scaling Ghidra meant tuning the batch size and Java worker limits. One 72-binary probe took 136 seconds, succeeded on all inputs, and reached about 1.37 GiB of resident memory in one process. The full run capped workers, and repeated labeling agreed for nearly all sampled outputs. Next time we would profile a full batch earlier and record peak memory across workers so another team can size the run for its own machine.",
         ]),
     ]
 
 
 def limitations(s):
     text = (
-        "Several design choices limit these estimates. Model selection, calibration, coverage, and routing reuse the "
-        "reported out-of-fold development predictions, so development metrics are slightly optimistic. The clean final split is unaffected, but RetDec never reached it. The body hash removes only "
-        "preprocessor lines and whitespace, so near-duplicates that differ in comments or identifiers can cross "
-        f"function folds. The repository-held-out ROC-AUC of {s['repo_auc']} bounds this effect. "
-        "The -O0 to -O3 transfer trains on both tools' -O0 rows but tests only Ghidra -O3 rows, so its gap to "
-        "the -O3 control mixes the level shift with tool mix and training size. The arity audit compares recovered "
-        "slots with parameters the source mentions and with the matched -O0 signature but does not test liveness, "
-        "so strict pass rates may understate Ghidra's fidelity."
+        "We chose the model family using the development folds, so performance there can be optimistic. "
+        "Calibration and routing use inner folds for fitting. We evaluated the routing policy only in development "
+        "because RetDec did not run on the final set. The body hash can miss near-duplicates with changed comments "
+        f"or identifiers. Holding out repositories gave ROC-AUC {s['repo_auc']}. The -O0 to -O3 comparison trains "
+        "on both tools and tests on Ghidra, while the -O3 control trains on Ghidra alone. Differences in training "
+        "size and tool mix contribute to that gap. The signature audit counts parameters mentioned in source. "
+        "Checking which of those parameters are live in compiled code would take a separate analysis."
     )
     exclusions = s["review"].get("interface_exclusions")
     if exclusions is not None:
         trimmed = exclusions.set_index(["cohort", "tool"]).loc[("without_argument_count", "ghidra")]
-        text += f" Excluding argument-count rejections left Ghidra's ROC-AUC at {trimmed.roc_auc:.3f}."
+        text += f" Ghidra reached ROC-AUC {trimmed.roc_auc:.3f} after excluding argument-count rejections."
     return text
 
 
@@ -95,34 +101,34 @@ def label_audit_notes(s):
         counts = excluded["status_counts"]
         n = eligible["attempts"] + excluded["attempts"]
         lines.append(
-            f"The original-reference gate excluded {excluded['attempts']:,} of {n:,} supported function/level attempts "
-            f"({excluded['attempts']/n:.2%}), above our 5% review trigger. It retained {eligible['attempts']:,}. "
-            f"Exclusions included {counts['output_mismatch']:,} output mismatches, {counts['crash']:,} crashes, "
-            f"{counts['timeout']} timeouts, {counts['compile_fail']} reference compile failures, and "
-            f"{counts['before_reference']} failures before reference execution."
+            f"We checked the original first at each optimization level. The reference check excluded "
+            f"{excluded['attempts']:,} of {n:,} supported attempts ({excluded['attempts']/n:.2%}), above our 5% review "
+            f"trigger. It kept {eligible['attempts']:,}. We recorded {counts['output_mismatch']:,} output mismatches "
+            f"and {counts['crash']:,} crashes. There were also {counts['timeout']} timeouts, "
+            f"{counts['compile_fail']} reference compile failures, and {counts['before_reference']} earlier failures."
         )
         categories = ref["sample_categories"]
         sample = ref["sampling"]["n"]
         lines.append(
-            f"Review of {sample} seeded exclusions found evidence consistent with string capacity in "
-            f"{categories['string_capacity']} ({categories['string_capacity']/sample:.0%}) and array extent in "
-            f"{categories['array_extent']} ({categories['array_extent']/sample:.0%}). Two cases involved other undefined "
-            "behavior, two involved pointer representation, one was host-dependent, and one lacked a build dependency. "
-            f"We left {categories['unresolved']} unresolved. Median source length was "
-            f"{excluded['median_source_lines']:.0f} versus {eligible['median_source_lines']:.0f} lines, pointer returns "
+            f"We inspected {sample} exclusions sampled with a fixed seed. The evidence pointed to string capacity "
+            f"in {categories['string_capacity']} cases ({categories['string_capacity']/sample:.0%}) and array size "
+            f"in {categories['array_extent']} ({categories['array_extent']/sample:.0%}). Two cases involved other "
+            "undefined behavior, two involved how the harness represented pointers, one depended on the host, and "
+            f"one needed a missing build dependency. We left {categories['unresolved']} cases unresolved. "
+            f"Median source length was {excluded['median_source_lines']:.0f} versus "
+            f"{eligible['median_source_lines']:.0f} lines, pointer returns "
             f"were {excluded['return_shapes']['pointer']/excluded['attempts']:.1%} versus "
             f"{eligible['return_shapes']['pointer']/eligible['attempts']:.1%}, and array arguments were "
             f"{excluded['array_argument_rate']:.1%} versus {eligible['array_argument_rate']:.1%}. "
-            "Those figures compare excluded and passing attempts in that order. All attempts had a pointer argument "
-            "under our signature definition. These differences limit generalization "
-            "to the excluded functions."
+            "The excluded attempts are the first group in each comparison. Every supported attempt had a pointer "
+            "argument under our signature definition. These differences limit how far the results can generalize."
         )
     if pilot := s["marshal"]:
         lines.append(
-            f"The unfiltered round trip matched {pilot['passed']} of {pilot['tested']} original cases "
-            f"({pilot['passed']/pilot['tested']:.0%}). A separate rerun among reference-eligible cases checks repeatability "
-            "after selection. Some original implementations assume buffer capacity or relationships between pointers that "
-            "cannot be recovered from the case representation alone."
+            f"Before filtering, the original functions matched {pilot['passed']} of {pilot['tested']} test cases "
+            f"({pilot['passed']/pilot['tested']:.0%}). A separate rerun checked repeatability after filtering. "
+            "Some originals assume a certain buffer size or require pointers into the same allocation. The test "
+            "representation can leave that information out."
         )
     return lines
 
@@ -136,20 +142,18 @@ def case_notes(s):
         reason = next(iter(fp["diagnostic"]), fp["outcome"].replace("_", " ")).rstrip(".")
         size = f"The target had {fp['instructions']} machine instructions. " if "instructions" in fp else ""
         lines.append(
-            f"False positive. {fp['record']} ({cell_label(fp['tool'], fp['level'], fp['stripped'])}) received "
-            f"{fp['probability']:.3f} against a {fp['threshold']:.3f} cutoff. "
+            f"False positive. The model gave {fp['record']} ({cell_label(fp['tool'], fp['level'], fp['stripped'])}) "
+            f"a pass probability of {fp['probability']:.3f} with a cutoff of {fp['threshold']:.3f}. "
             + size + excerpts.get(fp.get("candidate_excerpt", "").strip(), "")
-            + f"The validator recorded “{reason}.” This blocked the candidate before compilation or execution. "
-            "A plausible recovered body can still present the wrong interface to its caller."
+            + f"The harness recorded “{reason}.” It rejected the candidate before compiling it."
         )
     if fn:
         lines.append(
-            f"False negative. {fn['record']} ({cell_label(fn['tool'], fn['level'], fn['stripped'])}) received "
-            f"{fn['probability']:.3f} against a {fn['threshold']:.3f} cutoff. "
+            f"False negative. The model gave {fn['record']} ({cell_label(fn['tool'], fn['level'], fn['stripped'])}) "
+            f"a pass probability of {fn['probability']:.3f} with a cutoff of {fn['threshold']:.3f}. "
             + excerpts.get(fn.get("candidate_excerpt", "").strip(), "")
-            + "The candidate compiled and agreed with the original on all ten inputs. RetDec's low population pass "
-            "rate can hide individual successes. This example confirms an error at the chosen cutoff and leaves "
-            "behavior on untested inputs open."
+            + "The candidate compiled and agreed with the original on all ten inputs. RetDec rarely passed under "
+            "the strict protocol, but this output did."
         )
     return lines
 
@@ -172,13 +176,12 @@ def interface_notes(s):
         f"Those checks account for {len(retdec):,} of RetDec's {s['retdec_compile']:,} compilation-stage "
         f"failures ({len(retdec)/s['retdec_compile']:.1%}). The adapter rejected another "
         f"{len(dev)-len(signature):,} outputs for parsing or declaration and conversion issues. "
-        "Table 1 separates the adapter from the compiler and linker.",
-        f"Of {len(arity):,} arity rejections, {counts.get(compatible, 0):,} recovered signatures had room for all "
+        "Table 1 shows where those failures occurred.",
+        f"Of {len(arity):,} argument-count rejections, {counts.get(compatible, 0):,} recovered signatures had room for all "
         f"parameters mentioned in the original body, {counts.get(fewer, 0):,} had fewer slots than the number "
-        f"mentioned, and {counts.get('extra_arguments', 0):,} had extra slots. The first two are syntactic "
-        "comparisons. An unreferenced declaration can be omitted, and an optimizer can remove code that mentions "
-        "a parameter. Identifying the omitted parameter and whether it was live would require a separate analysis "
-        "of the compiled code.",
+        f"mentioned, and {counts.get('extra_arguments', 0):,} had extra slots. The audit counts mentions in source. "
+        "An optimizer can remove code that mentions a parameter. Identifying the missing parameter and whether "
+        "the binary uses it would take a separate analysis.",
         f"For the same function, tool and symbol setting, {paired.get(compatible, 0):,} -O3 rejections compatible "
         f"with dropping unreferenced parameters had a matching -O0 arity. Another {paired.get(fewer, 0):,} "
         "-O3 outputs had fewer slots than original references despite matching -O0 arity. These pairs flag "
@@ -201,11 +204,11 @@ def interface_notes(s):
 def analysis_pages(s):
     failures = s["compile_fails"] + s["execution_fails"]
     outcomes = [
-        f"Across the eight development cells, {s['compile_fails']:,} of {failures:,} failures "
+        f"Across the eight development settings, {s['compile_fails']:,} of {failures:,} failures "
         f"({s['compile_fails']/max(1, failures):.1%}) were compilation-stage failures. The other "
-        f"{s['execution_fails']:,} occurred during execution. The 10%-90% positive-prevalence gate kept "
-        f"{s['headline_cells']} cells for headline modeling. In this run both RetDec -O3 settings fell below the gate. "
-        "They remain in Figure 1 and the paired router analysis. Table A2 gives the per-cell denominators and Wilson intervals.",
+        f"{s['execution_fails']:,} occurred during execution. We kept {s['headline_cells']} settings with pass rates "
+        "between 10% and 90% for the main model comparison. Both RetDec -O3 settings fell below 10%. Figure 1 and "
+        "the routing experiment still include them. Table A2 gives the counts and Wilson intervals for each setting.",
         *label_audit_notes(s),
     ]
     by_tool = [
@@ -213,23 +216,22 @@ def analysis_pages(s):
         f"({s['ghidra_dev_ci']}) on {s['ghidra_dev_n']:,} held-out development outputs and {s['ghidra_sem_auc']} "
         f"({s['ghidra_sem_ci']}) among the {s['ghidra_sem_n']:,} Ghidra outputs that compiled. "
         f"On the Ghidra-only clean final split it reached {s['ghidra_final_auc']} ({s['ghidra_final_ci']}). "
-        "For the within-tool results, we score the corresponding subset of held-out predictions from the shared model. "
-        "The compilable-only comparisons use a separate fit on recompilable outputs.",
-        f"The pooled model reached ROC-AUC {s['dev_auc']} and average precision {s['dev_ap']} on "
-        f"{s['dev_n']:,} development outputs. These pool all four Ghidra cells with the two RetDec -O0 cells, "
-        "whose lower pass rate makes tool identity informative. The tied majority baseline had AUC 0.500. "
-        f"The one-feature scores were {s['baselines']}. The pooled comparison {s['auc_target']} the proposal's "
-        f"0.75 ROC-AUC target. The repository-held-out comparison yielded ROC-AUC "
-        f"{s['repo_auc']}. The pooled compilable-only ROC-AUC was {s['sem_auc']}, with within-condition AUCs from "
+        "We took the Ghidra rows from the shared model's held-out predictions. For the compilable subset we fit "
+        "a separate model, using only rows that compiled.",
+        f"Across both tools, the model reached ROC-AUC {s['dev_auc']} and average precision {s['dev_ap']} on "
+        f"{s['dev_n']:,} development outputs. The two RetDec -O0 settings pass less often than the four Ghidra "
+        "settings, so the decompiler name carries some signal. The majority baseline tied at AUC 0.500. "
+        f"The one-feature scores were {s['baselines']}. The pooled score {s['auc_target']} our 0.75 target. "
+        f"Holding out whole repositories gave ROC-AUC {s['repo_auc']}. The pooled ROC-AUC after conditioning "
+        f"on compilation was {s['sem_auc']}, with individual settings ranging from "
         f"{s['sem_cell_min']} to {s['sem_cell_max']}.",
         f"Among the {s['ghidra_sem_n']:,} recompilable Ghidra outputs, {s['ghidra_sem_pass']:,} passed all ten cases. "
-        "This higher prevalence means that a score can have high average precision even if it misses many of the "
-        "remaining execution failures. The conditional ROC-AUC tests whether the model still ranks observed passes "
-        "ahead of crashes or output mismatches after the compiler and signature checks have succeeded. This matters "
-        "when a reviewer already has a compiling artifact and needs to decide which tests to run first.",
-        f"Block permutation found the largest loss from {s['best_block']}. Dropping that block and refitting "
-        f"changed ROC-AUC by {s['best_ablation']}. {s['transfer_summary']} "
-        "Matched and transfer scores in Table A6 use the same function groups.",
+        "When passes are that common, average precision can remain high even if the model misses many failures. "
+        "ROC-AUC measures whether the model still puts passing outputs ahead of crashes or mismatches among code "
+        "the compiler accepts. It tells a reviewer with a compiling artifact whether the score can help prioritize tests.",
+        f"Shuffling {s['best_block']} did the most damage to average precision. Removing that feature group "
+        f"and refitting changed ROC-AUC by {s['best_ablation']}. {s['transfer_summary']} "
+        "The comparisons in Table A6 hold out the same function groups.",
     ]
     ap = s["subgroup_ap"]
     if ap:
@@ -239,20 +241,21 @@ def analysis_pages(s):
             f"{ap['Moves and memory']:.3f} for moves/memory, "
             f"{ap['Arithmetic, logic, shift and divide']:.3f} for arithmetic/logic/shift/divide, and "
             f"{ap['Control flow and comparison']:.3f} for control flow/comparison. Each value averages ten "
-            "permutations in each of five folds. Permutation shows how the model uses these features, not why the "
-            "corresponding outputs fail."
+            "shuffles in each of five folds. These drops measure how much the model relies on the features."
         )
     acceptance = [
-        f"Calibration on grouped predictions changed the Brier score from {s['brier_before']} to {s['brier_after']} "
-        f"and expected calibration error from {s['ece_before']} to {s['ece_after']}. At 70% coverage, the lift over "
-        f"each condition's own base rate ranged from {s['coverage_min']} to {s['coverage_max']} percentage points. "
-        f"{s['coverage_met']} of {s['headline_cells']} conditions met the ten-point target. {s['coverage_note']}"
-        "Figure 2 shows the trade-off as the selected fraction grows. This policy is most useful when a reviewer "
-        "can set aside the low-ranked fraction for an additional check. Table A3 reports uncertainty at 70% using "
-        "the same repository resamples for each pass rate and its baseline.",
-        f"Test choice also matters. Checking five of the ten cases changed {s['five_diff']:,} development labels. "
-        f"Across raw failures with a shimmed label, local type substitutions moved {s['shim_repairs']:,} to passes. "
-        "These alternative protocols help identify outputs whose classification depends on test breadth or adaptation.",
+        f"Calibration changed the Brier score from {s['brier_before']} to {s['brier_after']} and expected "
+        f"calibration error from {s['ece_before']} to {s['ece_after']}. Keeping the top 70% raised the pass rate by "
+        f"{s['coverage_min']} to {s['coverage_max']} percentage points over each setting's starting rate. "
+        f"{s['coverage_met']} of {s['headline_cells']} settings met our ten-point target. {s['coverage_note']}"
+        "Figure 2 shows how the accepted pass rate changes as fewer outputs are set aside for review. Table A3 "
+        "uses the same repository resamples for each pass rate and baseline.",
+        "Coverage puts the review budget in the denominator. At 70% coverage we judge the outputs at the top of "
+        "the ranking and leave the rest available for manual checks. It would be misleading to compare that pass "
+        "rate to a different tool's starting rate. Each line in Figure 2 compares the ranking against the outputs "
+        "from that same tool, optimization level, and symbol setting.",
+        f"Using five of the ten cases changed {s['five_diff']:,} development labels. On raw failures with a "
+        f"shimmed label, substituting known types let {s['shim_repairs']:,} outputs pass.",
     ]
     twins = s["review"].get("stripped_pairs")
     if twins is not None:
@@ -265,15 +268,14 @@ def analysis_pages(s):
             f"{g.different.sum()} of {g.pairs.sum():,} paired settings, and the largest pass-rate shift was "
             f"{100*spread:.2f} percentage points. The {s['labeled_dev']:,} labeled rows correspond to "
             f"{s['labeled_dev']-twins.pairs.sum():,} function/tool/level settings after grouping symbol twins. "
-            "Further dependence comes from repeated functions across levels and tools. We keep all variants of each "
-            "body in the same fold and resample by repository. "
-            "The design leaves function discovery in a stripped binary outside the scope of this comparison."
+            "The levels and tools also share functions, so we keep variants of each body together and resample by "
+            "repository. The test addresses are given to both decompilers."
         )
     routing = [
-        "RetDec ran only on the development split, so the routing results below are within-development estimates "
-        "without a clean held-out test. "
-        f"Under the strict protocol, the router passed {s['router_rate']} versus {s['fixed_rate']} for the training-selected "
-        f"fixed comparator across {s['router_n']:,} pairs from {s['router_functions']:,} functions. It gained "
+        "We evaluated routing only in the development folds because RetDec did not run on the final split. "
+        f"Under the strict rule, the router passed {s['router_rate']} across {s['router_n']:,} pairs from "
+        f"{s['router_functions']:,} functions. Always choosing the tool that won in training passed {s['fixed_rate']}. "
+        "Routing gained "
         f"{s['router_delta']} percentage points ({s['router_delta_ci']}) and closed {s['share_closed']} of the "
         f"{s['oracle_gap']}-point oracle gap. It switched on {s['switches']} pairs. There were "
         f"{s['retdec_only']} RetDec-only passes and {s['ghidra_only']} Ghidra-only passes. The routing model for Ghidra "
@@ -288,11 +290,10 @@ def analysis_pages(s):
             "wrapper discard an extra inferred result for void targets. A missing required return still failed. "
             f"RetDec recovered {sensitivity['new_passes']['retdec']} passes and Ghidra recovered "
             f"{sensitivity['new_passes']['ghidra']} across development. The paired comparison excludes "
-            f"{sensitivity['excluded_unstable_or_harness_rows']} development rows without a stable relaxed label "
-            f"from both rules. We refit on the same function folds and evaluate the same {strict['n']:,} pairs. "
-            f"Because those {s['router_n']-strict['n']} pairs are dropped and the models refit, the strict gain here is "
-            f"{100*strict['gain']:+.2f} points rather than the {s['router_delta']} reported above for all "
-            f"{s['router_n']:,} pairs."
+            f"{sensitivity['excluded_unstable_or_harness_rows']} development rows without a stable relaxed label. "
+            f"After dropping the {s['router_n']-strict['n']} affected pairs, we refit under each rule in the same "
+            f"function folds. The strict gain on these {strict['n']:,} pairs was {100*strict['gain']:+.2f} points. "
+            f"The {s['router_delta']}-point gain above uses all {s['router_n']:,} pairs."
         )
         routing.append(
             f"On those pairs RetDec's pass rate increased from {strict['retdec']:.1%} to {relaxed['retdec']:.1%}. "
