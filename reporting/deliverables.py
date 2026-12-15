@@ -2,6 +2,7 @@
 
 import argparse
 import ast
+import io
 import json
 import math
 from pathlib import Path
@@ -22,7 +23,7 @@ from models.experiment import within_tool
 from models.metrics import all_metrics
 from .figures import BLOCK_NAMES, cell_label
 from .poster import render as render_poster
-from .report_content import NAMES, POSTER_PITCH, REFERENCES, analysis_pages, pages
+from .report_content import FIGURE, NAMES, POSTER_PITCH, REFERENCES, SUB, analysis_pages, appendix_notes, pages
 
 TITLE = "Predicting When Decompilers Fail"
 AUTHORS = "Yifei Xu, Chenxi Jiang, and Wentao He"
@@ -216,34 +217,148 @@ def paragraphs_at(pdf, paragraphs, top):
     return top
 
 
+FLOOR = 56
+
+
 def check_floor(section, top):
-    if top < 56:
+    if top < FLOOR:
         raise ValueError(f"report section {section} overflows at y={top:.1f}")
+
+
+class Flow:
+    """Place text and drawings down the page, splitting paragraphs onto new pages as needed."""
+
+    def __init__(self, pdf, page, section):
+        self.pdf, self.page, self.section = pdf, page, section
+        header(pdf, page, section)
+        self.top = 716
+
+    def new_page(self):
+        self.pdf.showPage()
+        self.page += 1
+        header(self.pdf, self.page, self.section)
+        self.top = 716
+
+    def text(self, text, size=12, leading=13.5, font="Times-Roman", color=INK, gap=9, keep=0):
+        if self.top-keep < FLOOR:
+            self.new_page()
+        style = ParagraphStyle("flow", fontName=font, fontSize=size, leading=leading,
+                               textColor=color, splitLongWords=True)
+        paragraph = Paragraph(text, style)
+        while True:
+            _, height = paragraph.wrap(BODY, 10000)
+            if self.top-height >= FLOOR:
+                paragraph.drawOn(self.pdf, MARGIN, self.top-height)
+                self.top -= height+gap
+                return
+            parts = paragraph.split(BODY, self.top-FLOOR)
+            if len(parts) == 2:
+                first, paragraph = parts
+                _, height = first.wrap(BODY, 10000)
+                first.drawOn(self.pdf, MARGIN, self.top-height)
+            self.new_page()
+
+    def drawing(self, height, draw):
+        if self.top-height < FLOOR:
+            self.new_page()
+        draw(self.pdf, self.top)
+        self.top -= height
+
+    def place(self, draw):
+        """Draw a figure or table, starting a new page first when it does not fit."""
+        def fits(top):
+            try:
+                return draw(Canvas(io.BytesIO(), pagesize=letter), top) >= FLOOR
+            except ValueError:
+                return False
+        if not fits(self.top):
+            if not fits(716):
+                raise ValueError("report exhibit is taller than a page")
+            self.new_page()
+        self.top = draw(self.pdf, self.top)
+
+    def heading_and_body(self, title, body):
+        self.text(escape(title), 16, 19, "Helvetica-Bold", gap=10, keep=19+10+3*13.5)
+        for block in body:
+            if isinstance(block, str):
+                self.text(escape(block))
+            elif block[0] == SUB:
+                self.text(escape(block[1]), 13, 16, "Helvetica-Bold", gap=6, keep=16+6+3*13.5)
+            elif block[0] == FIGURE:
+                self.drawing(PIPELINE_HEIGHT, pipeline_figure)
+
+
+PIPELINE_HEIGHT = 150
+
+
+def pipeline_figure(pdf, top):
+    steps = [("C source", "ExeBench", "function"), ("Compiler", "GCC", "-O0 or -O3"),
+             ("Binary", "symbols kept", "or stripped"), ("Decompiler", "Ghidra", "or RetDec"),
+             ("Recovered C", "recompiled", "at -O0"), ("Tests", "10 cases give", "pass or fail")]
+    gap, box_h = 14, 50
+    box_w = (BODY-gap*(len(steps)-1))/len(steps)
+    y = top-4-box_h
+    pdf.setLineWidth(.8)
+    for i, (name, *lines) in enumerate(steps):
+        x = MARGIN+i*(box_w+gap)
+        pdf.setFillColor(PAPER)
+        pdf.setStrokeColor(INK)
+        pdf.roundRect(x, y, box_w, box_h, 5, stroke=1, fill=1)
+        pdf.setFillColor(INK)
+        pdf.setFont("Helvetica-Bold", 8.6)
+        pdf.drawCentredString(x+box_w/2, y+box_h-14, name)
+        pdf.setFont("Helvetica", 7.4)
+        for j, line in enumerate(lines):
+            pdf.drawCentredString(x+box_w/2, y+box_h-27-j*9.5, line)
+        if i:
+            end = x-2
+            pdf.line(end-gap+4, y+box_h/2, end, y+box_h/2)
+            pdf.line(end-4, y+box_h/2+3, end, y+box_h/2)
+            pdf.line(end-4, y+box_h/2-3, end, y+box_h/2)
+    model_y, model_h = y-22-34, 34
+    left = MARGIN+2*(box_w+gap)
+    right = MARGIN+5*box_w+4*gap
+    pdf.setStrokeColor(TEAL)
+    pdf.setFillColor(colors.HexColor("#E3F2F0"))
+    pdf.roundRect(left, model_y, right-left, model_h, 5, stroke=1, fill=1)
+    for i in (2, 3, 4):
+        cx = MARGIN+i*(box_w+gap)+box_w/2
+        pdf.line(cx, y, cx, model_y+model_h)
+    pdf.setFillColor(TEAL)
+    pdf.setFont("Helvetica-Bold", 8.6)
+    pdf.drawCentredString((left+right)/2, model_y+model_h-13, "Model: chance of passing, scored before any test runs")
+    pdf.setFont("Helvetica", 7.4)
+    pdf.drawCentredString((left+right)/2, model_y+8, "Features: machine instructions, recovered C, build settings")
+    tests_x = MARGIN+5*(box_w+gap)+box_w/2
+    pdf.setDash(3, 2)
+    pdf.line(right, model_y+model_h/2, tests_x, model_y+model_h/2)
+    pdf.line(tests_x, model_y+model_h/2, tests_x, y-2)
+    pdf.setDash()
+    pdf.line(tests_x-3, y-6, tests_x, y-2)
+    pdf.line(tests_x+3, y-6, tests_x, y-2)
+    pdf.setFont("Helvetica-Oblique", 7.4)
+    pdf.drawString(tests_x+5, model_y+model_h/2+3, "predicts")
+    text_at(pdf, "Figure 1. Study pipeline. The tests supply each label. The model sees only what exists before "
+            "testing, so a reviewer can use its score to decide what to test first.",
+            MARGIN, model_y-8, BODY, 9.3, 11.2, "Helvetica", MUTED)
 
 
 def prose(pdf, evidence, figure_dir):
     sections = pages(evidence)
-    for i, (section, paragraphs) in enumerate(sections[:4], 1):
-        header(pdf, i, "Final report")
-        top = 716
-        if i == 1:
-            top = text_at(pdf, TITLE, MARGIN, top, BODY, 27, 30, "Helvetica-Bold")-7
-            top = text_at(pdf, escape(AUTHORS), MARGIN, top, BODY, 11, 13, "Helvetica")-4
-            top = text_at(pdf, "SI 670 Applied Machine Learning &nbsp; • &nbsp; Fall 2026 &nbsp; • &nbsp; University of Michigan",
-                          MARGIN, top, BODY, 9, 11, "Helvetica", MUTED)-18
-        top = text_at(pdf, f"{i}. {escape(section)}", MARGIN, top, BODY, 16, 19, "Helvetica-Bold")-10
-        check_floor(section, paragraphs_at(pdf, paragraphs, top))
-        pdf.showPage()
-    page = evaluation(pdf, evidence, figure_dir, 5)
-    header(pdf, page, "Final report")
-    top = 716
-    for section, paragraphs in sections[4:]:
-        title = "6. Discussion and conclusion" if section == "Discussion and conclusion" else section
-        top = text_at(pdf, escape(title), MARGIN, top, BODY, 16, 19, "Helvetica-Bold")-10
-        top = paragraphs_at(pdf, paragraphs, top)-3
-    check_floor("Discussion and conclusion", top)
+    flow = Flow(pdf, 1, "Final report")
+    top = text_at(pdf, TITLE, MARGIN, flow.top, BODY, 27, 30, "Helvetica-Bold")-7
+    top = text_at(pdf, escape(AUTHORS), MARGIN, top, BODY, 11, 13, "Helvetica")-4
+    flow.top = text_at(pdf, "SI 670 Applied Machine Learning &nbsp; • &nbsp; Fall 2026 &nbsp; • &nbsp; University of Michigan",
+                       MARGIN, top, BODY, 9, 11, "Helvetica", MUTED)-18
+    for i, (section, body) in enumerate(sections[:4], 1):
+        flow.heading_and_body(f"{i}. {section}", body)
+    flow.section = "Evaluation and analysis"
+    evaluation(flow, evidence, figure_dir)
+    flow.section = "Final report"
+    for i, (section, body) in enumerate(sections[4:], 6):
+        flow.heading_and_body(f"{i}. {section}", body)
     pdf.showPage()
-    return page + 1
+    return flow.page + 1
 
 
 def image_at(pdf, path, x, top, width, max_height=None):
@@ -276,20 +391,29 @@ def table_at(pdf, title, rows, top, widths, fontsize=8.2):
                                ("TOPPADDING", (0, 0), (-1, -1), 4.0),
                                ("VALIGN", (0, 0), (-1, -1), "MIDDLE")]))
     width, height = table.wrap(BODY, 650)
-    if width > BODY+.001 or top-height < 56:
+    if width > BODY+.001 or top-height < FLOOR:
         raise ValueError(f"report table overflow: {title}")
     table.drawOn(pdf, MARGIN, top-height)
     return top-height-17
 
 
-def reference_page(pdf, page):
-    header(pdf, page, "References")
-    top = title_at(pdf, "References")
+def reference_pages(pdf, page):
+    flow = Flow(pdf, page, "References")
+    flow.top = title_at(pdf, "References")
     for n, (citation, url) in enumerate(REFERENCES, 1):
-        item = f'<b>[{n}]</b> {escape(citation)} <link href="{escape(url)}" color="#157B72">Source</link>'
-        top = text_at(pdf, item, MARGIN, top, BODY, 10.5, 13)-10
-    if top < 58:
-        raise ValueError("references overflow")
+        flow.text(f'<b>[{n}]</b> {escape(citation)} <link href="{escape(url)}" color="#157B72">{escape(url)}</link>',
+                  10.5, 13, gap=7)
+    pdf.showPage()
+    return flow.page + 1
+
+
+def appendix_text(pdf, s, page):
+    flow = Flow(pdf, page, "Appendix notes")
+    flow.top = title_at(pdf, "Appendix B. Supporting analysis")
+    for title, paragraphs in appendix_notes(s):
+        flow.text(escape(title), 13, 16, "Helvetica-Bold", gap=6, keep=16+6+3*13.5)
+        for paragraph in paragraphs:
+            flow.text(escape(paragraph))
     pdf.showPage()
 
 
@@ -298,30 +422,28 @@ def exhibit(pdf, directory, filename, caption, top, max_height=164):
     return text_at(pdf, escape(caption), MARGIN, top, BODY, 9.3, 11.2, "Helvetica", MUTED)-9
 
 
-def evaluation(pdf, s, figure_dir, page):
+def evaluation(flow, s, figure_dir):
     review = s["review"]
+    flow.text("5. Evaluation and analysis", 16, 19, "Helvetica-Bold", gap=7, keep=19+7+16+9+3*13.5)
     for i, (section, paragraphs) in enumerate(analysis_pages(s), 1):
-        header(pdf, page, "Evaluation and analysis")
-        top = 716
+        flow.text(f"5.{i} {escape(section)}", 13, 16, "Helvetica-Bold", gap=9, keep=16+9+3*13.5)
+        for paragraph in paragraphs:
+            flow.text(escape(paragraph))
         if i == 1:
-            top = text_at(pdf, "5. Evaluation and analysis", MARGIN, top, BODY, 16, 19, "Helvetica-Bold")-7
-        top = text_at(pdf, f"5.{i} {escape(section)}", MARGIN, top, BODY, 13, 16, "Helvetica-Bold")-9
-        top = paragraphs_at(pdf, paragraphs, top)
-        if i == 1:
-            top = exhibit(pdf, figure_dir, "01_outcomes", "Figure 1. Outcomes across all eight development "
-                          "settings. Exclusions include failed references and unsupported interfaces.", top, 185)
+            flow.place(lambda pdf, top: exhibit(pdf, figure_dir, "01_outcomes", "Figure 2. Outcomes across all eight "
+                       "development settings. Exclusions include failed references and unsupported interfaces.", top, 185))
         if section == "Interface rejections":
             breakdown = review.get("compile_breakdown")
             if breakdown is not None:
                 rows = [["Stage", "First blocking issue", "Ghidra", "RetDec", "Total"]]
                 for r in breakdown.to_dict("records"):
                     rows.append([r.get("stage", ""), r["reason"], r["ghidra"], r["retdec"], r["total"]])
-                top = table_at(pdf, "Table 1. Compilation-stage failures by adapter or toolchain reason",
-                               rows, top, [80, 165, 74, 74, BODY-393])
+                flow.place(lambda pdf, top: table_at(pdf, "Table 1. Compilation-stage failures by adapter or toolchain "
+                           "reason", rows, top, [80, 165, 74, 74, BODY-393]))
             exclusions = review.get("interface_exclusions")
             if exclusions is not None:
                 indexed = exclusions.set_index(["cohort", "tool"])
-                rows = [["Development cohort", "Pooled", "Ghidra", "RetDec"]]
+                cohort = [["Development cohort", "Pooled", "Ghidra", "RetDec"]]
                 for key, label in [("full", "Full strict cohort"),
                                    ("without_return_presence", "Exclude return-presence rejections"),
                                    ("without_argument_count", "Exclude argument-count rejections")]:
@@ -329,17 +451,20 @@ def evaluation(pdf, s, figure_dir, page):
                     for tool in ("pooled", "ghidra", "retdec"):
                         result = indexed.loc[(key, tool)]
                         row.append(f"{value(result.roc_auc)} (n={int(result.n):,})")
-                    rows.append(row)
-                top = table_at(pdf, "Table 2. ROC-AUC on raw scores after refitting in the development folds",
-                               rows, top, [209, 91, 91, BODY-391])
-                top = text_at(pdf, "Repository bootstrap intervals are in the companion interface_exclusions.csv.",
-                              MARGIN, top+8, BODY, 9.3, 11.2, "Helvetica", MUTED)-9
-        if section == "Calibration, acceptance, and symbol twins":
-            top = exhibit(pdf, figure_dir, "03_coverage", "Figure 2. Observed pass rate by fraction of outputs accepted "
-                          "in each headline setting. The vertical mark shows 70% coverage.", top, 225)
+                    cohort.append(row)
+
+                def table_two(pdf, top):
+                    top = table_at(pdf, "Table 2. ROC-AUC on raw scores after refitting in the development folds",
+                                   cohort, top, [209, 91, 91, BODY-391])
+                    return text_at(pdf, "Repository bootstrap intervals are in the companion interface_exclusions.csv.",
+                                   MARGIN, top+8, BODY, 9.3, 11.2, "Helvetica", MUTED)-9
+                flow.place(table_two)
+        if section == "Calibration and acceptance":
+            flow.place(lambda pdf, top: exhibit(pdf, figure_dir, "03_coverage", "Figure 3. Observed pass rate by fraction "
+                       "of outputs accepted in each headline setting. The vertical mark shows 70% coverage.", top, 225))
         if section == "Tool choice and return sensitivity":
-            top = exhibit(pdf, figure_dir, "05_routing", "Figure 3. Strict paired policies and their differences "
-                          "from the fixed tool. The 95% intervals resample repositories.", top, 147)
+            flow.place(lambda pdf, top: exhibit(pdf, figure_dir, "05_routing", "Figure 4. Strict paired policies and their "
+                       "differences from the fixed tool. The 95% intervals resample repositories.", top, 147))
             if sensitivity := review.get("return_sensitivity"):
                 rules = [sensitivity[name]["paired"] for name in ("strict", "relaxed")]
                 rows = [["Matched-pair outcome", "Strict returns", "Ignore extra inferred return"]]
@@ -350,12 +475,8 @@ def evaluation(pdf, s, figure_dir, page):
                              *[f"{100*rule['gain']:+.2f} ({ci(rule['gain_ci'], 100, 2)})" for rule in rules]])
                 rows.append(["Oracle gap, pp", *[value(100*rule["oracle_gap"], 2) for rule in rules]])
                 number = 3 if "interface_exclusions" in review else 2
-                top = table_at(pdf, f"Table {number}. Sensitivity analysis on the same {rules[0]['n']:,} function/setting pairs",
-                               rows, top, [184, 138, BODY-322])
-        check_floor(section, top)
-        pdf.showPage()
-        page += 1
-    return page
+                flow.place(lambda pdf, top: table_at(pdf, f"Table {number}. Sensitivity analysis on the same "
+                           f"{rules[0]['n']:,} function/setting pairs", rows, top, [184, 138, BODY-322]))
 
 
 def exhibits(pdf, figure_dir, page, subgroups):
@@ -452,9 +573,10 @@ def report(data, figure_dir, output):
     pdf.setAuthor(AUTHORS)
     pdf.setSubject("SI 670 Team MAN final report")
     page = prose(pdf, data.summary, figure_dir)
-    reference_page(pdf, page)
-    exhibits(pdf, figure_dir, page+1, bool(data.summary["subgroup_ap"]))
-    result_tables(pdf, data, page+2)
+    page = reference_pages(pdf, page)
+    exhibits(pdf, figure_dir, page, bool(data.summary["subgroup_ap"]))
+    result_tables(pdf, data, page+1)
+    appendix_text(pdf, data.summary, page+5)
     pdf.save()
 
 
